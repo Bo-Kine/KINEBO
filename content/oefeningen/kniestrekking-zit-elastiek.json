@@ -1,0 +1,29 @@
+{
+  "id": "kniestrekking-zit-elastiek",
+  "naam": "Knie strekken in zit met elastiek",
+  "status": "te controleren",
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "stoel",
+    "elastiek"
+  ],
+  "stappen": [
+    "Zit op een stoel. Maak een elastiek vast aan de achterkant van de stoelpoot en leg de lus rond je enkel.",
+    "Begin met je knie in een rechte hoek.",
+    "Strek je knie tot ongeveer halfweg, dus niet helemaal gestrekt.",
+    "Laat je been in 2 à 3 tellen rustig terugzakken."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "12",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Lichter elastiek of zonder elastiek.",
+  "progressie": "Zwaarder elastiek of een enkelgewicht. Verder strekken alleen als de kinesist dat aangeeft.",
+  "media": [],
+  "referentieIds": [
+    "powers-2014"
+  ]
+}

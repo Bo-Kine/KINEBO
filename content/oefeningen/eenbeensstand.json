@@ -1,0 +1,24 @@
+{
+  "id": "eenbeensstand",
+  "naam": "Staan op één been",
+  "status": "te controleren",
+  "doel": [
+    "stabiliteit en balans",
+    "neuromusculaire controle"
+  ],
+  "materiaal": [],
+  "stappen": [
+    "Sta op het oefenbeen, met de knie licht gebogen.",
+    "Houd je bekken horizontaal en je romp rechtop.",
+    "Blijf stabiel staan. Zet indien nodig even je andere voet neer."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "30 seconden per been",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Met de vingertoppen steun nemen aan een muur.",
+  "progressie": "Ogen dicht, op een zachte ondergrond, of af en toe licht door de knie zakken.",
+  "media": [],
+  "referentieIds": []
+}

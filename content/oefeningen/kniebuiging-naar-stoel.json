@@ -1,0 +1,30 @@
+{
+  "id": "kniebuiging-naar-stoel",
+  "naam": "Kniebuiging naar een stoel",
+  "status": "te controleren",
+  "doel": [
+    "kracht",
+    "functionele training"
+  ],
+  "materiaal": [
+    "stoel"
+  ],
+  "stappen": [
+    "Sta voor een stoel met een hoge zitting, voeten op heupbreedte.",
+    "Duw je heupen naar achter alsof je wil gaan zitten en buig je knieën.",
+    "Raak de zitting licht aan zonder te gaan zitten. Je knieën blijven in de richting van je tenen.",
+    "Duw je weer omhoog vanuit je hele voet."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Hogere zitting (bv. een kussen op de stoel) of steun met de handen.",
+  "progressie": "Lagere zitting, langzamer zakken of een gewicht in de handen.",
+  "media": [],
+  "referentieIds": [
+    "powers-2014",
+    "collins-2018"
+  ]
+}

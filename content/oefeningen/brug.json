@@ -1,0 +1,28 @@
+{
+  "id": "brug",
+  "naam": "Brug",
+  "status": "te controleren",
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "matje"
+  ],
+  "stappen": [
+    "Lig op je rug met gebogen knieën, voeten plat op de grond op heupbreedte.",
+    "Span je bilspieren aan en til je bekken op tot schouders, heupen en knieën één lijn vormen.",
+    "Houd even vast.",
+    "Zak gecontroleerd terug."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "12",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Minder hoog optillen.",
+  "progressie": "Bovenaan 5 seconden vasthouden, of op één been met het andere been gestrekt.",
+  "media": [],
+  "referentieIds": [
+    "lack-2015"
+  ]
+}

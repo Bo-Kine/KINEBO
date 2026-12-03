@@ -1,0 +1,29 @@
+{
+  "id": "afstappen-zijwaarts",
+  "naam": "Zijwaarts afstappen van een trede",
+  "status": "te controleren",
+  "doel": [
+    "kracht",
+    "neuromusculaire controle"
+  ],
+  "materiaal": [
+    "step of trede"
+  ],
+  "stappen": [
+    "Sta met het oefenbeen op een lage trede. Het andere been hangt naast de trede.",
+    "Buig de knie van het standbeen langzaam tot de hiel van het andere been net de grond raakt.",
+    "Je knie blijft in de richting van je tenen en je bekken blijft horizontaal.",
+    "Duw je weer op tot je rechtop staat."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "8 per been",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Lagere trede of lichte steun aan een muur of leuning.",
+  "progressie": "Hogere trede of trager zakken.",
+  "media": [],
+  "referentieIds": [
+    "collins-2018"
+  ]
+}

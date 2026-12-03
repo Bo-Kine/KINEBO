@@ -1,0 +1,27 @@
+{
+  "id": "kniestrekking-statisch-zit",
+  "naam": "Knie statisch strekken in zit",
+  "status": "te controleren",
+  "doel": [
+    "kracht",
+    "neuromusculaire controle"
+  ],
+  "materiaal": [
+    "stoel"
+  ],
+  "stappen": [
+    "Zit rechtop op een stoel met je knieën ongeveer in een rechte hoek.",
+    "Haak je enkels in elkaar: het oefenbeen vooraan, het andere been erachter.",
+    "Duw met het oefenbeen naar voren alsof je de knie wil strekken. Het andere been houdt tegen, zodat er niets beweegt.",
+    "Bouw de kracht rustig op, houd vast en laat daarna rustig los."
+  ],
+  "dosering": {
+    "sets": 5,
+    "herhalingen": "30 seconden vasthouden",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Minder hard duwen of korter vasthouden.",
+  "progressie": "Harder duwen of langer vasthouden. Daarna overgaan naar kniestrekken in zit met elastiek.",
+  "media": [],
+  "referentieIds": []
+}

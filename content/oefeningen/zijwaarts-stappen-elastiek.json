@@ -1,0 +1,29 @@
+{
+  "id": "zijwaarts-stappen-elastiek",
+  "naam": "Zijwaarts stappen met elastiek",
+  "status": "te controleren",
+  "doel": [
+    "kracht",
+    "stabiliteit en balans"
+  ],
+  "materiaal": [
+    "elastiek"
+  ],
+  "stappen": [
+    "Doe een elastiek rond je beide benen, net boven de knieën.",
+    "Sta met je voeten op heupbreedte en buig licht door je knieën.",
+    "Zet een stap opzij en volg met de andere voet. Het elastiek blijft de hele tijd gespannen.",
+    "Houd je romp rechtop en je knieën boven je voeten."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10 stappen per richting",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Lichter elastiek of kleinere stappen.",
+  "progressie": "Zwaarder elastiek, of het elastiek rond de enkels.",
+  "media": [],
+  "referentieIds": [
+    "lack-2015"
+  ]
+}

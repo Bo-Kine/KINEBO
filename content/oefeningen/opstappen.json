@@ -1,0 +1,29 @@
+{
+  "id": "opstappen",
+  "naam": "Opstappen op een trede",
+  "status": "te controleren",
+  "doel": [
+    "kracht",
+    "functionele training"
+  ],
+  "materiaal": [
+    "step of trede"
+  ],
+  "stappen": [
+    "Sta voor een lage trede.",
+    "Zet de voet van het oefenbeen op de trede. Je knie blijft boven je voet.",
+    "Duw je op met het oefenbeen, zonder af te zetten met het andere been.",
+    "Stap gecontroleerd terug af."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10 per been",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Lagere trede of steun aan een leuning.",
+  "progressie": "Hogere trede of een gewicht in de handen.",
+  "media": [],
+  "referentieIds": [
+    "collins-2018"
+  ]
+}

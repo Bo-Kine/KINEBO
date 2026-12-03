@@ -1,0 +1,25 @@
+{
+  "id": "sprong-landing",
+  "naam": "Sprong met zachte landing op twee benen",
+  "status": "te controleren",
+  "doel": [
+    "functionele training",
+    "neuromusculaire controle"
+  ],
+  "materiaal": [],
+  "stappen": [
+    "Sta met je voeten op heupbreedte.",
+    "Spring een klein stukje omhoog.",
+    "Land zacht op de voorvoet en rol af naar de hele voet, terwijl je door je knieën veert. Je knieën blijven boven je voeten.",
+    "Blijf na de landing 2 seconden stil staan voor je opnieuw springt."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "8",
+    "frequentie": "2× per week"
+  },
+  "regressie": "Alleen op de tenen komen en zacht terugzakken, zonder sprong.",
+  "progressie": "Hoger of verder springen, zijwaarts springen, of later landen op één been.",
+  "media": [],
+  "referentieIds": []
+}

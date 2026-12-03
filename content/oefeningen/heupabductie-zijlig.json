@@ -1,0 +1,28 @@
+{
+  "id": "heupabductie-zijlig",
+  "naam": "Been zijwaarts heffen in zijlig",
+  "status": "te controleren",
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "matje"
+  ],
+  "stappen": [
+    "Lig op je zij. Buig het onderste been licht; het bovenste been is gestrekt, in één lijn met je romp.",
+    "Houd je tenen naar voren gericht, niet naar het plafond.",
+    "Hef het bovenste been rustig op zonder dat je bekken naar achter kantelt.",
+    "Laat het been in 2 à 3 tellen weer zakken."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "12",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Kleinere beweging of het bovenste been licht gebogen.",
+  "progressie": "Enkelgewicht of elastiek rond de enkels.",
+  "media": [],
+  "referentieIds": [
+    "lack-2015"
+  ]
+}

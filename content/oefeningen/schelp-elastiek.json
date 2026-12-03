@@ -1,0 +1,29 @@
+{
+  "id": "schelp-elastiek",
+  "naam": "Knieën openen in zijlig met elastiek",
+  "status": "te controleren",
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "elastiek",
+    "matje"
+  ],
+  "stappen": [
+    "Lig op je zij met heupen en knieën gebogen, je voeten tegen elkaar.",
+    "Doe een elastiek rond je beide benen, net boven de knieën.",
+    "Draai de bovenste knie omhoog terwijl je voeten tegen elkaar blijven. Je bekken blijft stil.",
+    "Laat de knie rustig terugzakken."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "15",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Zonder elastiek.",
+  "progressie": "Zwaarder elastiek of bovenaan 3 seconden vasthouden.",
+  "media": [],
+  "referentieIds": [
+    "lack-2015"
+  ]
+}

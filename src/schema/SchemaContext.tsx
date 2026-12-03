@@ -61,6 +61,7 @@ export function SchemaProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>
 }
 
+// oxlint-disable-next-line react/only-export-components -- hook hoort bij de provider
 export function useSchema(): SchemaApi {
   const c = useContext(Ctx)
   if (!c) throw new Error('useSchema buiten SchemaProvider')

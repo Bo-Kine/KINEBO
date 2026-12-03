@@ -19,6 +19,7 @@ export function ReferentieTekst({ id }: { id: string }) {
         </a>
       )}{' '}
       <ReferentieLabel r={r} />
+      {r.toelichting && <span className="meta"> ({r.toelichting})</span>}
     </>
   )
 }

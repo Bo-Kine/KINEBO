@@ -1,0 +1,28 @@
+{
+  "id": "muurzit",
+  "naam": "Ondiepe muurzit",
+  "status": "te controleren",
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "muur"
+  ],
+  "stappen": [
+    "Sta met je rug tegen een muur, voeten op heupbreedte en ongeveer een voetlengte van de muur.",
+    "Glijd langs de muur naar beneden tot je knieën licht gebogen zijn, niet dieper dan een kwart van een volledige kniebuiging.",
+    "Houd je knieën boven je voeten en verdeel je gewicht over beide benen.",
+    "Houd vast en glijd daarna weer omhoog."
+  ],
+  "dosering": {
+    "sets": 4,
+    "herhalingen": "30 seconden vasthouden",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Minder diep zakken of korter vasthouden.",
+  "progressie": "Langer vasthouden, of dieper zakken als de kinesist dat aangeeft.",
+  "media": [],
+  "referentieIds": [
+    "powers-2014"
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "patellofemorale-pijn",
+  "naam": "Patellofemorale pijn",
+  "status": "te controleren",
+  "zoektermen": ["PFP", "PFPS", "patellofemoraal pijnsyndroom", "voorste kniepijn", "anterior knee pain", "chondromalacia patellae", "runner's knee", "knieschijf"],
+  "samenvatting": "Pijn rond of achter de knieschijf die uitgelokt wordt door activiteiten die het patellofemorale gewricht belasten op een gebogen knie, zoals hurken, trappen, lopen of springen (Crossley 2016). Oefentherapie gericht op heup én knie, samen met educatie en aanpassing van de belasting, vormt de basis van de behandeling (Collins 2018; Barton 2015). De indeling in drie fasen is een klinisch hulpmiddel van deze app, geen indeling uit de literatuur: de overgang naar een volgende fase gebeurt op basis van criteria, niet op basis van tijd.",
+  "testen": [
+    {
+      "naam": "Anamnese: kerncriterium",
+      "beschrijving": "Pijn rond of achter de patella, uitgelokt door minstens één activiteit die het patellofemorale gewricht belast op een gebogen knie (hurken, trap op of af, lopen, springen). Ondersteunend maar niet noodzakelijk: crepitaties, drukpijn op de facetten van de patella, een kleine zwelling, pijn bij lang zitten of bij opstaan na zitten.",
+      "referentieIds": ["crossley-2016-deel1", "willy-2019"]
+    },
+    {
+      "naam": "Squattest",
+      "beschrijving": "Voorste kniepijn tijdens hurken. Dit is de best beschikbare klinische test. Een negatieve test maakt patellofemorale pijn minder waarschijnlijk (negatieve likelihood ratio ongeveer 0,2), maar geen enkele test bevestigt de diagnose op zich.",
+      "referentieIds": ["crossley-2016-deel1", "nunes-2013"]
+    },
+    {
+      "naam": "Palpatie van de patellaranden",
+      "beschrijving": "Drukpijn op de randen of facetten van de patella ondersteunt de diagnose (beperkt bewijs).",
+      "referentieIds": ["crossley-2016-deel1"]
+    },
+    {
+      "naam": "Patellaire compressie- en apprehensietests (bv. Clarke)",
+      "beschrijving": "Lage sensitiviteit en beperkte diagnostische waarde. Niet gebruiken om de diagnose te bevestigen of uit te sluiten.",
+      "referentieIds": ["crossley-2016-deel1"]
+    },
+    {
+      "naam": "Instabiliteit uitsluiten",
+      "beschrijving": "Een voorgeschiedenis van patellaluxatie, of het gevoel dat de knieschijf wegschiet, wijst op een aparte groep (patellofemorale instabiliteit) met een andere aanpak. Deze fiche is daar niet voor bedoeld.",
+      "referentieIds": ["crossley-2016-deel1"]
+    },
+    {
+      "naam": "Differentiaaldiagnose",
+      "beschrijving": "Denk onder meer aan patellatendinopathie (pijn ter hoogte van de pees), apofysitis bij adolescenten (Osgood-Schlatter, Sinding-Larsen-Johansson), irritatie van het vetlichaam van Hoffa, en pijn die vanuit de heup of de lage rug naar de knie uitstraalt.",
+      "referentieIds": []
+    },
+    {
+      "naam": "Spierkracht heup en knie",
+      "beschrijving": "Meet de kracht van de heupabductoren, de heupexorotatoren en de kniestrekkers, bv. met een handdynamometer, links en rechts. Zwakte van de heupspieren is goed gedocumenteerd bij jongeren met patellofemorale pijn. De meting dient als uitgangswaarde en om de vooruitgang op te volgen.",
+      "referentieIds": ["crossley-2016-deel1"]
+    },
+    {
+      "naam": "Bewegingskwaliteit",
+      "beschrijving": "Observeer een eenbenige squat of een zijwaartse step-down: controle van knie, bekken en romp, en of de beweging de herkenbare pijn uitlokt.",
+      "referentieIds": []
+    },
+    {
+      "naam": "Vragenlijsten",
+      "beschrijving": "Neem bij de start en tijdens de opvolging een specifieke vragenlijst af: de Anterior Knee Pain Scale (AKPS, of Kujala-score) of de KOOS-PF. Voor de KOOS-PF is de minimaal belangrijke verandering 16,4 punten.",
+      "referentieIds": ["kujala-1993", "crossley-2018-koos-pf"]
+    }
+  ],
+  "rodeVlaggen": [
+    {
+      "signaal": "Trauma met vermoeden van fractuur, bv. niet kunnen steunen, geïsoleerde drukpijn op de patella of de fibulakop, of de knie niet tot 90° kunnen buigen",
+      "actie": "De Ottawa knee rule toepassen. Bij een positief resultaat doorverwijzen voor beeldvorming.",
+      "referentieIds": ["bachmann-2004"]
+    },
+    {
+      "signaal": "Warme, rode, gezwollen knie, samen met koorts of algemeen ziek zijn",
+      "actie": "Vermoeden van een septische artritis: dringend doorverwijzen.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Kind of adolescent met kniepijn en daarnaast lies- of heuppijn, mank lopen of een beperkte heupbeweeglijkheid",
+      "actie": "De heup onderzoeken. Bij vermoeden van een epifysiolyse van de femurkop: dringend doorverwijzen. Bij deze aandoening wordt de diagnose vaker laat gesteld als de pijn vooral in de knie zit.",
+      "referentieIds": ["kocher-2004"]
+    },
+    {
+      "signaal": "Rust- of nachtpijn die niet verandert met belasting, onverklaard gewichtsverlies, of kanker in de voorgeschiedenis",
+      "actie": "Doorverwijzen naar de arts voor verder onderzoek.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Echte blokkeringen van de knie, of een snelle, grote zwelling na een trauma",
+      "actie": "Wijst op een ander letsel (bv. meniscus, osteochondraal letsel, ligament): verder onderzoek of doorverwijzen.",
+      "referentieIds": []
+    }
+  ],
+  "fasen": [
+    {
+      "id": "fase-1",
+      "naam": "Fase 1: pijn hanteerbaar maken en starten met belasten",
+      "doelen": [
+        "De patiënt begrijpt de klachten en weet welke activiteiten ze uitlokken.",
+        "De belasting is zo aangepast dat de klachten hanteerbaar zijn, zonder volledige rust.",
+        "Gestart met versterking van heup- en kniespieren binnen een aanvaardbaar pijnniveau."
+      ],
+      "interventies": [
+        "Educatie: uitleg over de aandoening en over belastingsmanagement; activiteiten aanpassen in plaats van volledig stoppen (Barton 2015).",
+        "Oefentherapie gericht op heup én knie; die combinatie heeft de voorkeur boven knieoefeningen alleen (Collins 2018; Lack 2015; van der Heijden 2015).",
+        "Knieoefeningen in het bereik met een lagere druk op het patellofemorale gewricht: kniestrekken in zit tussen 90° en 45°, squat tussen 45° en 0° kniebuiging (Powers 2014, studie bij gezonde personen).",
+        "Aanvullend te overwegen: voetorthesen (aanbevolen) of patellatape en brace (bewijs onzeker) (Collins 2018).",
+        "Niet aanbevolen: mobilisaties van het patellofemorale gewricht, de knie of de lage rug op zich, en elektrotherapie (Collins 2018)."
+      ],
+      "oefeningIds": [
+        "kniestrekking-statisch-zit",
+        "kniestrekking-zit-elastiek",
+        "muurzit",
+        "heupabductie-zijlig",
+        "schelp-elastiek",
+        "brug"
+      ],
+      "progressiecriteria": [
+        "De pijn tijdens en na de oefeningen blijft binnen de afspraak tussen kinesist en patiënt, en is de volgende dag niet toegenomen. Dit is een klinische afspraak, geen vaste grens uit de literatuur.",
+        "De oefeningen van fase 1 lukken met goede controle aan de voorgeschreven dosering.",
+        "Dagelijkse activiteiten (trap, opstaan, zitten) worden beter verdragen; opvolgen met de AKPS of de KOOS-PF."
+      ]
+    },
+    {
+      "id": "fase-2",
+      "naam": "Fase 2: kracht en belastbaarheid opbouwen",
+      "doelen": [
+        "Kracht van heup- en kniespieren verder opbouwen.",
+        "Overgaan naar functionele oefeningen in stand, ook op één been.",
+        "Een diepere kniebuiging toelaten naarmate die verdragen wordt."
+      ],
+      "interventies": [
+        "Progressieve weerstand: zwaarder, dieper, trager en op één been, op geleide van de pijn.",
+        "Oefenen in stand met aandacht voor de controle van knie, bekken en romp.",
+        "De belasting van dagelijkse activiteiten, werk en sport geleidelijk opbouwen; de educatie herhalen en bijsturen (Barton 2015).",
+        "Heup- en knieoefeningen blijven gecombineerd (Collins 2018; Lack 2015)."
+      ],
+      "oefeningIds": [
+        "kniebuiging-naar-stoel",
+        "zijwaarts-stappen-elastiek",
+        "opstappen",
+        "afstappen-zijwaarts",
+        "splitsquat",
+        "eenbeensstand",
+        "heupabductie-zijlig",
+        "brug"
+      ],
+      "progressiecriteria": [
+        "Eenbenige oefeningen (opstappen, zijwaarts afstappen) lukken met goede controle, zonder pijntoename de volgende dag.",
+        "Het krachtverschil met de andere zijde is verkleind; de streefwaarde bepaalt de kinesist.",
+        "De patiënt kan de dagelijkse activiteiten die voor hem of haar belangrijk zijn."
+      ]
+    },
+    {
+      "id": "fase-3",
+      "naam": "Fase 3: terugkeer naar sport en volledige belasting",
+      "doelen": [
+        "Sport, werk en andere gewenste activiteiten volledig hervatten.",
+        "De patiënt oefent zelfstandig verder met een onderhoudsprogramma."
+      ],
+      "interventies": [
+        "Sprong- en landingsoefeningen, eerst op twee benen, later op één been.",
+        "Sportspecifieke belasting (bv. lopen, springen, van richting veranderen) geleidelijk opbouwen.",
+        "Looptechniek aanpassen alleen te overwegen, het bewijs is onzeker (Collins 2018).",
+        "Een onderhoudsprogramma afspreken en bespreken hoe de belasting aan te passen bij een opflakkering."
+      ],
+      "oefeningIds": [
+        "sprong-landing",
+        "splitsquat",
+        "afstappen-zijwaarts",
+        "eenbeensstand"
+      ],
+      "progressiecriteria": [
+        "Sport of werk is hervat zonder pijntoename de volgende dag.",
+        "De patiënt kent het onderhoudsprogramma en weet hoe de belasting aan te passen bij een opflakkering.",
+        "Duidelijke verbetering op de AKPS of de KOOS-PF (voor de KOOS-PF minstens 16,4 punten)."
+      ]
+    }
+  ],
+  "referentieIds": [
+    "crossley-2016-deel1",
+    "willy-2019",
+    "nunes-2013",
+    "kujala-1993",
+    "crossley-2018-koos-pf",
+    "bachmann-2004",
+    "kocher-2004",
+    "collins-2018",
+    "lack-2015",
+    "van-der-heijden-2015",
+    "barton-2015",
+    "powers-2014"
+  ],
+  "laatstGecontroleerd": null
+}

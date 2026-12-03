@@ -34,6 +34,8 @@ export const Referentie = z
     /** Alleen true na controle van DOI/PMID aan de bron. */
     geverifieerd: z.boolean(),
     geverifieerdOp: Datum.optional(),
+    /** Wat er gecontroleerd is (metadata, samenvatting, volledige tekst). */
+    toelichting: Tekst.optional(),
     /** Fictieve referentie, alleen om de weergave te testen. */
     voorbeeld: z.boolean().optional(),
   })
@@ -91,6 +93,7 @@ export const RodeVlag = z
   .object({
     signaal: Tekst,
     actie: Tekst,
+    referentieIds: z.array(Id),
   })
   .strict()
 

@@ -13,6 +13,10 @@ export function Fiche() {
   const [melding, setMelding] = useState('')
   if (!a) return <NietGevonden />
 
+  /** Verwijzing naar de nummers in de referentielijst onderaan de fiche. */
+  const nummers = (ids: string[]) =>
+    ids.length > 0 && <span className="meta"> [{ids.map((r) => a.referentieIds.indexOf(r) + 1).join(', ')}]</span>
+
   const voegToe = (ids: string[]) => {
     const n = schema.voegToe(ids)
     setMelding(n === 0 ? 'Deze oefeningen staan al in het schema.' : `${n} oefening(en) toegevoegd aan het schema.`)
@@ -39,7 +43,7 @@ export function Fiche() {
         <h2>Rode vlaggen</h2>
         <ul className="rode-vlaggen">
           {a.rodeVlaggen.map((v, n) => (
-            <li key={n}><strong>{v.signaal}</strong> → {v.actie}</li>
+            <li key={n}><strong>{v.signaal}</strong> → {v.actie}{nummers(v.referentieIds)}</li>
           ))}
         </ul>
       </section>
@@ -52,7 +56,7 @@ export function Fiche() {
               <dt>{t.naam}</dt>
               <dd>
                 {t.beschrijving}
-                {t.referentieIds.length > 0 && <span className="meta"> [{t.referentieIds.map((r) => a.referentieIds.indexOf(r) + 1 || r).join(', ')}]</span>}
+                {nummers(t.referentieIds)}
               </dd>
             </div>
           ))}

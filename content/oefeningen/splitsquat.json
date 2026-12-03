@@ -1,0 +1,27 @@
+{
+  "id": "splitsquat",
+  "naam": "Uitvalspas ter plaatse",
+  "status": "te controleren",
+  "doel": [
+    "kracht",
+    "functionele training"
+  ],
+  "materiaal": [],
+  "stappen": [
+    "Sta in een grote stapstand: één voet voor, één voet achter, op heupbreedte.",
+    "Zak recht naar beneden door beide knieën te buigen. De voorste knie blijft boven de voet.",
+    "Ga niet dieper dan je zonder pijntoename kunt.",
+    "Duw je weer op via de voorste voet."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "8 per been",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Minder diep zakken of steun aan een stoel.",
+  "progressie": "Een gewicht in de handen, of de achterste voet op een verhoging.",
+  "media": [],
+  "referentieIds": [
+    "collins-2018"
+  ]
+}

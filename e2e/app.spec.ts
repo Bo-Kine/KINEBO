@@ -7,9 +7,9 @@ mkdirSync(SCHERMEN, { recursive: true })
 
 const voorbeeldCode = codeerSchema({
   items: [
-    { id: 'voorbeeld-brug', toonRegressie: true, toonProgressie: true, opmerking: 'Rustig tempo, knie blijft boven de voet.' },
-    { id: 'voorbeeld-kuitheffen', sets: 2, herhalingen: '20', toonRegressie: false, toonProgressie: false },
-    { id: 'voorbeeld-opstappen', toonRegressie: false, toonProgressie: true },
+    { id: 'brug', toonRegressie: true, toonProgressie: true, opmerking: 'Rustig tempo, knie blijft boven de voet.' },
+    { id: 'muurzit', sets: 2, herhalingen: '20 seconden', toonRegressie: false, toonProgressie: false },
+    { id: 'opstappen', toonRegressie: false, toonProgressie: true },
   ],
 })
 
@@ -21,23 +21,27 @@ async function geenHorizontaleScroll(page: Page) {
 test('overzicht: zoeken en labels', async ({ page }) => {
   await page.goto('./')
   await expect(page.getByRole('heading', { name: 'Aandoeningen knie' })).toBeVisible()
-  await expect(page.getByText('VOORBEELD', { exact: true }).first()).toBeVisible()
-  await page.getByLabel('Zoek aandoening').fill('demo')
-  await expect(page.getByRole('link', { name: /Testaandoening/ })).toBeVisible()
+  await expect(page.getByText('te controleren', { exact: true }).first()).toBeVisible()
+  for (const zoek of ['PFP', 'voorste kniepijn', 'PATELLOFEMORALE']) {
+    await page.getByLabel('Zoek aandoening').fill(zoek)
+    await expect(page.getByRole('link', { name: 'Patellofemorale pijn' })).toBeVisible()
+  }
   await page.getByLabel('Zoek aandoening').fill('bestaatniet')
   await expect(page.getByText(/Geen aandoening gevonden/)).toBeVisible()
 })
 
 test('fiche → schema → link → patiëntweergave', async ({ page }, info) => {
-  await page.goto('./#/aandoening/voorbeeld-aandoening')
+  await page.goto('./#/aandoening/patellofemorale-pijn')
   await expect(page.getByRole('heading', { name: 'Rode vlaggen' })).toBeVisible()
-  await expect(page.getByText('VOORBEELD: geen echte bron').first()).toBeVisible()
+  await expect(page.getByText(/nog niet goedgekeurd door de kinesist/)).toBeVisible()
+  await expect(page.getByText(/^geverifieerd 2026-/).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'PMID 27343241' })).toBeVisible()
   await page.screenshot({ path: `${SCHERMEN}/fiche-${info.project.name}.png`, fullPage: true })
   await page.getByRole('button', { name: 'Alle oefeningen van deze fase naar het schema' }).first().click()
-  await expect(page.getByRole('status')).toContainText('3 oefening(en) toegevoegd')
+  await expect(page.getByRole('status')).toContainText('6 oefening(en) toegevoegd')
 
   await page.getByRole('link', { name: /^Schema/ }).click()
-  await expect(page.locator('.schema-rij')).toHaveCount(3)
+  await expect(page.locator('.schema-rij')).toHaveCount(6)
   // volgorde wijzigen
   const eerste = await page.locator('.schema-rij strong').first().textContent()
   await page.getByRole('button', { name: 'Omlaag' }).first().click()
@@ -53,7 +57,7 @@ test('fiche → schema → link → patiëntweergave', async ({ page }, info) =>
   expect(link).toMatch(/#\/s\/1\.[A-Za-z0-9_-]+$/)
   await page.goto(link)
   await expect(page.getByRole('heading', { name: 'Mijn oefenschema' })).toBeVisible()
-  await expect(page.locator('.patient-kaart')).toHaveCount(3)
+  await expect(page.locator('.patient-kaart')).toHaveCount(6)
   await expect(page.locator('.patient-kaart').first().locator('.dosering')).toContainText('4')
   await expect(page.getByText('Rustig uitvoeren')).toBeVisible()
   // geen navigatie naar het kinesistendeel
@@ -73,14 +77,18 @@ test('privacycontrole blokkeert delen', async ({ page }) => {
 
 test('bibliotheek: filters op fase, doel en materiaal', async ({ page }) => {
   await page.goto('./#/oefeningen')
-  await expect(page.getByRole('status')).toHaveText('6 van 6 oefeningen')
-  await page.getByLabel('Fase').selectOption('voorbeeld-aandoening/fase-1')
-  await expect(page.getByRole('status')).toHaveText('3 van 6 oefeningen')
+  await expect(page.getByRole('status')).toHaveText('13 van 13 oefeningen')
+  await page.getByLabel('Fase').selectOption('patellofemorale-pijn/fase-1')
+  await expect(page.getByRole('status')).toHaveText('6 van 13 oefeningen')
   await page.getByLabel('Materiaal').selectOption('muur')
-  await expect(page.getByRole('status')).toHaveText('1 van 6 oefeningen')
+  await expect(page.getByRole('status')).toHaveText('1 van 13 oefeningen')
   await page.getByLabel('Fase').selectOption('')
+  await page.getByLabel('Materiaal').selectOption('')
   await page.getByLabel('Doel').selectOption('functionele training')
-  await expect(page.getByRole('status')).toHaveText('1 van 6 oefeningen')
+  await expect(page.getByRole('status')).toHaveText('4 van 13 oefeningen')
+  await page.getByLabel('Doel').selectOption('')
+  await page.getByLabel('Materiaal').selectOption('__geen__')
+  await expect(page.getByRole('status')).toHaveText('3 van 13 oefeningen')
 })
 
 test('patiëntweergave leesbaar op gsm', async ({ page }, info) => {
@@ -88,7 +96,8 @@ test('patiëntweergave leesbaar op gsm', async ({ page }, info) => {
   await expect(page.locator('.patient-kaart')).toHaveCount(3)
   await expect(page.getByText('Te zwaar?')).toBeVisible()
   await expect(page.getByText('Te makkelijk?')).toHaveCount(2)
-  await expect(page.locator('.patient-kaart').nth(1).locator('.dosering')).toContainText('20')
+  await expect(page.locator('.patient-kaart').nth(1).locator('.dosering')).toContainText('20 seconden')
+  await expect(page.getByText('te controleren').first()).toBeVisible()
   await geenHorizontaleScroll(page)
   const grootte = await page.locator('.stappen li').first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize))
   expect(grootte).toBeGreaterThanOrEqual(16)
@@ -101,7 +110,7 @@ test('beschadigde link geeft een duidelijke melding', async ({ page }) => {
 })
 
 test('alle kinesistenschermen passen op gsm', async ({ page }) => {
-  for (const pad of ['./', './#/aandoening/voorbeeld-aandoening', './#/oefeningen', './#/schema', './#/nakijken']) {
+  for (const pad of ['./', './#/aandoening/patellofemorale-pijn', './#/oefeningen', './#/schema', './#/nakijken']) {
     await page.goto(pad)
     await page.waitForLoadState('networkidle')
     await geenHorizontaleScroll(page)
@@ -122,5 +131,6 @@ test('PDF: patiëntversie en onderbouwing', async ({ page, browserName }, info) 
   }
   // De onderbouwing noemt geen aandoening (dat zou een diagnose van de persoon zijn)
   await page.goto(`./#/print/onderbouwing/${voorbeeldCode}`)
-  await expect(page.locator('main')).not.toContainText('Testaandoening')
+  await expect(page.locator('main')).not.toContainText('Patellofemorale pijn')
+  await expect(page.locator('main')).toContainText('PMID')
 })

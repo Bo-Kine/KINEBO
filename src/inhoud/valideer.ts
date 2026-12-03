@@ -101,6 +101,10 @@ export function valideerInhoud(ruw: RuweInhoud): Resultaat {
     const waar = `aandoening ${a.id}`
     checkRefs(waar, a.referentieIds)
     for (const t of a.testen) checkRefs(`${waar}, test "${t.naam}"`, t.referentieIds)
+    for (const v of a.rodeVlaggen) checkRefs(`${waar}, rode vlag "${v.signaal}"`, v.referentieIds)
+    // Testen en rode vlaggen verwijzen naar nummers in de lijst van de fiche
+    for (const id of [...a.testen.flatMap((t) => t.referentieIds), ...a.rodeVlaggen.flatMap((v) => v.referentieIds)])
+      if (!a.referentieIds.includes(id)) fouten.push(`${waar}: referentie "${id}" staat niet in de referentielijst van de fiche`)
     for (const f of a.fasen) {
       for (const id of f.oefeningIds) {
         const o = oefById.get(id)
@@ -123,7 +127,11 @@ export function valideerInhoud(ruw: RuweInhoud): Resultaat {
   // Ongebruikte referenties
   const gebruikt = new Set<string>([
     ...oefeningen.flatMap((o) => o.referentieIds),
-    ...aandoeningen.flatMap((a) => [...a.referentieIds, ...a.testen.flatMap((t) => t.referentieIds)]),
+    ...aandoeningen.flatMap((a) => [
+      ...a.referentieIds,
+      ...a.testen.flatMap((t) => t.referentieIds),
+      ...a.rodeVlaggen.flatMap((v) => v.referentieIds),
+    ]),
   ])
   for (const r of referenties) if (!gebruikt.has(r.id)) waarschuwingen.push(`referentie ${r.id} wordt nergens gebruikt`)
 
