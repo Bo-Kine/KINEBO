@@ -1,0 +1,34 @@
+{
+  "id": "voorbeeld-aandoening",
+  "naam": "VOORBEELD Testaandoening knie",
+  "status": "voorbeeld",
+  "zoektermen": ["test", "demo"],
+  "samenvatting": "Fictieve fiche om de schermen te testen. Bevat geen klinisch advies.",
+  "testen": [
+    { "naam": "Voorbeeldtest 1", "beschrijving": "Plaatshouder voor een klinische test.", "referentieIds": ["voorbeeld-referentie"] },
+    { "naam": "Voorbeeldtest 2", "beschrijving": "Plaatshouder voor een tweede test.", "referentieIds": [] }
+  ],
+  "rodeVlaggen": [
+    { "signaal": "Plaatshouder voor een rode vlag.", "actie": "Plaatshouder voor de actie (bv. doorverwijzen)." }
+  ],
+  "fasen": [
+    {
+      "id": "fase-1",
+      "naam": "Fase 1: voorbeeld beginfase",
+      "doelen": ["Plaatshouder doel 1", "Plaatshouder doel 2"],
+      "interventies": ["Plaatshouder interventie"],
+      "oefeningIds": ["voorbeeld-quadricepsaanspanning", "voorbeeld-brug", "voorbeeld-kuitheffen"],
+      "progressiecriteria": ["Plaatshouder criterium voor fase 2"]
+    },
+    {
+      "id": "fase-2",
+      "naam": "Fase 2: voorbeeld opbouwfase",
+      "doelen": ["Plaatshouder doel"],
+      "interventies": ["Plaatshouder interventie"],
+      "oefeningIds": ["voorbeeld-muursquat", "voorbeeld-zijwaarts-stappen", "voorbeeld-opstappen"],
+      "progressiecriteria": ["Plaatshouder criterium voor ontslag"]
+    }
+  ],
+  "referentieIds": ["voorbeeld-referentie"],
+  "laatstGecontroleerd": null
+}

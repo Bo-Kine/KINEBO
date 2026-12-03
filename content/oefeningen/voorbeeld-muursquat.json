@@ -1,0 +1,17 @@
+{
+  "id": "voorbeeld-muursquat",
+  "naam": "VOORBEELD Ondiepe kniebuiging tegen de muur",
+  "status": "voorbeeld",
+  "doel": ["kracht", "functionele training"],
+  "materiaal": ["muur"],
+  "stappen": [
+    "Sta met je rug tegen een muur, voeten een stap naar voren.",
+    "Glijd rustig naar beneden tot je knieën licht gebogen zijn.",
+    "Houd vast en kom weer omhoog."
+  ],
+  "dosering": { "sets": 3, "herhalingen": "8 × 10 seconden", "frequentie": "1× per dag" },
+  "regressie": "Minder diep buigen.",
+  "progressie": "Dieper buigen of langer vasthouden.",
+  "media": [],
+  "referentieIds": ["voorbeeld-referentie"]
+}

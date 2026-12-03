@@ -1,0 +1,17 @@
+{
+  "id": "voorbeeld-kuitheffen",
+  "naam": "VOORBEELD Op de tenen staan",
+  "status": "voorbeeld",
+  "doel": ["kracht", "stabiliteit en balans"],
+  "materiaal": ["muur"],
+  "stappen": [
+    "Sta rechtop met je handen licht tegen een muur.",
+    "Kom langzaam op je tenen.",
+    "Zak langzaam terug tot je hielen de grond raken."
+  ],
+  "dosering": { "sets": 3, "herhalingen": "15", "frequentie": "1× per dag" },
+  "regressie": "Meer steun nemen met de handen.",
+  "progressie": "Op één been.",
+  "media": [],
+  "referentieIds": []
+}

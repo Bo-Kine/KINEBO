@@ -1,0 +1,11 @@
+[
+  {
+    "id": "voorbeeld-referentie",
+    "auteurs": ["Voorbeeld A", "Voorbeeld B"],
+    "titel": "VOORBEELD: fictieve referentie, alleen om de weergave te testen (bestaat niet)",
+    "tijdschrift": "Geen echt tijdschrift",
+    "jaar": 2000,
+    "geverifieerd": false,
+    "voorbeeld": true
+  }
+]

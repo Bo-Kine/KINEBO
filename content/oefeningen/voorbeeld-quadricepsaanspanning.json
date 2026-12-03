@@ -1,0 +1,17 @@
+{
+  "id": "voorbeeld-quadricepsaanspanning",
+  "naam": "VOORBEELD Bovenbeenspier aanspannen in lig",
+  "status": "voorbeeld",
+  "doel": ["kracht", "neuromusculaire controle"],
+  "materiaal": ["handdoek", "matje"],
+  "stappen": [
+    "Lig op je rug met een opgerolde handdoek onder je knie.",
+    "Duw de achterkant van je knie in de handdoek door je bovenbeen aan te spannen.",
+    "Houd even vast en laat rustig los."
+  ],
+  "dosering": { "sets": 3, "herhalingen": "10 × 5 seconden", "frequentie": "2× per dag" },
+  "regressie": "Korter vasthouden.",
+  "progressie": "Langer vasthouden of het been licht optillen terwijl je aanspant.",
+  "media": [],
+  "referentieIds": ["voorbeeld-referentie"]
+}
