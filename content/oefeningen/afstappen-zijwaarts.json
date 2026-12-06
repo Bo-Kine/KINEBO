@@ -1,7 +1,8 @@
 {
   "id": "afstappen-zijwaarts",
   "naam": "Zijwaarts afstappen van een trede",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-06",
   "doel": [
     "kracht",
     "neuromusculaire controle"

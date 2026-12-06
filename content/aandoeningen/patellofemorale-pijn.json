@@ -1,34 +1,56 @@
 {
   "id": "patellofemorale-pijn",
   "naam": "Patellofemorale pijn",
-  "status": "te controleren",
-  "zoektermen": ["PFP", "PFPS", "patellofemoraal pijnsyndroom", "voorste kniepijn", "anterior knee pain", "chondromalacia patellae", "runner's knee", "knieschijf"],
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-06",
+  "zoektermen": [
+    "PFP",
+    "PFPS",
+    "patellofemoraal pijnsyndroom",
+    "voorste kniepijn",
+    "anterior knee pain",
+    "chondromalacia patellae",
+    "runner's knee",
+    "knieschijf"
+  ],
   "samenvatting": "Pijn rond of achter de knieschijf die uitgelokt wordt door activiteiten die het patellofemorale gewricht belasten op een gebogen knie, zoals hurken, trappen, lopen of springen (Crossley 2016). Oefentherapie gericht op heup én knie, samen met educatie en aanpassing van de belasting, vormt de basis van de behandeling (Collins 2018; Barton 2015). De indeling in drie fasen is een klinisch hulpmiddel van deze app, geen indeling uit de literatuur: de overgang naar een volgende fase gebeurt op basis van criteria, niet op basis van tijd.",
   "testen": [
     {
       "naam": "Anamnese: kerncriterium",
       "beschrijving": "Pijn rond of achter de patella, uitgelokt door minstens één activiteit die het patellofemorale gewricht belast op een gebogen knie (hurken, trap op of af, lopen, springen). Ondersteunend maar niet noodzakelijk: crepitaties, drukpijn op de facetten van de patella, een kleine zwelling, pijn bij lang zitten of bij opstaan na zitten.",
-      "referentieIds": ["crossley-2016-deel1", "willy-2019"]
+      "referentieIds": [
+        "crossley-2016-deel1",
+        "willy-2019"
+      ]
     },
     {
       "naam": "Squattest",
       "beschrijving": "Voorste kniepijn tijdens hurken. Dit is de best beschikbare klinische test. Een negatieve test maakt patellofemorale pijn minder waarschijnlijk (negatieve likelihood ratio ongeveer 0,2), maar geen enkele test bevestigt de diagnose op zich.",
-      "referentieIds": ["crossley-2016-deel1", "nunes-2013"]
+      "referentieIds": [
+        "crossley-2016-deel1",
+        "nunes-2013"
+      ]
     },
     {
       "naam": "Palpatie van de patellaranden",
       "beschrijving": "Drukpijn op de randen of facetten van de patella ondersteunt de diagnose (beperkt bewijs).",
-      "referentieIds": ["crossley-2016-deel1"]
+      "referentieIds": [
+        "crossley-2016-deel1"
+      ]
     },
     {
       "naam": "Patellaire compressie- en apprehensietests (bv. Clarke)",
       "beschrijving": "Lage sensitiviteit en beperkte diagnostische waarde. Niet gebruiken om de diagnose te bevestigen of uit te sluiten.",
-      "referentieIds": ["crossley-2016-deel1"]
+      "referentieIds": [
+        "crossley-2016-deel1"
+      ]
     },
     {
       "naam": "Instabiliteit uitsluiten",
       "beschrijving": "Een voorgeschiedenis van patellaluxatie, of het gevoel dat de knieschijf wegschiet, wijst op een aparte groep (patellofemorale instabiliteit) met een andere aanpak. Deze fiche is daar niet voor bedoeld.",
-      "referentieIds": ["crossley-2016-deel1"]
+      "referentieIds": [
+        "crossley-2016-deel1"
+      ]
     },
     {
       "naam": "Differentiaaldiagnose",
@@ -38,7 +60,9 @@
     {
       "naam": "Spierkracht heup en knie",
       "beschrijving": "Meet de kracht van de heupabductoren, de heupexorotatoren en de kniestrekkers, bv. met een handdynamometer, links en rechts. Zwakte van de heupspieren is goed gedocumenteerd bij jongeren met patellofemorale pijn. De meting dient als uitgangswaarde en om de vooruitgang op te volgen.",
-      "referentieIds": ["crossley-2016-deel1"]
+      "referentieIds": [
+        "crossley-2016-deel1"
+      ]
     },
     {
       "naam": "Bewegingskwaliteit",
@@ -48,14 +72,19 @@
     {
       "naam": "Vragenlijsten",
       "beschrijving": "Neem bij de start en tijdens de opvolging een specifieke vragenlijst af: de Anterior Knee Pain Scale (AKPS, of Kujala-score) of de KOOS-PF. Voor de KOOS-PF is de minimaal belangrijke verandering 16,4 punten.",
-      "referentieIds": ["kujala-1993", "crossley-2018-koos-pf"]
+      "referentieIds": [
+        "kujala-1993",
+        "crossley-2018-koos-pf"
+      ]
     }
   ],
   "rodeVlaggen": [
     {
       "signaal": "Trauma met vermoeden van fractuur, bv. niet kunnen steunen, geïsoleerde drukpijn op de patella of de fibulakop, of de knie niet tot 90° kunnen buigen",
       "actie": "De Ottawa knee rule toepassen. Bij een positief resultaat doorverwijzen voor beeldvorming.",
-      "referentieIds": ["bachmann-2004"]
+      "referentieIds": [
+        "bachmann-2004"
+      ]
     },
     {
       "signaal": "Warme, rode, gezwollen knie, samen met koorts of algemeen ziek zijn",
@@ -65,7 +94,9 @@
     {
       "signaal": "Kind of adolescent met kniepijn en daarnaast lies- of heuppijn, mank lopen of een beperkte heupbeweeglijkheid",
       "actie": "De heup onderzoeken. Bij vermoeden van een epifysiolyse van de femurkop: dringend doorverwijzen. Bij deze aandoening wordt de diagnose vaker laat gesteld als de pijn vooral in de knie zit.",
-      "referentieIds": ["kocher-2004"]
+      "referentieIds": [
+        "kocher-2004"
+      ]
     },
     {
       "signaal": "Rust- of nachtpijn die niet verandert met belasting, onverklaard gewichtsverlies, of kanker in de voorgeschiedenis",
@@ -178,5 +209,5 @@
     "barton-2015",
     "powers-2014"
   ],
-  "laatstGecontroleerd": null
+  "laatstGecontroleerd": "2026-12-06"
 }

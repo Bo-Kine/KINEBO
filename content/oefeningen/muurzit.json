@@ -1,7 +1,8 @@
 {
   "id": "muurzit",
   "naam": "Ondiepe muurzit",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-06",
   "doel": [
     "kracht"
   ],

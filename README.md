@@ -41,6 +41,8 @@ De pagina **Nakijken** in de app toont alles wat nog open staat.
 - Het schema zit gecomprimeerd in het deel van de link na `#`. Dat deel wordt nooit naar een server gestuurd.
 - Een schema bevat geen naam, datum of aandoening. Vrije tekst wordt gecontroleerd op datums, pijnscores, leeftijden, aansprekingen, diagnoses, lange nummers en e-mailadressen. Bij een treffer kan het schema niet gedeeld worden.
 - Het concept in de schemabouwer staat alleen in het geopende tabblad (sessionStorage).
+- De PDF's worden in de browser gemaakt (Afdrukken / Opslaan als PDF). De app stuurt ze nergens naartoe en bewaart ze niet.
+- De onderbouwing noemt geen aandoening, maar de titels van de referenties kunnen die wel laten vermoeden. Bewuste keuze van de kinesist (2026-12-06): zo laten, de PDF blijft lokaal.
 
 ## Publiceren
 

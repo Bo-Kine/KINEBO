@@ -1,7 +1,8 @@
 {
   "id": "sprong-landing",
   "naam": "Sprong met zachte landing op twee benen",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-06",
   "doel": [
     "functionele training",
     "neuromusculaire controle"

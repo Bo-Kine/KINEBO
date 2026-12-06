@@ -1,7 +1,8 @@
 {
   "id": "kniebuiging-naar-stoel",
   "naam": "Kniebuiging naar een stoel",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-06",
   "doel": [
     "kracht",
     "functionele training"

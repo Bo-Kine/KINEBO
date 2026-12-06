@@ -1,7 +1,8 @@
 {
   "id": "brug",
   "naam": "Brug",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-06",
   "doel": [
     "kracht"
   ],

@@ -21,7 +21,9 @@ async function geenHorizontaleScroll(page: Page) {
 test('overzicht: zoeken en labels', async ({ page }) => {
   await page.goto('./')
   await expect(page.getByRole('heading', { name: 'Aandoeningen knie' })).toBeVisible()
-  await expect(page.getByText('te controleren', { exact: true }).first()).toBeVisible()
+  // goedgekeurde inhoud: geen label, wel de datum van laatste controle
+  await expect(page.getByText('te controleren', { exact: true })).toHaveCount(0)
+  await expect(page.getByText(/laatste controle: \d{4}-\d{2}-\d{2}/)).toBeVisible()
   for (const zoek of ['PFP', 'voorste kniepijn', 'PATELLOFEMORALE']) {
     await page.getByLabel('Zoek aandoening').fill(zoek)
     await expect(page.getByRole('link', { name: 'Patellofemorale pijn' })).toBeVisible()
@@ -33,7 +35,8 @@ test('overzicht: zoeken en labels', async ({ page }) => {
 test('fiche → schema → link → patiëntweergave', async ({ page }, info) => {
   await page.goto('./#/aandoening/patellofemorale-pijn')
   await expect(page.getByRole('heading', { name: 'Rode vlaggen' })).toBeVisible()
-  await expect(page.getByText(/nog niet goedgekeurd door de kinesist/)).toBeVisible()
+  await expect(page.locator('.banner')).toHaveCount(0)
+  await expect(page.getByText(/goedgekeurd op \d{4}-\d{2}-\d{2}/)).toBeVisible()
   await expect(page.getByText(/^geverifieerd 2026-/).first()).toBeVisible()
   await expect(page.getByRole('link', { name: 'PMID 27343241' })).toBeVisible()
   await page.screenshot({ path: `${SCHERMEN}/fiche-${info.project.name}.png`, fullPage: true })
@@ -49,7 +52,7 @@ test('fiche → schema → link → patiëntweergave', async ({ page }, info) =>
   // dosering aanpassen
   await page.getByLabel('Sets').first().fill('4')
   await page.getByLabel(/Opmerking voor de patiënt/).first().fill('Rustig uitvoeren')
-  await expect(page.getByText(/nog niet goedgekeurd/)).toBeVisible()
+  await expect(page.getByText(/nog niet goedgekeurd/)).toHaveCount(0)
   await expect(page.getByRole('img', { name: /QR-code/ })).toBeVisible()
   await page.screenshot({ path: `${SCHERMEN}/schemabouwer-${info.project.name}.png`, fullPage: true })
 
@@ -97,7 +100,7 @@ test('patiëntweergave leesbaar op gsm', async ({ page }, info) => {
   await expect(page.getByText('Te zwaar?')).toBeVisible()
   await expect(page.getByText('Te makkelijk?')).toHaveCount(2)
   await expect(page.locator('.patient-kaart').nth(1).locator('.dosering')).toContainText('20 seconden')
-  await expect(page.getByText('te controleren').first()).toBeVisible()
+  await expect(page.getByText('te controleren')).toHaveCount(0)
   await geenHorizontaleScroll(page)
   const grootte = await page.locator('.stappen li').first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize))
   expect(grootte).toBeGreaterThanOrEqual(16)
@@ -107,6 +110,13 @@ test('patiëntweergave leesbaar op gsm', async ({ page }, info) => {
 test('beschadigde link geeft een duidelijke melding', async ({ page }) => {
   await page.goto('./#/s/1.kapot')
   await expect(page.getByRole('alert')).toContainText('nieuwe link')
+})
+
+test('verdwenen oefening in een oude link', async ({ page }) => {
+  const code = codeerSchema({ items: [{ id: 'bestaat-niet-meer', toonRegressie: false, toonProgressie: false }, { id: 'brug', toonRegressie: false, toonProgressie: false }] })
+  await page.goto(`./#/s/${code}`)
+  await expect(page.getByText('Oefening niet meer beschikbaar')).toBeVisible()
+  await expect(page.locator('.patient-kaart')).toHaveCount(2)
 })
 
 test('alle kinesistenschermen passen op gsm', async ({ page }) => {

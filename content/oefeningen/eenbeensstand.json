@@ -1,7 +1,8 @@
 {
   "id": "eenbeensstand",
   "naam": "Staan op één been",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-06",
   "doel": [
     "stabiliteit en balans",
     "neuromusculaire controle"

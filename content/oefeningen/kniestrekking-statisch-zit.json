@@ -1,7 +1,8 @@
 {
   "id": "kniestrekking-statisch-zit",
   "naam": "Knie statisch strekken in zit",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-06",
   "doel": [
     "kracht",
     "neuromusculaire controle"
