@@ -58,7 +58,7 @@ for (const [id, aantalFasen, pmid] of [
     await expect(page.getByRole('button', { name: 'Alle oefeningen van deze fase naar het schema' })).toHaveCount(aantalFasen)
     await expect(page.getByRole('link', { name: pmid })).toBeVisible()
     await geenHorizontaleScroll(page)
-    await page.screenshot({ path: `${SCHERMEN}/fiche-${id}-${info.project.name}.png`, fullPage: true })
+    await page.screenshot({ path: `${SCHERMEN}/fiche-${id}-${info.project.name}.png`, fullPage: info.project.name === 'desktop' })
   })
 }
 
@@ -69,7 +69,7 @@ test('fiche → schema → link → patiëntweergave', async ({ page }, info) =>
   await expect(page.getByText(/goedgekeurd op \d{4}-\d{2}-\d{2}/)).toBeVisible()
   await expect(page.getByText(/^geverifieerd 2026-/).first()).toBeVisible()
   await expect(page.getByRole('link', { name: 'PMID 27343241' })).toBeVisible()
-  await page.screenshot({ path: `${SCHERMEN}/fiche-${info.project.name}.png`, fullPage: true })
+  await page.screenshot({ path: `${SCHERMEN}/fiche-${info.project.name}.png`, fullPage: info.project.name === 'desktop' })
   await page.getByRole('button', { name: 'Alle oefeningen van deze fase naar het schema' }).first().click()
   await expect(page.getByRole('status')).toContainText('6 oefening(en) toegevoegd')
 
@@ -84,7 +84,7 @@ test('fiche → schema → link → patiëntweergave', async ({ page }, info) =>
   await page.getByLabel(/Opmerking voor de patiënt/).first().fill('Rustig uitvoeren')
   await expect(page.getByText(/nog niet goedgekeurd/)).toHaveCount(0)
   await expect(page.getByRole('img', { name: /QR-code/ })).toBeVisible()
-  await page.screenshot({ path: `${SCHERMEN}/schemabouwer-${info.project.name}.png`, fullPage: true })
+  await page.screenshot({ path: `${SCHERMEN}/schemabouwer-${info.project.name}.png`, fullPage: info.project.name === 'desktop' })
 
   const link = await page.getByLabel('Link voor de patiënt').inputValue()
   expect(link).toMatch(/#\/s\/1\.[A-Za-z0-9_-]+$/)
