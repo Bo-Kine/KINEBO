@@ -1,0 +1,29 @@
+{
+  "id": "kniestrekking-zit-gewicht",
+  "naam": "Knie strekken in zit met enkelgewicht",
+  "status": "te controleren",
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "stoel",
+    "gewicht"
+  ],
+  "stappen": [
+    "Zit rechtop op een stoel, met een enkelgewicht rond je enkel.",
+    "Strek je knie rustig tot je been gestrekt is.",
+    "Houd even vast.",
+    "Laat je been in 2 à 3 tellen weer zakken."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Zonder gewicht, of een kleinere beweging.",
+  "progressie": "Een zwaarder gewicht, of langer vasthouden in de gestrekte stand.",
+  "media": [],
+  "referentieIds": [
+    "juhl-2014"
+  ]
+}

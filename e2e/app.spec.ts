@@ -22,15 +22,45 @@ test('overzicht: zoeken en labels', async ({ page }) => {
   await page.goto('./')
   await expect(page.getByRole('heading', { name: 'Aandoeningen knie' })).toBeVisible()
   // goedgekeurde inhoud: geen label, wel de datum van laatste controle
-  await expect(page.getByText('te controleren', { exact: true })).toHaveCount(0)
-  await expect(page.getByText(/laatste controle: \d{4}-\d{2}-\d{2}/)).toBeVisible()
-  for (const zoek of ['PFP', 'voorste kniepijn', 'PATELLOFEMORALE']) {
+  const pfp = page.locator('.kaart', { has: page.getByRole('link', { name: 'Patellofemorale pijn' }) })
+  await expect(pfp.getByText('te controleren', { exact: true })).toHaveCount(0)
+  await expect(pfp.getByText(/laatste controle: \d{4}-\d{2}-\d{2}/)).toBeVisible()
+  // niet goedgekeurde inhoud: zichtbaar label en nog geen controledatum
+  for (const naam of ['VKB-reconstructie', 'Knieartrose']) {
+    const kaart = page.locator('.kaart', { has: page.getByRole('link', { name: naam }) })
+    await expect(kaart.getByText('te controleren', { exact: true })).toBeVisible()
+    await expect(kaart.getByText('nog niet gecontroleerd')).toBeVisible()
+  }
+  for (const [zoek, naam] of [
+    ['PFP', 'Patellofemorale pijn'],
+    ['voorste kniepijn', 'Patellofemorale pijn'],
+    ['PATELLOFEMORALE', 'Patellofemorale pijn'],
+    ['kruisband', 'VKB-reconstructie'],
+    ['gonartrose', 'Knieartrose'],
+  ]) {
     await page.getByLabel('Zoek aandoening').fill(zoek)
-    await expect(page.getByRole('link', { name: 'Patellofemorale pijn' })).toBeVisible()
+    await expect(page.getByRole('link', { name: naam })).toBeVisible()
+    await expect(page.locator('.kaart')).toHaveCount(1)
   }
   await page.getByLabel('Zoek aandoening').fill('bestaatniet')
   await expect(page.getByText(/Geen aandoening gevonden/)).toBeVisible()
 })
+
+for (const [id, aantalFasen, pmid] of [
+  ['vkb-reconstructie', 5, 'PMID 22402434'],
+  ['knieartrose', 3, 'PMID 31278997'],
+] as const) {
+  test(`fiche ${id}: te controleren en volledig`, async ({ page }, info) => {
+    await page.goto(`./#/aandoening/${id}`)
+    await expect(page.locator('.banner')).toBeVisible()
+    await expect(page.getByText('te controleren', { exact: true }).first()).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Rode vlaggen' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Alle oefeningen van deze fase naar het schema' })).toHaveCount(aantalFasen)
+    await expect(page.getByRole('link', { name: pmid })).toBeVisible()
+    await geenHorizontaleScroll(page)
+    await page.screenshot({ path: `${SCHERMEN}/fiche-${id}-${info.project.name}.png`, fullPage: true })
+  })
+}
 
 test('fiche → schema → link → patiëntweergave', async ({ page }, info) => {
   await page.goto('./#/aandoening/patellofemorale-pijn')
@@ -80,18 +110,18 @@ test('privacycontrole blokkeert delen', async ({ page }) => {
 
 test('bibliotheek: filters op fase, doel en materiaal', async ({ page }) => {
   await page.goto('./#/oefeningen')
-  await expect(page.getByRole('status')).toHaveText('13 van 13 oefeningen')
+  await expect(page.getByRole('status')).toHaveText('30 van 30 oefeningen')
   await page.getByLabel('Fase').selectOption('patellofemorale-pijn/fase-1')
-  await expect(page.getByRole('status')).toHaveText('6 van 13 oefeningen')
+  await expect(page.getByRole('status')).toHaveText('6 van 30 oefeningen')
   await page.getByLabel('Materiaal').selectOption('muur')
-  await expect(page.getByRole('status')).toHaveText('1 van 13 oefeningen')
+  await expect(page.getByRole('status')).toHaveText('1 van 30 oefeningen')
   await page.getByLabel('Fase').selectOption('')
   await page.getByLabel('Materiaal').selectOption('')
   await page.getByLabel('Doel').selectOption('functionele training')
-  await expect(page.getByRole('status')).toHaveText('4 van 13 oefeningen')
+  await expect(page.getByRole('status')).toHaveText('10 van 30 oefeningen')
   await page.getByLabel('Doel').selectOption('')
   await page.getByLabel('Materiaal').selectOption('__geen__')
-  await expect(page.getByRole('status')).toHaveText('3 van 13 oefeningen')
+  await expect(page.getByRole('status')).toHaveText('9 van 30 oefeningen')
 })
 
 test('patiëntweergave leesbaar op gsm', async ({ page }, info) => {

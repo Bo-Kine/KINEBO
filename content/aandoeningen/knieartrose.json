@@ -1,0 +1,162 @@
+{
+  "id": "knieartrose",
+  "naam": "Knieartrose",
+  "status": "te controleren",
+  "zoektermen": ["artrose", "gonartrose", "osteoartritis", "osteoarthritis", "OA", "slijtage", "kraakbeen"],
+  "samenvatting": "Langdurige kniepijn met ochtendstijfheid van korte duur en een verminderde functie. De diagnose kan klinisch gesteld worden (Zhang 2010). De basisbehandeling bestaat uit educatie en een gestructureerd oefenprogramma, aangevuld met gewichtsbeheersing bij overgewicht (Bannuru 2019; Kolasinski 2020). De indeling in drie fasen is een klinisch hulpmiddel van deze app, geen indeling uit de literatuur. De overgang gebeurt op basis van criteria, en de behandeling verschuift geleidelijk naar zelfmanagement.",
+  "testen": [
+    {
+      "naam": "Klinische diagnose",
+      "beschrijving": "De meest bruikbare kenmerken zijn drie symptomen (langdurige kniepijn, ochtendstijfheid van korte duur, verminderde functie) en drie tekens (crepitaties, beperkte beweeglijkheid, benige verbreding). Hoe meer kenmerken aanwezig zijn, hoe waarschijnlijker de diagnose. Een grondig klinisch onderzoek alleen kan de diagnose met vertrouwen stellen.",
+      "referentieIds": ["zhang-2010"]
+    },
+    {
+      "naam": "Functietesten",
+      "beschrijving": "De minimale kernset volgens OARSI is de 30 seconden sit-to-stand-test, de 40 meter snelwandeltest en een traptest. Aanvullend: de Timed Up and Go en de 6 minuten wandeltest. Te gebruiken bij de start en tijdens de opvolging, naast een vragenlijst.",
+      "referentieIds": ["dobson-2013"]
+    },
+    {
+      "naam": "Vragenlijst",
+      "beschrijving": "De KOOS meet pijn, symptomen, dagelijkse activiteiten, sport en levenskwaliteit.",
+      "referentieIds": ["roos-1998"]
+    },
+    {
+      "naam": "Spierkracht en bewegingsuitslag",
+      "beschrijving": "Meet de kracht van de quadriceps (bv. met een handdynamometer) en de bewegingsuitslag van de knie, links en rechts, als uitgangswaarde voor het oefenprogramma.",
+      "referentieIds": []
+    },
+    {
+      "naam": "Lichaamsgewicht en activiteitenniveau",
+      "beschrijving": "Breng het lichaamsgewicht en het huidige activiteitenniveau in kaart. Bij overgewicht is gewichtsverlies sterk aanbevolen; in de IDEA-studie gaf een dieet samen met oefenen minder pijn en een betere functie dan oefenen alleen.",
+      "referentieIds": ["kolasinski-2020", "messier-2013"]
+    }
+  ],
+  "rodeVlaggen": [
+    {
+      "signaal": "Warme, rode, gezwollen knie, met koorts of algemeen ziek zijn",
+      "actie": "Vermoeden van een septische artritis of een kristalartritis: dringend doorverwijzen.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Lange ochtendstijfheid, of zwelling van meerdere gewrichten",
+      "actie": "Past niet bij het typische beeld van artrose, waarbij de ochtendstijfheid kort duurt. Denk aan een inflammatoire artritis en verwijs door naar de arts.",
+      "referentieIds": ["zhang-2010"]
+    },
+    {
+      "signaal": "Trauma met vermoeden van fractuur, bv. niet kunnen steunen of drukpijn op de patella of de fibulakop",
+      "actie": "De Ottawa knee rule toepassen. Bij een positief resultaat doorverwijzen voor beeldvorming.",
+      "referentieIds": ["bachmann-2004"]
+    },
+    {
+      "signaal": "Rust- of nachtpijn die niet verandert met belasting, onverklaard gewichtsverlies, of kanker in de voorgeschiedenis",
+      "actie": "Doorverwijzen naar de arts voor verder onderzoek.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Pijn, zwelling of warmte van de kuit",
+      "actie": "Vermoeden van een trombose: dringend doorverwijzen.",
+      "referentieIds": []
+    }
+  ],
+  "fasen": [
+    {
+      "id": "start",
+      "naam": "Fase 1: educatie en starten met oefenen",
+      "doelen": [
+        "De patiënt begrijpt wat artrose is en weet dat bewegen veilig en zinvol is.",
+        "Een oefenprogramma is gestart dat de patiënt aankan.",
+        "Afspraken over hoe de belasting aan te passen bij een opflakkering."
+      ],
+      "interventies": [
+        "Educatie over artrose en een gestructureerd oefenprogramma op het droge vormen samen de basisbehandeling. Bij overgewicht komt daar gewichtsbeheersing bij (Bannuru 2019).",
+        "Oefentherapie vermindert de pijn en verbetert de functie. Het effect houdt 2 tot 6 maanden na de behandeling aan, en ernstige nevenwerkingen werden niet gemeld (Fransen 2015).",
+        "Specifieke quadricepsoefeningen gaven meer pijnvermindering dan oefeningen voor het hele been (Juhl 2014).",
+        "Gewichtsverlies bij overgewicht, en programma's voor zelfmanagement, zijn sterk aanbevolen (Kolasinski 2020).",
+        "Een wandelstok kan de knie ontlasten (sterk aanbevolen) (Kolasinski 2020)."
+      ],
+      "oefeningIds": [
+        "quadricepsaanspanning-lig",
+        "gestrekt-been-heffen",
+        "kniestrekking-statisch-zit",
+        "hielglijden",
+        "fietsen-hometrainer",
+        "opstaan-uit-stoel",
+        "wandelprogramma"
+      ],
+      "progressiecriteria": [
+        "Het oefenprogramma lukt aan de voorgeschreven dosering, en de pijn is de volgende dag niet toegenomen (klinische afspraak, geen vaste grens uit de literatuur).",
+        "De patiënt kent de afspraken om de belasting aan te passen bij een opflakkering."
+      ]
+    },
+    {
+      "id": "opbouw",
+      "naam": "Fase 2: kracht en functie opbouwen",
+      "doelen": [
+        "Meer kracht in de quadriceps en de heupspieren.",
+        "Betere prestaties op de functietesten (sit-to-stand, snelwandelen, trap).",
+        "Een groter uithoudingsvermogen."
+      ],
+      "interventies": [
+        "Oefenen onder begeleiding, minstens 3 keer per week, gaf meer pijnvermindering (Juhl 2014).",
+        "Programma's met één duidelijk doel (uithouding, quadricepskracht of functionele prestatie) waren doeltreffender dan programma's die verschillende soorten oefeningen combineerden (Juhl 2014).",
+        "Evenwichtsoefeningen zijn voorwaardelijk aanbevolen (Kolasinski 2020).",
+        "Oefenen in water is een mogelijkheid, afhankelijk van bijkomende aandoeningen (Bannuru 2019).",
+        "Een voorbeeld van een programma met educatie en begeleide neuromusculaire oefentherapie is GLA:D (registerstudie, Skou 2017)."
+      ],
+      "oefeningIds": [
+        "kniestrekking-zit-gewicht",
+        "kniebuiging-naar-stoel",
+        "opstappen",
+        "trap-oefenen",
+        "brug",
+        "heupabductie-zijlig",
+        "tandemstand",
+        "eenbeensstand",
+        "fietsen-hometrainer",
+        "wandelprogramma"
+      ],
+      "progressiecriteria": [
+        "Duidelijke verbetering op de functietesten en op de KOOS ten opzichte van de start (Dobson 2013; Roos 1998).",
+        "De patiënt voert het programma grotendeels zelfstandig en correct uit."
+      ]
+    },
+    {
+      "id": "zelfmanagement",
+      "naam": "Fase 3: zelfmanagement en onderhoud",
+      "doelen": [
+        "De patiënt blijft zelfstandig oefenen en fysiek actief.",
+        "De patiënt weet hoe een opflakkering op te vangen."
+      ],
+      "interventies": [
+        "Een onderhoudsprogramma afspreken: het effect van oefentherapie neemt af na het stoppen van de begeleiding (Fransen 2015).",
+        "Zelfmanagement en fysieke activiteit in het dagelijks leven ondersteunen (Kolasinski 2020).",
+        "Indien nodig af en toe opvolgen of het programma bijsturen."
+      ],
+      "oefeningIds": [
+        "kniestrekking-zit-gewicht",
+        "opstaan-uit-stoel",
+        "splitsquat",
+        "trap-oefenen",
+        "eenbeensstand",
+        "wandelprogramma"
+      ],
+      "progressiecriteria": [
+        "De patiënt oefent zelfstandig verder met een onderhoudsprogramma.",
+        "Het resultaat op de functietesten en de KOOS blijft behouden bij de opvolging."
+      ]
+    }
+  ],
+  "referentieIds": [
+    "zhang-2010",
+    "dobson-2013",
+    "roos-1998",
+    "kolasinski-2020",
+    "messier-2013",
+    "bachmann-2004",
+    "bannuru-2019",
+    "fransen-2015",
+    "juhl-2014",
+    "skou-2017"
+  ],
+  "laatstGecontroleerd": null
+}

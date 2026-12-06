@@ -1,0 +1,27 @@
+{
+  "id": "opstaan-uit-stoel",
+  "naam": "Opstaan uit een stoel",
+  "status": "te controleren",
+  "doel": [
+    "kracht",
+    "functionele training"
+  ],
+  "materiaal": [
+    "stoel"
+  ],
+  "stappen": [
+    "Zit vooraan op een stevige stoel, met je voeten plat op de grond op heupbreedte.",
+    "Leun licht voorover en sta op zonder je handen te gebruiken, als dat lukt.",
+    "Sta volledig rechtop.",
+    "Ga rustig en gecontroleerd weer zitten."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Een hogere stoel, of met je handen helpen op de armleuningen.",
+  "progressie": "Een lagere stoel, trager neerzitten, of een gewicht vasthouden.",
+  "media": [],
+  "referentieIds": []
+}

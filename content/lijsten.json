@@ -1,4 +1,20 @@
 {
-  "doelen": ["kracht", "mobiliteit", "stabiliteit en balans", "uithouding", "functionele training", "neuromusculaire controle"],
-  "materiaal": ["elastiek", "step of trede", "stoel", "muur", "handdoek", "matje", "gewicht"]
+  "doelen": [
+    "kracht",
+    "mobiliteit",
+    "stabiliteit en balans",
+    "uithouding",
+    "functionele training",
+    "neuromusculaire controle"
+  ],
+  "materiaal": [
+    "elastiek",
+    "step of trede",
+    "stoel",
+    "muur",
+    "handdoek",
+    "matje",
+    "gewicht",
+    "hometrainer"
+  ]
 }

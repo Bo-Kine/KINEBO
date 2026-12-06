@@ -1,0 +1,230 @@
+{
+  "id": "vkb-reconstructie",
+  "naam": "Revalidatie na VKB-reconstructie",
+  "status": "te controleren",
+  "zoektermen": ["VKB", "voorste kruisband", "kruisband", "ACL", "ACLR", "anterior cruciate ligament", "kruisbandreconstructie", "kruisbandoperatie"],
+  "samenvatting": "Revalidatie voor en na een reconstructie van de voorste kruisband. De KNGF-richtlijn beveelt een preoperatieve fase aan en drie postoperatieve fasen op basis van criteria: herstel van stoornissen, sportspecifieke training en terugkeer naar sport. De revalidatie duurt 9 tot 12 maanden (van Melick 2016). In deze fiche is de eerste postoperatieve fase opgesplitst in een vroege fase en een fase voor kracht en controle; de criteria komen grotendeels uit Adams 2012. De tijdsaanduidingen zijn richtwaarden: een volgende fase start pas als aan de criteria voldaan is. Afspraken van de chirurg (type transplantaat, bijkomende ingrepen) gaan altijd voor.",
+  "testen": [
+    {
+      "naam": "Zwelling: aangepaste stroke test",
+      "beschrijving": "Gradeer de zwelling van nul tot 3+. Een spoor van zwelling of minder is een criterium om de belasting op te drijven, bv. voor de start van de looptraining. Volg de zwelling op na elke verhoging van de belasting.",
+      "referentieIds": ["adams-2012"]
+    },
+    {
+      "naam": "Bewegingsuitslag",
+      "beschrijving": "Meet de strekking en de buiging en vergelijk met de andere knie. Ook een klein strekdeficit (3° tot 5°) heeft een nadelige invloed op het resultaat. Volledige strekking vroeg na de operatie verkleint het risico op arthrofibrose.",
+      "referentieIds": ["adams-2012"]
+    },
+    {
+      "naam": "Quadricepsactivatie",
+      "beschrijving": "Kan de patiënt de quadriceps actief aanspannen, met een zichtbare beweging van de patella naar boven? Lukt het gestrekte been heffen zonder strekdeficit?",
+      "referentieIds": ["adams-2012"]
+    },
+    {
+      "naam": "Kracht van de quadriceps (quadricepsindex)",
+      "beschrijving": "De kracht van het geopereerde been gedeeld door die van het gezonde been, gemeten met een dynamometer. Dit is een criterium bij elke fase: meer dan 60%, daarna minstens 80%, en minstens 90% voor de terugkeer naar sport. Een meer symmetrische quadricepskracht vóór de terugkeer naar sport hangt samen met minder nieuwe knieletsels.",
+      "referentieIds": ["adams-2012", "grindem-2016"]
+    },
+    {
+      "naam": "Hoptests",
+      "beschrijving": "Single hop, triple hop en crossover hop voor afstand, en de 6 meter timed hop. Bereken telkens het verschil met het andere been (de limb symmetry index). Te starten vanaf ongeveer 12 weken, als de quadricepsindex minstens 80% is, met hooguit een spoor van zwelling, een volledige bewegingsuitslag en pijnvrij hinken. Een normale hoptest sluit een tekort niet uit (lage sensitiviteit), een afwijkende test bevestigt het wel (hoge specificiteit).",
+      "referentieIds": ["noyes-1991", "adams-2012"]
+    },
+    {
+      "naam": "Testbatterij voor de overgang naar een volgende fase",
+      "beschrijving": "Gebruik een combinatie van krachttesten, hoptesten, bewegingskwaliteit en psychologische testen om de progressie te sturen, en om te beslissen of de patiënt klaar is voor de terugkeer naar sport.",
+      "referentieIds": ["van-melick-2016"]
+    },
+    {
+      "naam": "Vragenlijsten",
+      "beschrijving": "De KOOS meet pijn, symptomen, dagelijkse activiteiten, sport en levenskwaliteit. Ze is ontwikkeld voor knieletsels en gevalideerd bij VKB-reconstructie. De ACL-RSI meet de psychologische bereidheid om terug te keren naar sport.",
+      "referentieIds": ["roos-1998", "webster-2008"]
+    }
+  ],
+  "rodeVlaggen": [
+    {
+      "signaal": "Koorts, toenemende roodheid of warmte rond de wonde, wondvocht, of een toenemende pijn en zwelling in de dagen na de operatie",
+      "actie": "Vermoeden van een infectie: dezelfde dag contact opnemen met de chirurg of de spoedgevallendienst.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Pijn, zwelling of warmte van de kuit, eventueel met kortademigheid of pijn op de borst",
+      "actie": "Vermoeden van een trombose of longembolie: dringend doorverwijzen.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Strekdeficit dat na 2 weken niet verbetert of opnieuw toeneemt",
+      "actie": "Eerst gerichte rekoefeningen met lage belasting en lange duur (knie laten uithangen in buiklig). Blijft het strekdeficit, overleg dan met de chirurg (bv. arthrofibrose).",
+      "referentieIds": ["adams-2012"]
+    },
+    {
+      "signaal": "Een nieuw verdraaiingstrauma met een snelle zwelling, of opnieuw een gevoel van wegzakken van de knie",
+      "actie": "Vermoeden van een nieuw letsel of een falen van het transplantaat: overleg met de chirurg.",
+      "referentieIds": []
+    }
+  ],
+  "fasen": [
+    {
+      "id": "preoperatief",
+      "naam": "Preoperatieve fase (prehabilitatie)",
+      "doelen": [
+        "Volledige strekking, weinig of geen zwelling, en het gestrekte been heffen zonder strekdeficit.",
+        "De kracht van de quadriceps zo goed mogelijk behouden of verbeteren.",
+        "De patiënt weet wat de revalidatie inhoudt en hoe lang ze duurt."
+      ],
+      "interventies": [
+        "Een prehabilitatiefase is aanbevolen vóór de reconstructie (van Melick 2016).",
+        "Krachttraining van de quadriceps, en training van het evenwicht en de neuromusculaire controle (Adams 2012).",
+        "Uitleg over het verloop van de revalidatie: 9 tot 12 maanden, op basis van criteria (van Melick 2016)."
+      ],
+      "oefeningIds": [
+        "quadricepsaanspanning-lig",
+        "gestrekt-been-heffen",
+        "fietsen-hometrainer",
+        "muurzit",
+        "kniebuiging-naar-stoel",
+        "eenbeensstand"
+      ],
+      "progressiecriteria": [
+        "Volledige strekking, minimale of geen zwelling, en het gestrekte been heffen zonder strekdeficit vóór de operatie: dat hangt samen met een beter resultaat (Adams 2012).",
+        "Streefwaarde vóór de operatie: een quadricepsindex boven 90% (Adams 2012)."
+      ]
+    },
+    {
+      "id": "vroeg-postoperatief",
+      "naam": "Fase 1: vroeg postoperatief (richtwaarde week 0 tot 2)",
+      "doelen": [
+        "Volledige strekking zo snel mogelijk.",
+        "Een actieve aanspanning van de quadriceps.",
+        "De zwelling en pijn onder controle krijgen.",
+        "Wandelen zonder krukken, met een gestrekte knie."
+      ],
+      "interventies": [
+        "Oefeningen voor de bewegingsuitslag, met voorrang voor de strekking. Bij een strekdeficit na 2 weken: de knie laten uithangen in buiklig (Adams 2012).",
+        "Quadricepsactivatie. Neuromusculaire elektrostimulatie (NMES) als aanvulling verbetert de quadricepskracht en de functie in de eerste weken (Hauger 2018).",
+        "Fysische modaliteiten kunnen in de vroege fase helpen bij pijn, zwelling en een beperkte bewegingsuitslag, als aanvulling op oefentherapie (Kotsifaki 2023).",
+        "Looptraining: krukken afbouwen zodra de patiënt pijnvrij wandelt (Adams 2012).",
+        "Na een hamstringtransplantaat: geen hamstringoefeningen tegen weerstand tot 12 weken. Na een meniscushechting: de afspraken van de chirurg volgen (Adams 2012)."
+      ],
+      "oefeningIds": [
+        "quadricepsaanspanning-lig",
+        "gestrekt-been-heffen",
+        "hielglijden",
+        "knie-strekken-buiklig",
+        "fietsen-hometrainer",
+        "kniestrekking-statisch-zit"
+      ],
+      "progressiecriteria": [
+        "Volledige strekking en een buiging van meer dan 110° (Adams 2012).",
+        "Het gestrekte been heffen zonder strekdeficit (Adams 2012).",
+        "Wandelen zonder krukken, met een gestrekte knie, en de trap op en af met afwisselende voeten (Adams 2012).",
+        "Fietsen op de hometrainer zonder problemen (Adams 2012)."
+      ]
+    },
+    {
+      "id": "kracht-controle",
+      "naam": "Fase 2: kracht en neuromusculaire controle (richtwaarde week 2 tot 12)",
+      "doelen": [
+        "De buiging binnen 10° van de andere knie, daarna een volledige bewegingsuitslag.",
+        "De quadricepsindex boven 60%, daarna minstens 80%.",
+        "Een normaal looppatroon, met hooguit een spoor van zwelling."
+      ],
+      "interventies": [
+        "Oefeningen in gesloten keten (bv. muurzit, opstappen) in een pijnvrij bereik, aanvankelijk ongeveer 0° tot 60° (Adams 2012).",
+        "Oefeningen in open keten voor de quadriceps: aanvankelijk van 90° naar 45°, tegen week 12 opgebouwd tot 90° naar 10° (Adams 2012). Een meta-analyse vond geen verschil in laxiteit, kracht of functie tussen open en gesloten keten, ook niet bij een vroege start (Perriman 2018).",
+        "Evenwichtstraining en neuromusculaire training (Adams 2012).",
+        "Oefentherapie is de kern van de revalidatie; over de beste dosering is weinig bekend (Kotsifaki 2023).",
+        "NMES voortzetten zolang de quadricepsindex onder 80% blijft (Adams 2012)."
+      ],
+      "oefeningIds": [
+        "muurzit",
+        "kniebuiging-naar-stoel",
+        "kniestrekking-zit-elastiek",
+        "opstappen",
+        "afstappen-zijwaarts",
+        "brug",
+        "kuitheffen",
+        "eenbeensstand",
+        "eenbenige-squat-reiken",
+        "zijwaarts-stappen-elastiek",
+        "fietsen-hometrainer",
+        "hamstringcurl-elastiek"
+      ],
+      "progressiecriteria": [
+        "Een volledige bewegingsuitslag en een normaal looppatroon (Adams 2012).",
+        "Een quadricepsindex van minstens 80% (Adams 2012).",
+        "Hooguit een spoor van zwelling op de stroke test (Adams 2012).",
+        "Voor de start van de looptraining: minstens 8 weken na de operatie, aan de bovenstaande criteria voldaan, en de patiënt kent de regels om de belasting aan te passen bij pijn of zwelling (Adams 2012)."
+      ]
+    },
+    {
+      "id": "sportspecifiek",
+      "naam": "Fase 3: sportspecifieke training (richtwaarde vanaf 3 maanden)",
+      "doelen": [
+        "Lopen, springen en van richting veranderen met een goede techniek.",
+        "Een quadricepsindex en hoptests van minstens 90%.",
+        "Vertrouwen in de knie opbouwen."
+      ],
+      "interventies": [
+        "Een looptraining die geleidelijk wordt opgebouwd: eerst afwisselend wandelen en joggen, daarna langere afstanden en een hoger tempo. Niet meer dan 4 keer per week en niet op twee opeenvolgende dagen. Ga pas een stap verder als de knie niet meer zwelt of pijn doet (Adams 2012).",
+        "Wendbaarheidsoefeningen, plyometrie en sportspecifieke oefeningen, als de looptraining geen zwelling of pijn geeft en de patiënt de techniek onder begeleiding beheerst (Adams 2012).",
+        "Eenbenige krachttraining verder opbouwen tot een quadricepsindex van minstens 90% (Adams 2012).",
+        "Hoptests vanaf ongeveer 12 weken, als aan de voorwaarden voldaan is (Adams 2012)."
+      ],
+      "oefeningIds": [
+        "wandelen-joggen",
+        "splitsquat",
+        "eenbenige-squat-reiken",
+        "afstappen-zijwaarts",
+        "sprong-landing",
+        "hinken-ter-plaatse",
+        "zijwaartse-sprongen",
+        "snelle-richtingsverandering",
+        "hamstringcurl-elastiek"
+      ],
+      "progressiecriteria": [
+        "Een quadricepsindex van minstens 90% en alle hoptests minstens 90% (Adams 2012; Grindem 2016).",
+        "Een score boven 90 op de vragenlijsten voor kniefunctie (Grindem 2016).",
+        "Een goede bewegingskwaliteit en psychologische bereidheid, bv. gemeten met de ACL-RSI (van Melick 2016; Webster 2008)."
+      ]
+    },
+    {
+      "id": "terugkeer-sport",
+      "naam": "Fase 4: terugkeer naar sport (richtwaarde vanaf 9 maanden voor pivoterende sporten)",
+      "doelen": [
+        "Een veilige terugkeer naar het gewenste sportniveau.",
+        "Een zo klein mogelijk risico op een nieuw knieletsel."
+      ],
+      "interventies": [
+        "De terugkeer naar sport is een continuüm, geen moment: de beslissing nemen kinesist, sporter en trainer bij voorkeur samen (Ardern 2016). Eerst deelnemen aan trainingen, daarna geleidelijk opbouwen naar competitie (Adams 2012).",
+        "Bij pivoterende sporten daalde het risico op een nieuw letsel met elke maand dat de terugkeer werd uitgesteld, tot 9 maanden na de operatie (Grindem 2016).",
+        "De pijn, de zwelling en de bewegingsuitslag blijven opvolgen tijdens de opbouw (Adams 2012).",
+        "Krachttraining en neuromusculaire training blijven onderhouden."
+      ],
+      "oefeningIds": [
+        "snelle-richtingsverandering",
+        "zijwaartse-sprongen",
+        "hinken-ter-plaatse",
+        "splitsquat",
+        "eenbenige-squat-reiken"
+      ],
+      "progressiecriteria": [
+        "Terug in competitie zonder toename van pijn of zwelling.",
+        "De patiënt kent een onderhoudsprogramma voor kracht en neuromusculaire controle."
+      ]
+    }
+  ],
+  "referentieIds": [
+    "van-melick-2016",
+    "adams-2012",
+    "grindem-2016",
+    "kotsifaki-2023",
+    "ardern-2016",
+    "perriman-2018",
+    "hauger-2018",
+    "noyes-1991",
+    "roos-1998",
+    "webster-2008"
+  ],
+  "laatstGecontroleerd": null
+}

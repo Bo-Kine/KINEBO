@@ -1,0 +1,28 @@
+{
+  "id": "tandemstand",
+  "naam": "Staan met de voeten achter elkaar",
+  "status": "te controleren",
+  "doel": [
+    "stabiliteit en balans"
+  ],
+  "materiaal": [
+    "muur"
+  ],
+  "stappen": [
+    "Sta naast een muur of een aanrecht, zodat je steun kunt nemen als dat nodig is.",
+    "Zet één voet recht voor de andere, de hiel tegen de tenen.",
+    "Blijf rechtop staan en kijk recht vooruit.",
+    "Wissel na de afgesproken tijd de voeten om."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "30 seconden",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "De voeten een beetje naast elkaar zetten, of met de vingertoppen steun nemen.",
+  "progressie": "Zonder steun, met de ogen dicht, of achter elkaar wandelen over een lijn.",
+  "media": [],
+  "referentieIds": [
+    "kolasinski-2020"
+  ]
+}

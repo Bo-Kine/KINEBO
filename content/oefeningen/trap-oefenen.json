@@ -1,0 +1,27 @@
+{
+  "id": "trap-oefenen",
+  "naam": "Trap op en af oefenen",
+  "status": "te controleren",
+  "doel": [
+    "functionele training",
+    "kracht"
+  ],
+  "materiaal": [
+    "step of trede"
+  ],
+  "stappen": [
+    "Gebruik een trap met een leuning.",
+    "Ga de trap op met afwisselende voeten, zo goed als dat lukt.",
+    "Ga rustig en gecontroleerd weer naar beneden.",
+    "Neem steun aan de leuning zoveel als nodig."
+  ],
+  "dosering": {
+    "sets": 2,
+    "herhalingen": "1 trap op en af",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Minder treden, of per trede beide voeten bijzetten.",
+  "progressie": "Meer herhalingen of meer treden, met minder steun aan de leuning.",
+  "media": [],
+  "referentieIds": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "zijwaartse-sprongen",
+  "naam": "Zijwaarts springen over een lijn",
+  "status": "te controleren",
+  "doel": [
+    "functionele training",
+    "neuromusculaire controle"
+  ],
+  "materiaal": [],
+  "stappen": [
+    "Sta naast een lijn op de grond.",
+    "Spring zijwaarts over de lijn en weer terug.",
+    "Land telkens zacht en gecontroleerd, met je knieën boven je voeten.",
+    "Begin op twee benen; ga pas over op één been als je kinesist dat aangeeft."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10 sprongen",
+    "frequentie": "2× per week"
+  },
+  "regressie": "Kleiner springen, of eerst stappen in plaats van springen.",
+  "progressie": "Op één been, sneller, of verder springen.",
+  "media": [],
+  "referentieIds": []
+}

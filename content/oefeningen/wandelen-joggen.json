@@ -1,0 +1,27 @@
+{
+  "id": "wandelen-joggen",
+  "naam": "Afwisselend wandelen en joggen",
+  "status": "te controleren",
+  "doel": [
+    "uithouding",
+    "functionele training"
+  ],
+  "materiaal": [],
+  "stappen": [
+    "Start pas als je kinesist het aangeeft.",
+    "Wissel stukken wandelen en joggen af, volgens de afstanden die je kinesist opgeeft.",
+    "Ga pas een stap verder als de knie na de training niet meer gezwollen of pijnlijk is dan ervoor.",
+    "Train niet twee dagen na elkaar."
+  ],
+  "dosering": {
+    "sets": 1,
+    "herhalingen": "volgens het schema van je kinesist",
+    "frequentie": "om de andere dag, max. 4× per week"
+  },
+  "regressie": "Een stap teruggaan in het schema.",
+  "progressie": "De jogstukken verlengen, daarna de afstand en het tempo verhogen.",
+  "media": [],
+  "referentieIds": [
+    "adams-2012"
+  ]
+}

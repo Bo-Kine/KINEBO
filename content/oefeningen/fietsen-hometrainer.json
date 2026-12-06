@@ -1,0 +1,28 @@
+{
+  "id": "fietsen-hometrainer",
+  "naam": "Fietsen op een hometrainer",
+  "status": "te controleren",
+  "doel": [
+    "mobiliteit",
+    "uithouding"
+  ],
+  "materiaal": [
+    "hometrainer"
+  ],
+  "stappen": [
+    "Zet het zadel hoog genoeg, zodat je knie bijna gestrekt is als de trapper onderaan staat.",
+    "Fiets rustig met weinig weerstand.",
+    "Lukt een volledige omwenteling nog niet: trap eerst heen en weer tot de knie ver genoeg buigt."
+  ],
+  "dosering": {
+    "sets": 1,
+    "herhalingen": "10 minuten",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Hoger zadel of kortere duur.",
+  "progressie": "Langer fietsen, of meer weerstand.",
+  "media": [],
+  "referentieIds": [
+    "adams-2012"
+  ]
+}

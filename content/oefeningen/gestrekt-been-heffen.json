@@ -1,0 +1,28 @@
+{
+  "id": "gestrekt-been-heffen",
+  "naam": "Gestrekt been heffen in ruglig",
+  "status": "te controleren",
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "matje"
+  ],
+  "stappen": [
+    "Lig op je rug. Buig het andere been, met de voet plat op de grond.",
+    "Span de bovenbeenspier van het oefenbeen aan, zodat de knie helemaal gestrekt is.",
+    "Til het gestrekte been op tot de hoogte van je andere knie. De knie mag niet doorbuigen.",
+    "Laat het been rustig zakken."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Minder hoog heffen, of eerst alleen de bovenbeenspier aanspannen.",
+  "progressie": "Een enkelgewicht.",
+  "media": [],
+  "referentieIds": [
+    "adams-2012"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "wandelprogramma",
+  "naam": "Wandelen",
+  "status": "te controleren",
+  "doel": [
+    "uithouding"
+  ],
+  "materiaal": [],
+  "stappen": [
+    "Wandel in een tempo waarin je nog kunt praten, maar wel iets sneller ademt.",
+    "Begin met de duur die je kinesist opgeeft en bouw geleidelijk op.",
+    "Draag stevige schoenen en kies een vlakke ondergrond als de knie gevoelig is."
+  ],
+  "dosering": {
+    "sets": 1,
+    "herhalingen": "volgens het schema van je kinesist",
+    "frequentie": "3 tot 5× per week"
+  },
+  "regressie": "Korter wandelen, of de wandeling opsplitsen in kortere stukken.",
+  "progressie": "Langer of sneller wandelen, of een parcours met hellingen.",
+  "media": [],
+  "referentieIds": [
+    "juhl-2014"
+  ]
+}

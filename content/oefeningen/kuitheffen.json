@@ -1,0 +1,25 @@
+{
+  "id": "kuitheffen",
+  "naam": "Op de tenen staan",
+  "status": "te controleren",
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "muur"
+  ],
+  "stappen": [
+    "Sta rechtop met je handen licht tegen een muur.",
+    "Kom rustig op je tenen.",
+    "Zak in 2 à 3 tellen terug tot je hielen de grond raken."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "15",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Meer steun nemen met de handen.",
+  "progressie": "Op één been, of met een gewicht.",
+  "media": [],
+  "referentieIds": []
+}

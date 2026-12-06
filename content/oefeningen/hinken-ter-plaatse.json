@@ -1,0 +1,24 @@
+{
+  "id": "hinken-ter-plaatse",
+  "naam": "Hinken ter plaatse",
+  "status": "te controleren",
+  "doel": [
+    "functionele training",
+    "neuromusculaire controle"
+  ],
+  "materiaal": [],
+  "stappen": [
+    "Sta op het oefenbeen met de knie licht gebogen.",
+    "Spring kleine sprongetjes op de plaats.",
+    "Land zacht op de voorvoet. Je knie blijft boven je voet."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10 per been",
+    "frequentie": "2× per week"
+  },
+  "regressie": "Op twee benen springen.",
+  "progressie": "Hoger springen, of vooruit en achteruit hinken.",
+  "media": [],
+  "referentieIds": []
+}

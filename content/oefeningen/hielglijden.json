@@ -1,0 +1,27 @@
+{
+  "id": "hielglijden",
+  "naam": "Knie buigen met de hiel over de grond",
+  "status": "te controleren",
+  "doel": [
+    "mobiliteit"
+  ],
+  "materiaal": [
+    "matje",
+    "handdoek"
+  ],
+  "stappen": [
+    "Zit of lig met je benen gestrekt. Leg eventueel een handdoek onder je hiel, zodat die makkelijker schuift.",
+    "Schuif je hiel rustig naar je bil, zo ver als gaat.",
+    "Houd enkele seconden vast.",
+    "Schuif je been terug tot het gestrekt is."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10",
+    "frequentie": "3× per dag"
+  },
+  "regressie": "Kleinere beweging, of helpen met je handen of een handdoek rond je voet.",
+  "progressie": "Langer vasthouden in de eindstand.",
+  "media": [],
+  "referentieIds": []
+}

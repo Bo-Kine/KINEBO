@@ -1,0 +1,27 @@
+{
+  "id": "eenbenige-squat-reiken",
+  "naam": "Eenbenige kniebuiging met reiken",
+  "status": "te controleren",
+  "doel": [
+    "kracht",
+    "neuromusculaire controle"
+  ],
+  "materiaal": [],
+  "stappen": [
+    "Sta op het oefenbeen met de knie licht gebogen.",
+    "Leg enkele kleine voorwerpen in een halve cirkel voor je op de grond.",
+    "Buig door het standbeen en raak met je hand één voorwerp aan. Je knie blijft in de richting van je tenen.",
+    "Kom terug omhoog en reik naar het volgende voorwerp."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "6 per been",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Voorwerpen op een verhoging leggen, zodat je minder diep moet buigen.",
+  "progressie": "Voorwerpen lager of verder weg leggen, of op een zachte ondergrond staan.",
+  "media": [],
+  "referentieIds": [
+    "adams-2012"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "quadricepsaanspanning-lig",
+  "naam": "Bovenbeenspier aanspannen met gestrekte knie",
+  "status": "te controleren",
+  "doel": [
+    "kracht",
+    "neuromusculaire controle"
+  ],
+  "materiaal": [
+    "handdoek"
+  ],
+  "stappen": [
+    "Zit of lig met je been gestrekt. Leg eventueel een kleine opgerolde handdoek onder je knie.",
+    "Span je bovenbeenspier aan en duw de achterkant van je knie naar beneden. Je knieschijf schuift daarbij iets omhoog.",
+    "Houd 5 seconden vast.",
+    "Ontspan volledig voor je opnieuw begint."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10 × 5 seconden",
+    "frequentie": "3× per dag"
+  },
+  "regressie": "Korter vasthouden. Leg je hand op je bovenbeen om de aanspanning te voelen.",
+  "progressie": "Langer vasthouden, of overgaan naar het gestrekte been heffen.",
+  "media": [],
+  "referentieIds": [
+    "adams-2012"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "knie-strekken-buiklig",
+  "naam": "Knie laten uithangen in buiklig",
+  "status": "te controleren",
+  "doel": [
+    "mobiliteit"
+  ],
+  "materiaal": [
+    "matje"
+  ],
+  "stappen": [
+    "Lig op je buik op een bed of behandeltafel. Je onderbenen hangen vanaf net boven de knie over de rand.",
+    "Ontspan je been volledig en laat de zwaartekracht de knie strekken.",
+    "Blijf liggen zolang je kinesist aangeeft."
+  ],
+  "dosering": {
+    "sets": 1,
+    "herhalingen": "10 minuten",
+    "frequentie": "2× per dag"
+  },
+  "regressie": "Korter liggen.",
+  "progressie": "Een licht enkelgewicht, of langer liggen.",
+  "media": [],
+  "referentieIds": [
+    "adams-2012"
+  ]
+}

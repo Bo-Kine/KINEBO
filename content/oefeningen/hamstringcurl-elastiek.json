@@ -1,0 +1,29 @@
+{
+  "id": "hamstringcurl-elastiek",
+  "naam": "Knie buigen tegen elastiek",
+  "status": "te controleren",
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "elastiek",
+    "stoel"
+  ],
+  "stappen": [
+    "Start pas met deze oefening als je kinesist het aangeeft.",
+    "Zit op een stoel. Maak een elastiek vast vóór je, bv. aan een tafelpoot, en leg de lus rond je enkel.",
+    "Begin met het been bijna gestrekt en trek je hiel onder de stoel.",
+    "Laat het been rustig terugkomen."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "12",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Lichter elastiek of kleinere beweging.",
+  "progressie": "Zwaarder elastiek, of trager terugkomen.",
+  "media": [],
+  "referentieIds": [
+    "adams-2012"
+  ]
+}
