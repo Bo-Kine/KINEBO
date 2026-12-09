@@ -2,6 +2,9 @@
   "id": "quadricepsaanspanning-lig",
   "naam": "Bovenbeenspier aanspannen met gestrekte knie",
   "status": "te controleren",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "kracht",
     "neuromusculaire controle"

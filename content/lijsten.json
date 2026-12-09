@@ -1,4 +1,14 @@
 {
+  "regios": [
+    {
+      "id": "knie",
+      "naam": "Knie"
+    },
+    {
+      "id": "elleboog",
+      "naam": "Elleboog"
+    }
+  ],
   "doelen": [
     "kracht",
     "mobiliteit",
@@ -15,6 +25,8 @@
     "handdoek",
     "matje",
     "gewicht",
-    "hometrainer"
+    "hometrainer",
+    "tafel",
+    "flexibele staaf"
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "id": "polsstrekking-elastiek",
+  "naam": "Pols strekken tegen elastiek",
+  "status": "te controleren",
+  "regio": [
+    "elleboog"
+  ],
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "elastiek",
+    "stoel"
+  ],
+  "stappen": [
+    "Zit op een stoel. Zet je voet op het ene uiteinde van een elastiek en neem het andere uiteinde in je hand, handpalm naar beneden.",
+    "Leg je onderarm op je bovenbeen, met je hand voorbij de knie.",
+    "Trek je hand omhoog tegen het elastiek in.",
+    "Laat rustig en gecontroleerd terugkomen."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "15",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Een lichter elastiek, of een kleinere beweging.",
+  "progressie": "Een zwaarder elastiek, of trager terugkomen.",
+  "media": [],
+  "referentieIds": []
+}

@@ -2,6 +2,9 @@
   "id": "wandelen-joggen",
   "naam": "Afwisselend wandelen en joggen",
   "status": "te controleren",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "uithouding",
     "functionele training"

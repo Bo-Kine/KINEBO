@@ -3,6 +3,9 @@
   "naam": "Zijwaarts afstappen van een trede",
   "status": "goedgekeurd",
   "goedgekeurdOp": "2026-12-06",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "kracht",
     "neuromusculaire controle"

@@ -621,5 +621,235 @@
     "geverifieerd": true,
     "geverifieerdOp": "2026-12-06",
     "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "lucado-2022",
+    "auteurs": [
+      "Lucado AM",
+      "Day JM",
+      "Vincent JI",
+      "MacDermid JC",
+      "Fedorczyk J",
+      "Grewal R",
+      "Martin RL"
+    ],
+    "titel": "Lateral Elbow Pain and Muscle Function Impairments",
+    "tijdschrift": "J Orthop Sports Phys Ther 52(12):CPG1-CPG111",
+    "jaar": 2022,
+    "doi": "10.2519/jospt.2022.0302",
+    "pmid": "36453071",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-09",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; klinische richtlijn (CPG), volledige tekst niet vrij beschikbaar in PMC"
+  },
+  {
+    "id": "coombes-2015",
+    "auteurs": [
+      "Coombes BK",
+      "Bisset L",
+      "Vicenzino B"
+    ],
+    "titel": "Management of Lateral Elbow Tendinopathy: One Size Does Not Fit All",
+    "tijdschrift": "J Orthop Sports Phys Ther 45(11):938-949",
+    "jaar": 2015,
+    "doi": "10.2519/jospt.2015.5841",
+    "pmid": "26381484",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-09",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; overzichtsartikel met expertopinie"
+  },
+  {
+    "id": "bisset-2006",
+    "auteurs": [
+      "Bisset L",
+      "Beller E",
+      "Jull G",
+      "Brooks P",
+      "Darnell R",
+      "Vicenzino B"
+    ],
+    "titel": "Mobilisation with movement and exercise, corticosteroid injection, or wait and see for tennis elbow: randomised trial",
+    "tijdschrift": "BMJ 333(7575):939",
+    "jaar": 2006,
+    "doi": "10.1136/bmj.38961.584653.AE",
+    "pmid": "17012266",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-09",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; PMC gaf geen volledige tekst"
+  },
+  {
+    "id": "coombes-2013",
+    "auteurs": [
+      "Coombes BK",
+      "Bisset L",
+      "Brooks P",
+      "Khan A",
+      "Vicenzino B"
+    ],
+    "titel": "Effect of corticosteroid injection, physiotherapy, or both on clinical outcomes in patients with unilateral lateral epicondylalgia: a randomized controlled trial",
+    "tijdschrift": "JAMA 309(5):461-469",
+    "jaar": 2013,
+    "doi": "10.1001/jama.2013.129",
+    "pmid": "23385272",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-09",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "coombes-2010",
+    "auteurs": [
+      "Coombes BK",
+      "Bisset L",
+      "Vicenzino B"
+    ],
+    "titel": "Efficacy and safety of corticosteroid injections and other injections for management of tendinopathy: a systematic review of randomised controlled trials",
+    "tijdschrift": "Lancet 376(9754):1751-1767",
+    "jaar": 2010,
+    "doi": "10.1016/S0140-6736(10)61160-9",
+    "pmid": "20970844",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-09",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "smidt-2002",
+    "auteurs": [
+      "Smidt N",
+      "van der Windt DA",
+      "Assendelft WJ",
+      "Devillé WL",
+      "Korthals-de Bos IB",
+      "Bouter LM"
+    ],
+    "titel": "Corticosteroid injections, physiotherapy, or a wait-and-see policy for lateral epicondylitis: a randomised controlled trial",
+    "tijdschrift": "Lancet 359(9307):657-662",
+    "jaar": 2002,
+    "doi": "10.1016/S0140-6736(02)07811-X",
+    "pmid": "11879861",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-09",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "karanasios-2021",
+    "auteurs": [
+      "Karanasios S",
+      "Korakakis V",
+      "Whiteley R",
+      "Vasilogeorgis I",
+      "Woodbridge S",
+      "Gioftsos G"
+    ],
+    "titel": "Exercise interventions in lateral elbow tendinopathy have better outcomes than passive interventions, but the effects are small: a systematic review and meta-analysis of 2123 subjects in 30 trials",
+    "tijdschrift": "Br J Sports Med 55(9):477-485",
+    "jaar": 2021,
+    "doi": "10.1136/bjsports-2020-102525",
+    "pmid": "33148599",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-09",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "vuvan-2020",
+    "auteurs": [
+      "Vuvan V",
+      "Vicenzino B",
+      "Mellor R",
+      "Heales LJ",
+      "Coombes BK"
+    ],
+    "titel": "Unsupervised Isometric Exercise versus Wait-and-See for Lateral Elbow Tendinopathy",
+    "tijdschrift": "Med Sci Sports Exerc 52(2):287-295",
+    "jaar": 2020,
+    "doi": "10.1249/MSS.0000000000002128",
+    "pmid": "31425384",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-09",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "tyler-2010",
+    "auteurs": [
+      "Tyler TF",
+      "Thomas GC",
+      "Nicholas SJ",
+      "McHugh MP"
+    ],
+    "titel": "Addition of isolated wrist extensor eccentric exercise to standard treatment for chronic lateral epicondylosis: a prospective randomized trial",
+    "tijdschrift": "J Shoulder Elbow Surg 19(6):917-922",
+    "jaar": 2010,
+    "doi": "10.1016/j.jse.2010.04.041",
+    "pmid": "20579907",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-09",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; kleine studie (21 deelnemers)"
+  },
+  {
+    "id": "bisset-2014",
+    "auteurs": [
+      "Bisset LM",
+      "Collins NJ",
+      "Offord SS"
+    ],
+    "titel": "Immediate effects of 2 types of braces on pain and grip strength in people with lateral epicondylalgia: a randomized controlled trial",
+    "tijdschrift": "J Orthop Sports Phys Ther 44(2):120-128",
+    "jaar": 2014,
+    "doi": "10.2519/jospt.2014.4744",
+    "pmid": "24405258",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-09",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; alleen onmiddellijk effect gemeten"
+  },
+  {
+    "id": "rompe-2007",
+    "auteurs": [
+      "Rompe JD",
+      "Overend TJ",
+      "MacDermid JC"
+    ],
+    "titel": "Validation of the Patient-rated Tennis Elbow Evaluation Questionnaire",
+    "tijdschrift": "J Hand Ther 20(1):3-10",
+    "jaar": 2007,
+    "doi": "10.1197/j.jht.2006.10.003",
+    "pmid": "17254903",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-09",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "hill-2023",
+    "auteurs": [
+      "Hill CE",
+      "Heales LJ",
+      "Stanton R",
+      "Kean CO"
+    ],
+    "titel": "Pain-free grip strength in individuals with lateral elbow tendinopathy: Between- and within-session reliability of one versus three trials",
+    "tijdschrift": "Physiother Theory Pract 39(5):1007-1015",
+    "jaar": 2023,
+    "doi": "10.1080/09593985.2022.2030445",
+    "pmid": "35114892",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-09",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; online verschenen in 2022"
+  },
+  {
+    "id": "zwerus-2018",
+    "auteurs": [
+      "Zwerus EL",
+      "Somford MP",
+      "Maissan F",
+      "Heisen J",
+      "Eygendaal D",
+      "van den Bekerom MP"
+    ],
+    "titel": "Physical examination of the elbow, what is the evidence? A systematic literature review",
+    "tijdschrift": "Br J Sports Med 52(19):1253-1260",
+    "jaar": 2018,
+    "doi": "10.1136/bjsports-2016-096712",
+    "pmid": "28249855",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-09",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
   }
 ]

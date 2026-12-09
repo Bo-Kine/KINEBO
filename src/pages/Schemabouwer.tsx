@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { StatusLabel } from '../components/Labels'
+import { RegioLabel, StatusLabel } from '../components/Labels'
 import { QrCode } from '../components/QrCode'
 import { oefening } from '../inhoud'
 import { decodeerSchema } from '../schema/link'
@@ -146,7 +146,7 @@ function SchemaRij({ item, index, aantal, problemen, versleept, onSleepStart, on
     >
       <div className="rij-kop">
         <span className="greep" aria-hidden="true" title="Sleep om te verplaatsen">⠿</span>
-        <strong>{o?.naam ?? `Onbekende oefening (${item.id})`}</strong> {o && <StatusLabel status={o.status} />}
+        <strong>{o?.naam ?? `Onbekende oefening (${item.id})`}</strong> {o?.regio.map((r) => <RegioLabel key={r} id={r} />)} {o && <StatusLabel status={o.status} />}
         <span className="rij-knoppen">
           <button className="klein" aria-label="Omhoog" disabled={index === 0} onClick={() => schema.verplaats(index, index - 1)}>↑</button>
           <button className="klein" aria-label="Omlaag" disabled={index === aantal - 1} onClick={() => schema.verplaats(index, index + 1)}>↓</button>

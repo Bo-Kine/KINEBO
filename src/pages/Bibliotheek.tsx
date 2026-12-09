@@ -1,7 +1,9 @@
 import { useSearchParams } from 'react-router'
 import { StatusLabel } from '../components/Labels'
+import { RegioKeuze } from '../components/RegioKeuze'
 import { OefeningDetails } from '../components/OefeningDetails'
-import { alleFasen, fasenVanOefening, inhoud, normaliseer } from '../inhoud'
+import { alleFasen, fasenVanOefening, inhoud, normaliseer, regios } from '../inhoud'
+import type { Oefening } from '../model/schema'
 import { useSchema } from '../schema/SchemaContext'
 
 const GEEN = '__geen__'
@@ -9,6 +11,7 @@ const GEEN = '__geen__'
 export function Bibliotheek() {
   const [params, setParams] = useSearchParams()
   const schema = useSchema()
+  const regio = params.get('regio') ?? ''
   const fase = params.get('fase') ?? ''
   const doel = params.get('doel') ?? ''
   const materiaal = params.get('materiaal') ?? ''
@@ -23,19 +26,33 @@ export function Bibliotheek() {
     setParams(p, { replace: true })
   }
 
+  /** Een andere regio kiezen wist een fase die niet bij die regio hoort. */
+  const kiesRegio = (id: string) => {
+    const p = new URLSearchParams(params)
+    if (id) p.set('regio', id)
+    else p.delete('regio')
+    const faseAandoening = alleFasen.find((f) => f.sleutel === fase)?.aandoening
+    if (id && faseAandoening && faseAandoening.regio !== id) p.delete('fase')
+    p.delete('open')
+    setParams(p, { replace: true })
+  }
+
   const q = normaliseer(zoek.trim())
-  const lijst = inhoud.oefeningen.filter(
-    (o) =>
-      (!fase || fasenVanOefening(o.id).some((f) => f.sleutel === fase)) &&
-      (!doel || o.doel.includes(doel)) &&
-      (!materiaal || (materiaal === GEEN ? o.materiaal.length === 0 : o.materiaal.includes(materiaal))) &&
-      (!q || normaliseer(o.naam).includes(q)),
-  )
-  const aandoeningen = inhoud.aandoeningen
+  const passend = (o: Oefening) =>
+    (!fase || fasenVanOefening(o.id).some((f) => f.sleutel === fase)) &&
+    (!doel || o.doel.includes(doel)) &&
+    (!materiaal || (materiaal === GEEN ? o.materiaal.length === 0 : o.materiaal.includes(materiaal))) &&
+      (!q || normaliseer(o.naam).includes(q))
+  const lijst = inhoud.oefeningen.filter((o) => passend(o) && (!regio || o.regio.includes(regio)))
+  const aandoeningen = inhoud.aandoeningen.filter((a) => !regio || a.regio === regio)
+  const groepen = regios
+    .filter((r) => !regio || r.id === regio)
+    .map((r) => ({ regio: r, lijst: lijst.filter((o) => o.regio.includes(r.id)) }))
 
   return (
     <>
       <h1>Oefenbibliotheek</h1>
+      <RegioKeuze waarde={regio} onKies={kiesRegio} aantal={(id) => inhoud.oefeningen.filter((o) => passend(o) && o.regio.includes(id)).length} />
       <div className="filters">
         <label>
           Zoek
@@ -71,22 +88,31 @@ export function Bibliotheek() {
         </label>
       </div>
       <p className="meta" role="status">{lijst.length} van {inhoud.oefeningen.length} oefeningen</p>
-      <ul className="kaarten">
-        {lijst.map((o) => (
-          <li key={o.id} className="kaart">
-            <details open={open === o.id}>
-              <summary>
-                <span className="kaart-titel">{o.naam}</span> <StatusLabel status={o.status} />
-                <span className="meta"> · {o.doel.join(', ')}</span>
-              </summary>
-              <OefeningDetails o={o} />
-            </details>
-            <button className="klein" disabled={schema.bevat(o.id)} onClick={() => schema.voegToe([o.id])}>
-              {schema.bevat(o.id) ? 'in schema' : '+ schema'}
-            </button>
-          </li>
-        ))}
-      </ul>
+      {groepen.map((g) => (
+        <section key={g.regio.id} className={`regio-sectie regio-${g.regio.id}`} aria-labelledby={`oef-regio-${g.regio.id}`}>
+          <h2 id={`oef-regio-${g.regio.id}`}>{g.regio.naam} <span className="meta">({g.lijst.length})</span></h2>
+          {g.lijst.length === 0 ? (
+            <p className="stil">Geen oefeningen in deze regio met deze filters.</p>
+          ) : (
+            <ul className="kaarten">
+              {g.lijst.map((o) => (
+                <li key={o.id} className="kaart">
+                  <details open={open === o.id}>
+                    <summary>
+                      <span className="kaart-titel">{o.naam}</span> <StatusLabel status={o.status} />
+                      <span className="meta"> · {o.doel.join(', ')}</span>
+                    </summary>
+                    <OefeningDetails o={o} />
+                  </details>
+                  <button className="klein" disabled={schema.bevat(o.id)} onClick={() => schema.voegToe([o.id])}>
+                    {schema.bevat(o.id) ? 'in schema' : '+ schema'}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
     </>
   )
 }

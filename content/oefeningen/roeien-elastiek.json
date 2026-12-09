@@ -1,0 +1,29 @@
+{
+  "id": "roeien-elastiek",
+  "naam": "Roeien met elastiek",
+  "status": "te controleren",
+  "regio": [
+    "elleboog"
+  ],
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "elastiek"
+  ],
+  "stappen": [
+    "Maak een elastiek vast ter hoogte van je borst, bv. aan een deurklink.",
+    "Neem de uiteinden vast met gestrekte armen.",
+    "Trek je ellebogen naar achteren langs je lichaam en breng je schouderbladen naar elkaar.",
+    "Laat rustig terugkomen."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "12",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Een lichter elastiek, of dichter bij het vastmaakpunt staan.",
+  "progressie": "Een zwaarder elastiek, of met één arm tegelijk.",
+  "media": [],
+  "referentieIds": []
+}

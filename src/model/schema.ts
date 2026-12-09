@@ -67,6 +67,8 @@ export const Oefening = z
     naam: Tekst,
     status: Status,
     goedgekeurdOp: Datum.optional(),
+    /** Regio-id's uit content/lijsten.json (bv. knie, elleboog). */
+    regio: z.array(Id).min(1),
     /** Waarden uit content/lijsten.json. */
     doel: z.array(Tekst).min(1),
     materiaal: z.array(Tekst),
@@ -113,6 +115,8 @@ export const Aandoening = z
   .object({
     id: Id,
     naam: Tekst,
+    /** Regio-id uit content/lijsten.json. */
+    regio: Id,
     status: Status,
     goedgekeurdOp: Datum.optional(),
     /** Extra woorden voor de zoekfunctie (synoniemen, afkortingen). */
@@ -128,8 +132,13 @@ export const Aandoening = z
   .strict()
 export type Aandoening = z.infer<typeof Aandoening>
 
+export const Regio = z.object({ id: Id, naam: Tekst }).strict()
+export type Regio = z.infer<typeof Regio>
+
 export const Lijsten = z
   .object({
+    /** Lichaamsregio's, in de volgorde waarin de app ze toont. */
+    regios: z.array(Regio).min(1),
     doelen: z.array(Tekst).min(1),
     materiaal: z.array(Tekst).min(1),
   })

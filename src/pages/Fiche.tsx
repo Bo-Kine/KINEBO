@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { StatusLabel } from '../components/Labels'
+import { RegioLabel, StatusLabel } from '../components/Labels'
 import { ReferentieLijst } from '../components/ReferentieLijst'
-import { aandoening, oefening } from '../inhoud'
+import { aandoening, oefening, regioNaam } from '../inhoud'
 import { useSchema } from '../schema/SchemaContext'
 import { NietGevonden } from './NietGevonden'
 
@@ -24,8 +24,10 @@ export function Fiche() {
 
   return (
     <article className="fiche">
-      <p className="geen-print"><Link to="/">← Alle aandoeningen</Link></p>
-      <h1>{a.naam} <StatusLabel status={a.status} /></h1>
+      <p className="geen-print kruimel">
+        <Link to="/">← Alle aandoeningen</Link> · <Link to={`/?regio=${a.regio}`}>{regioNaam(a.regio)}</Link>
+      </p>
+      <h1><RegioLabel id={a.regio} /> {a.naam} <StatusLabel status={a.status} /></h1>
       {a.status !== 'goedgekeurd' && (
         <p className="banner">
           {a.status === 'voorbeeld'

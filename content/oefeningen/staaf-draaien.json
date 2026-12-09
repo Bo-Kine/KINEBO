@@ -1,0 +1,33 @@
+{
+  "id": "staaf-draaien",
+  "naam": "Draaioefening met een flexibele staaf",
+  "status": "te controleren",
+  "regio": [
+    "elleboog"
+  ],
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "flexibele staaf"
+  ],
+  "stappen": [
+    "Neem de staaf rechtop vast met de hand van de pijnlijke arm, onderaan, met je pols naar achteren gekanteld.",
+    "Neem met je andere hand het bovenste uiteinde vast.",
+    "Draai de staaf met je andere hand, terwijl de pols van de pijnlijke arm naar achteren gekanteld blijft.",
+    "Strek beide armen voor je uit, met de staaf horizontaal.",
+    "Laat de pols van de pijnlijke arm nu langzaam naar voren meegeven, in 4 tellen. Je andere hand houdt de staaf vast.",
+    "Breng de staaf terug naar de beginhouding met hulp van je andere hand."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "15",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Een soepelere staaf, of minder ver laten terugdraaien.",
+  "progressie": "Een stuggere staaf.",
+  "media": [],
+  "referentieIds": [
+    "tyler-2010"
+  ]
+}

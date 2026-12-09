@@ -3,6 +3,9 @@
   "naam": "Sprong met zachte landing op twee benen",
   "status": "goedgekeurd",
   "goedgekeurdOp": "2026-12-06",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "functionele training",
     "neuromusculaire controle"

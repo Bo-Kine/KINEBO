@@ -20,7 +20,19 @@ async function geenHorizontaleScroll(page: Page) {
 
 test('overzicht: zoeken en labels', async ({ page }) => {
   await page.goto('./')
-  await expect(page.getByRole('heading', { name: 'Aandoeningen knie' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Aandoeningen', exact: true })).toBeVisible()
+  // aandoeningen gegroepeerd per regio
+  const knie = page.getByRole('region', { name: 'Knie' })
+  const elleboog = page.getByRole('region', { name: 'Elleboog' })
+  await expect(knie.locator('.kaart')).toHaveCount(3)
+  await expect(elleboog.locator('.kaart')).toHaveCount(1)
+  await expect(elleboog.getByRole('link', { name: /Tenniselleboog/ })).toBeVisible()
+  await page.getByRole('button', { name: /^Elleboog/ }).click()
+  await expect(page.getByRole('button', { name: /^Elleboog/ })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.kaart')).toHaveCount(1)
+  await expect(knie).toHaveCount(0)
+  await page.getByRole('button', { name: "Alle regio's" }).click()
+  await expect(page.locator('.kaart')).toHaveCount(4)
   // goedgekeurde inhoud: geen label, wel de datum van laatste controle
   const pfp = page.locator('.kaart', { has: page.getByRole('link', { name: 'Patellofemorale pijn' }) })
   await expect(pfp.getByText('te controleren', { exact: true })).toHaveCount(0)
@@ -37,6 +49,8 @@ test('overzicht: zoeken en labels', async ({ page }) => {
     ['PATELLOFEMORALE', 'Patellofemorale pijn'],
     ['kruisband', 'VKB-reconstructie'],
     ['gonartrose', 'Knieartrose'],
+    ['tennis elbow', 'Tenniselleboog'],
+    ['epicondylitis', 'Tenniselleboog'],
   ]) {
     await page.getByLabel('Zoek aandoening').fill(zoek)
     await expect(page.getByRole('link', { name: naam })).toBeVisible()
@@ -49,6 +63,7 @@ test('overzicht: zoeken en labels', async ({ page }) => {
 for (const [id, aantalFasen, pmid] of [
   ['vkb-reconstructie', 5, 'PMID 22402434'],
   ['knieartrose', 3, 'PMID 31278997'],
+  ['tenniselleboog', 3, 'PMID 17012266'],
 ] as const) {
   test(`fiche ${id}: te controleren en volledig`, async ({ page }, info) => {
     await page.goto(`./#/aandoening/${id}`)
@@ -110,18 +125,36 @@ test('privacycontrole blokkeert delen', async ({ page }) => {
 
 test('bibliotheek: filters op fase, doel en materiaal', async ({ page }) => {
   await page.goto('./#/oefeningen')
-  await expect(page.getByRole('status')).toHaveText('30 van 30 oefeningen')
+  await expect(page.getByRole('status')).toHaveText('39 van 39 oefeningen')
   await page.getByLabel('Fase').selectOption('patellofemorale-pijn/fase-1')
-  await expect(page.getByRole('status')).toHaveText('6 van 30 oefeningen')
+  await expect(page.getByRole('status')).toHaveText('6 van 39 oefeningen')
   await page.getByLabel('Materiaal').selectOption('muur')
-  await expect(page.getByRole('status')).toHaveText('1 van 30 oefeningen')
+  await expect(page.getByRole('status')).toHaveText('1 van 39 oefeningen')
   await page.getByLabel('Fase').selectOption('')
   await page.getByLabel('Materiaal').selectOption('')
   await page.getByLabel('Doel').selectOption('functionele training')
-  await expect(page.getByRole('status')).toHaveText('10 van 30 oefeningen')
+  await expect(page.getByRole('status')).toHaveText('12 van 39 oefeningen')
   await page.getByLabel('Doel').selectOption('')
   await page.getByLabel('Materiaal').selectOption('__geen__')
-  await expect(page.getByRole('status')).toHaveText('9 van 30 oefeningen')
+  await expect(page.getByRole('status')).toHaveText('9 van 39 oefeningen')
+})
+
+test('bibliotheek: regio\'s zijn duidelijk gescheiden', async ({ page }) => {
+  await page.goto('./#/oefeningen')
+  await expect(page.getByRole('region', { name: /^Knie/ }).locator('.kaart')).toHaveCount(30)
+  await expect(page.getByRole('region', { name: /^Elleboog/ }).locator('.kaart')).toHaveCount(9)
+  // een kniefase kiezen en dan naar de elleboog gaan wist die fase
+  await page.getByLabel('Fase').selectOption('patellofemorale-pijn/fase-1')
+  await page.getByRole('button', { name: /^Elleboog/ }).click()
+  await expect(page.getByLabel('Fase')).toHaveValue('')
+  await expect(page.getByRole('status')).toHaveText('9 van 39 oefeningen')
+  await expect(page.getByRole('region', { name: /^Knie/ })).toHaveCount(0)
+  // alleen de fasen van de elleboog zijn te kiezen
+  await expect(page.getByLabel('Fase').locator('optgroup')).toHaveCount(1)
+  await page.getByLabel('Fase').selectOption('tenniselleboog/start')
+  await expect(page.getByRole('status')).toHaveText('3 van 39 oefeningen')
+  await page.getByLabel('Materiaal').selectOption('tafel')
+  await expect(page.getByRole('status')).toHaveText('1 van 39 oefeningen')
 })
 
 test('patiëntweergave leesbaar op gsm', async ({ page }, info) => {
@@ -150,7 +183,7 @@ test('verdwenen oefening in een oude link', async ({ page }) => {
 })
 
 test('alle kinesistenschermen passen op gsm', async ({ page }) => {
-  for (const pad of ['./', './#/aandoening/patellofemorale-pijn', './#/oefeningen', './#/schema', './#/nakijken']) {
+  for (const pad of ['./', './#/?regio=elleboog', './#/aandoening/patellofemorale-pijn', './#/aandoening/tenniselleboog', './#/oefeningen', './#/schema', './#/nakijken']) {
     await page.goto(pad)
     await page.waitForLoadState('networkidle')
     await geenHorizontaleScroll(page)

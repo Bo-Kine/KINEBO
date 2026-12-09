@@ -1,0 +1,31 @@
+{
+  "id": "onderarm-draaien-gewicht",
+  "naam": "Onderarm draaien met een gewicht",
+  "status": "te controleren",
+  "regio": [
+    "elleboog"
+  ],
+  "doel": [
+    "kracht",
+    "mobiliteit"
+  ],
+  "materiaal": [
+    "tafel",
+    "gewicht"
+  ],
+  "stappen": [
+    "Leg je onderarm op een tafel, met je hand over de rand. Neem een licht gewicht of een hamer aan één uiteinde vast.",
+    "Draai je hand rustig tot de handpalm naar boven wijst.",
+    "Draai daarna rustig tot de handpalm naar beneden wijst.",
+    "Houd je elleboog stil op de tafel."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10 per richting",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Het gewicht dichter bij je hand vastnemen, of zonder gewicht.",
+  "progressie": "Verder van het gewicht vastnemen, of een zwaarder gewicht.",
+  "media": [],
+  "referentieIds": []
+}

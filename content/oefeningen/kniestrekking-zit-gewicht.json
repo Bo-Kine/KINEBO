@@ -2,6 +2,9 @@
   "id": "kniestrekking-zit-gewicht",
   "naam": "Knie strekken in zit met enkelgewicht",
   "status": "te controleren",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "kracht"
   ],

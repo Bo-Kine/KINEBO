@@ -149,3 +149,17 @@ dd { margin: 0 0 0.6rem; }
 
 /* Slepen werkt niet op aanraakschermen: daar volstaan de pijltjes */
 @media (pointer: coarse) { .greep { display: none; } }
+
+/* Regio's: elke regio een eigen kleur, zodat knie en elleboog meteen te onderscheiden zijn. */
+.regio-knie { --regio: #1f5fa8; --regio-licht: #e7eff9; }
+.regio-elleboog { --regio: #7a3e9d; --regio-licht: #f3eaf8; }
+.label-regio { background: var(--regio-licht, #eef0f3); color: var(--regio, var(--tekst)); }
+.regio-sectie { border-left: 4px solid var(--regio, var(--lijn)); padding-left: 0.85rem; margin: 1.5rem 0; }
+.regio-sectie > h2 { color: var(--regio, inherit); margin-top: 0; }
+.regio-sectie .kaart { border-top: 3px solid var(--regio, var(--lijn)); }
+.regio-keuze { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0.9rem; }
+.chip { min-height: 40px; padding: 0.35rem 0.9rem; border-radius: 999px; background: #fff; color: var(--regio, var(--accent)); border: 1px solid var(--regio, var(--accent)); font-weight: 600; }
+.chip[aria-pressed='true'] { background: var(--regio, var(--accent)); color: #fff; }
+.chip-aantal { font-weight: 400; opacity: 0.8; }
+.kruimel { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+@media print { .regio-keuze { display: none; } }

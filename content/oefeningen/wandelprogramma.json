@@ -2,6 +2,9 @@
   "id": "wandelprogramma",
   "naam": "Wandelen",
   "status": "te controleren",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "uithouding"
   ],

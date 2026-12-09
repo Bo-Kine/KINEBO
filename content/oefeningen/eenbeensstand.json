@@ -3,6 +3,9 @@
   "naam": "Staan op één been",
   "status": "goedgekeurd",
   "goedgekeurdOp": "2026-12-06",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "stabiliteit en balans",
     "neuromusculaire controle"

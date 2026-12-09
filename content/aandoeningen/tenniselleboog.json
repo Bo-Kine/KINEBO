@@ -1,0 +1,169 @@
+{
+  "id": "tenniselleboog",
+  "naam": "Tenniselleboog (laterale elleboogtendinopathie)",
+  "regio": "elleboog",
+  "status": "te controleren",
+  "zoektermen": [
+    "tennis elbow",
+    "epicondylitis lateralis",
+    "laterale epicondylitis",
+    "laterale epicondylalgie",
+    "lateral epicondylalgia",
+    "lateral elbow tendinopathy",
+    "LET",
+    "elleboogpijn"
+  ],
+  "samenvatting": "Pijn aan de buitenkant van de elleboog, rond de laterale epicondylus, die toeneemt bij grijpen en bij belasting van de polsstrekkers (Coombes 2015). Het verloop is vaak gunstig: in twee gerandomiseerde studies had de meerderheid na een jaar een goed resultaat, ook bij afwachten (Smidt 2002; Bisset 2006). Oefentherapie geeft betere resultaten dan passieve behandelingen, maar het effect is klein (Karanasios 2021). De indeling in drie fasen is een klinisch hulpmiddel van deze app, geen indeling uit de literatuur. De overgang gebeurt op basis van criteria, niet op basis van tijd.",
+  "testen": [
+    {
+      "naam": "Anamnese en palpatie",
+      "beschrijving": "Pijn aan de laterale zijde van de elleboog, uitgelokt door grijpen, tillen of belasting van de polsstrekkers, met drukpijn op of net onder de laterale epicondylus.",
+      "referentieIds": ["coombes-2015", "lucado-2022"]
+    },
+    {
+      "naam": "Provocatietesten",
+      "beschrijving": "Pijn bij pols strekken tegen weerstand, bij de middelvinger strekken tegen weerstand, of bij passief rekken van de polsstrekkers. Er zijn weinig studies naar de diagnostische waarde: geen enkele elleboogtest geeft op zich voldoende zekerheid om de diagnose te bevestigen of uit te sluiten.",
+      "referentieIds": ["zwerus-2018"]
+    },
+    {
+      "naam": "Pijnvrije knijpkracht",
+      "beschrijving": "Meet met een handdynamometer de kracht tot het moment waarop pijn begint, met de elleboog gestrekt, en vergelijk met de andere zijde. Neem het gemiddelde van 3 pogingen. Een verschil van meer dan 92 N tussen twee sessies is een echte verandering.",
+      "referentieIds": ["hill-2023"]
+    },
+    {
+      "naam": "Vragenlijst",
+      "beschrijving": "De PRTEE (Patient-Rated Tennis Elbow Evaluation) meet pijn en functie, en is betrouwbaar en gevoelig voor verandering.",
+      "referentieIds": ["rompe-2007"]
+    },
+    {
+      "naam": "Nek en schouder",
+      "beschrijving": "Onderzoek ook de nek en de schouder. Nekpijn, scheuren in de pees en tekenen van centrale sensitisatie worden genoemd als mogelijke factoren voor een minder gunstig verloop.",
+      "referentieIds": ["coombes-2015"]
+    },
+    {
+      "naam": "Differentiaaldiagnose",
+      "beschrijving": "Denk onder meer aan uitstraling vanuit de nek (cervicale radiculopathie), beknelling van de nervus radialis in de onderarm (radiaal tunnelsyndroom), instabiliteit van de elleboog, en een probleem in het gewricht zelf.",
+      "referentieIds": ["coombes-2015", "lucado-2022"]
+    }
+  ],
+  "rodeVlaggen": [
+    {
+      "signaal": "Trauma met zwelling, misvorming, of de elleboog niet meer volledig kunnen strekken",
+      "actie": "Vermoeden van een fractuur of een luxatie: doorverwijzen voor beeldvorming.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Warme, rode, gezwollen elleboog, met koorts of algemeen ziek zijn",
+      "actie": "Vermoeden van een septische artritis of een bursitis met infectie: dringend doorverwijzen.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Tintelingen, een doof gevoel of krachtverlies in de hand, of pijn die vanuit de nek uitstraalt",
+      "actie": "Neurologisch onderzoek. Bij toenemende uitval: doorverwijzen naar de arts.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Rust- of nachtpijn die niet verandert met belasting, onverklaard gewichtsverlies, of kanker in de voorgeschiedenis",
+      "actie": "Doorverwijzen naar de arts voor verder onderzoek.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Jonge sporter met elleboogpijn en blokkeringen of een bewegingsbeperking",
+      "actie": "Denk aan een letsel in het gewricht (bv. osteochondritis dissecans): doorverwijzen.",
+      "referentieIds": []
+    }
+  ],
+  "fasen": [
+    {
+      "id": "start",
+      "naam": "Fase 1: pijn hanteerbaar maken en starten met belasten",
+      "doelen": [
+        "De patiënt begrijpt de klachten, het meestal gunstige verloop, en welke activiteiten de pijn uitlokken.",
+        "De belasting in werk, sport en dagelijks leven is aangepast, zonder volledige rust.",
+        "Gestart met oefeningen die de patiënt aankan."
+      ],
+      "interventies": [
+        "Educatie over de aandoening en over belastingsmanagement (Coombes 2015).",
+        "Isometrische oefeningen voor de polsstrekkers: een thuisprogramma zonder begeleiding verbeterde pijn en functie (PRTEE) ten opzichte van afwachten, maar niet de pijnvrije knijpkracht. Als enige behandeling is het waarschijnlijk niet voldoende (Vuvan 2020).",
+        "Een brace kan de pijn en de pijnvrije knijpkracht onmiddellijk verbeteren, maar het effect was niet groter dan zonder brace. Bespreek met de patiënt of een brace zinvol is (Bisset 2014).",
+        "Informeer de patiënt over een corticoïdeninjectie: die geeft op korte termijn meer pijnvermindering, maar na 26 weken en na een jaar slechtere resultaten en meer herval (Coombes 2010; Coombes 2013; Bisset 2006; Smidt 2002). De beslissing neemt de patiënt samen met de arts."
+      ],
+      "oefeningIds": [
+        "polsstrekking-isometrisch",
+        "knijpen-handdoek",
+        "roeien-elastiek"
+      ],
+      "progressiecriteria": [
+        "De oefeningen lukken aan de voorgeschreven dosering, en de pijn is de volgende dag niet toegenomen (klinische afspraak, geen vaste grens uit de literatuur).",
+        "De patiënt kent de activiteiten die de pijn uitlokken en kan de belasting aanpassen."
+      ]
+    },
+    {
+      "id": "kracht",
+      "naam": "Fase 2: kracht opbouwen",
+      "doelen": [
+        "Meer kracht in de polsstrekkers en de grip.",
+        "Hogere pijnvrije knijpkracht.",
+        "Dagelijkse activiteiten worden beter verdragen."
+      ],
+      "interventies": [
+        "Progressieve krachtoefeningen voor de polsstrekkers, met aandacht voor het trage zakken. Oefentherapie gaf betere resultaten dan passieve behandelingen, en dan een corticoïdeninjectie behalve voor pijn op korte termijn; de effecten zijn klein en de zekerheid van het bewijs is laag (Karanasios 2021).",
+        "Een excentrische draaioefening met een flexibele staaf, toegevoegd aan de standaardbehandeling, gaf meer verbetering in een kleine studie (Tyler 2010).",
+        "Kinesitherapie met manuele technieken en oefeningen gaf de eerste zes weken betere resultaten dan afwachten; na een jaar was er geen verschil (Bisset 2006).",
+        "Hoe vaak de patiënt onder begeleiding oefent, beslissen patiënt en kinesist samen. Een gemotiveerde patiënt kan een thuisprogramma combineren met minder sessies."
+      ],
+      "oefeningIds": [
+        "polsstrekking-gewicht",
+        "polsstrekking-elastiek",
+        "staaf-draaien",
+        "onderarm-draaien-gewicht",
+        "polsbuiging-gewicht",
+        "knijpen-handdoek",
+        "roeien-elastiek"
+      ],
+      "progressiecriteria": [
+        "De pijnvrije knijpkracht is duidelijk gestegen; een verschil van meer dan 92 N tussen twee sessies is een echte verandering (Hill 2023). De streefwaarde ten opzichte van de andere zijde bepaalt de kinesist.",
+        "Verbetering op de PRTEE (Rompe 2007).",
+        "De krachtoefeningen lukken met een zwaarder gewicht, zonder pijntoename de volgende dag."
+      ]
+    },
+    {
+      "id": "terugkeer",
+      "naam": "Fase 3: terugkeer naar werk en sport, en onderhoud",
+      "doelen": [
+        "Werk, sport en andere gewenste activiteiten volledig hervatten.",
+        "De patiënt oefent zelfstandig verder met een onderhoudsprogramma."
+      ],
+      "interventies": [
+        "De belasting uit werk of sport (bv. tillen, gereedschap, racket) geleidelijk opbouwen in de oefeningen.",
+        "Een onderhoudsprogramma afspreken en bespreken hoe de belasting aan te passen bij een opflakkering."
+      ],
+      "oefeningIds": [
+        "functioneel-tillen",
+        "polsstrekking-gewicht",
+        "staaf-draaien",
+        "roeien-elastiek"
+      ],
+      "progressiecriteria": [
+        "Werk of sport is hervat zonder pijntoename de volgende dag.",
+        "De patiënt kent het onderhoudsprogramma en weet hoe de belasting aan te passen bij een opflakkering."
+      ]
+    }
+  ],
+  "referentieIds": [
+    "coombes-2015",
+    "lucado-2022",
+    "zwerus-2018",
+    "hill-2023",
+    "rompe-2007",
+    "smidt-2002",
+    "bisset-2006",
+    "karanasios-2021",
+    "vuvan-2020",
+    "bisset-2014",
+    "coombes-2010",
+    "coombes-2013",
+    "tyler-2010"
+  ],
+  "laatstGecontroleerd": null
+}

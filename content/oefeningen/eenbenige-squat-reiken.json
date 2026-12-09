@@ -2,6 +2,9 @@
   "id": "eenbenige-squat-reiken",
   "naam": "Eenbenige kniebuiging met reiken",
   "status": "te controleren",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "kracht",
     "neuromusculaire controle"

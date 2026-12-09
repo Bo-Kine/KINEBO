@@ -1,0 +1,28 @@
+{
+  "id": "functioneel-tillen",
+  "naam": "Dagelijkse voorwerpen optillen",
+  "status": "te controleren",
+  "regio": [
+    "elleboog"
+  ],
+  "doel": [
+    "functionele training"
+  ],
+  "materiaal": [
+    "gewicht"
+  ],
+  "stappen": [
+    "Kies een voorwerp dat je vaak optilt, bv. een fles water, een pan of een tas.",
+    "Til het op en zet het rustig neer, eerst met de handpalm naar boven, later ook met de handpalm naar beneden.",
+    "Begin licht en maak het voorwerp pas zwaarder als dat goed lukt, zonder dat de pijn de volgende dag toegenomen is."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Een lichter voorwerp, of met twee handen tillen.",
+  "progressie": "Een zwaarder voorwerp, vaker tillen, of de beweging uit je werk of sport nabootsen.",
+  "media": [],
+  "referentieIds": []
+}

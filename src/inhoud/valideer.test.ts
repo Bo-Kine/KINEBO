@@ -3,18 +3,18 @@ import { valideerInhoud, type RuweInhoud } from './valideer'
 import { resultaat } from './laad'
 
 const oef = (id: string, extra: object = {}) => ({
-  id, naam: id, status: 'te controleren', doel: ['kracht'], materiaal: [], stappen: ['stap'],
+  id, naam: id, status: 'te controleren', regio: ['knie'], doel: ['kracht'], materiaal: [], stappen: ['stap'],
   dosering: { sets: 3, herhalingen: '10', frequentie: 'dagelijks' }, regressie: 'r', progressie: 'p', media: [], referentieIds: [], ...extra,
 })
 const basis = (): RuweInhoud => ({
   oefeningen: { a: oef('a') },
   aandoeningen: {
-    x: { id: 'x', naam: 'X', status: 'te controleren', zoektermen: [], samenvatting: 's', testen: [], rodeVlaggen: [],
+    x: { id: 'x', naam: 'X', regio: 'knie', status: 'te controleren', zoektermen: [], samenvatting: 's', testen: [], rodeVlaggen: [],
       fasen: [{ id: 'f1', naam: 'F1', doelen: ['d'], interventies: [], oefeningIds: ['a'], progressiecriteria: [] }],
       referentieIds: [], laatstGecontroleerd: null },
   },
   referenties: [],
-  lijsten: { doelen: ['kracht'], materiaal: ['elastiek'] },
+  lijsten: { regios: [{ id: 'knie', naam: 'Knie' }, { id: 'elleboog', naam: 'Elleboog' }], doelen: ['kracht'], materiaal: ['elastiek'] },
 })
 
 describe('validatie van de inhoud', () => {
@@ -48,6 +48,14 @@ describe('validatie van de inhoud', () => {
     const f = valideerInhoud(r).fouten.join('\n')
     expect(f).toMatch(/goedgekeurd zonder goedgekeurdOp/)
     expect(f).toMatch(/geverifieerd zonder geverifieerdOp/)
+  })
+
+  it('controleert de regio van aandoeningen en oefeningen', () => {
+    const r = basis()
+    r.oefeningen.a = oef('a', { regio: ['elleboog'] })
+    expect(valideerInhoud(r).fouten.join()).toMatch(/oefening "a" hoort niet bij regio "knie"/)
+    r.oefeningen.a = oef('a', { regio: ['heup'] })
+    expect(valideerInhoud(r).fouten.join()).toMatch(/regio "heup" staat niet in lijsten.json/)
   })
 
   it('eist DOI of PMID bij een echte referentie', () => {

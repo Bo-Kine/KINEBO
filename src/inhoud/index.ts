@@ -36,3 +36,8 @@ export function fasenVanOefening(id: string): FaseVerwijzing[] {
 export function normaliseer(t: string): string {
   return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 }
+
+/** Lichaamsregio's in de volgorde van lijsten.json. */
+export const regios = inhoud.lijsten.regios
+const regioMap = new Map(regios.map((r) => [r.id, r]))
+export const regioNaam = (id: string): string => regioMap.get(id)?.naam ?? id

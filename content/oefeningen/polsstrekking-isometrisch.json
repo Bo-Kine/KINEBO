@@ -1,0 +1,32 @@
+{
+  "id": "polsstrekking-isometrisch",
+  "naam": "Pols strekken tegen weerstand, zonder beweging",
+  "status": "te controleren",
+  "regio": [
+    "elleboog"
+  ],
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "tafel"
+  ],
+  "stappen": [
+    "Leg je onderarm op een tafel, met je handpalm naar beneden en je hand over de rand.",
+    "Leg je andere hand op de rug van je hand.",
+    "Duw je hand omhoog tegen je andere hand in, zonder dat de pols beweegt.",
+    "Houd de spanning vast en laat daarna rustig los.",
+    "Een lichte pijn is aanvaardbaar zoals afgesproken met je kinesist; ze mag de volgende dag niet toegenomen zijn."
+  ],
+  "dosering": {
+    "sets": 5,
+    "herhalingen": "30 seconden",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Minder hard duwen, of korter vasthouden.",
+  "progressie": "Harder duwen, langer vasthouden, of overgaan naar pols strekken met een gewicht.",
+  "media": [],
+  "referentieIds": [
+    "vuvan-2020"
+  ]
+}

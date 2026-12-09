@@ -2,6 +2,9 @@
   "id": "opstaan-uit-stoel",
   "naam": "Opstaan uit een stoel",
   "status": "te controleren",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "kracht",
     "functionele training"

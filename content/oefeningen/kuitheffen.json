@@ -2,6 +2,9 @@
   "id": "kuitheffen",
   "naam": "Op de tenen staan",
   "status": "te controleren",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "kracht"
   ],

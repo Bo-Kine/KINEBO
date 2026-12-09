@@ -1,0 +1,30 @@
+{
+  "id": "knijpen-handdoek",
+  "naam": "Knijpen in een opgerolde handdoek",
+  "status": "te controleren",
+  "regio": [
+    "elleboog"
+  ],
+  "doel": [
+    "kracht",
+    "functionele training"
+  ],
+  "materiaal": [
+    "handdoek"
+  ],
+  "stappen": [
+    "Rol een handdoek op en neem hem in je hand.",
+    "Knijp de handdoek zo hard samen als lukt zonder dat de pijn toeneemt.",
+    "Houd enkele seconden vast en laat rustig los.",
+    "Doe de oefening eerst met de elleboog gebogen, later met de elleboog gestrekt."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10 × 5 seconden",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Minder hard knijpen, of met de elleboog gebogen.",
+  "progressie": "Langer vasthouden, met gestrekte elleboog, of een dikkere handdoek.",
+  "media": [],
+  "referentieIds": []
+}

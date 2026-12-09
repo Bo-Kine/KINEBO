@@ -1,6 +1,7 @@
 {
   "id": "knieartrose",
   "naam": "Knieartrose",
+  "regio": "knie",
   "status": "te controleren",
   "zoektermen": ["artrose", "gonartrose", "osteoartritis", "osteoarthritis", "OA", "slijtage", "kraakbeen"],
   "samenvatting": "Langdurige kniepijn met ochtendstijfheid van korte duur en een verminderde functie. De diagnose kan klinisch gesteld worden (Zhang 2010). De basisbehandeling bestaat uit educatie en een gestructureerd oefenprogramma, aangevuld met gewichtsbeheersing bij overgewicht (Bannuru 2019; Kolasinski 2020). De indeling in drie fasen is een klinisch hulpmiddel van deze app, geen indeling uit de literatuur. De overgang gebeurt op basis van criteria, en de behandeling verschuift geleidelijk naar zelfmanagement.",

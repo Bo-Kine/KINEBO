@@ -2,6 +2,9 @@
   "id": "fietsen-hometrainer",
   "naam": "Fietsen op een hometrainer",
   "status": "te controleren",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "mobiliteit",
     "uithouding"

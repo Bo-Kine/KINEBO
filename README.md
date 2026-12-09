@@ -1,4 +1,4 @@
-# KINEBO: kineprotocol knie (versie 1)
+# KINEBO: kineprotocol knie en elleboog (versie 1)
 
 Protocolfiches voor de kinesist en thuisoefenschema's voor de patiënt, op één oefenbibliotheek.
 Zie [CLAUDE.md](CLAUDE.md) voor doel, scope en harde regels.
@@ -18,10 +18,12 @@ npm run build      # valideert eerst de inhoud, bouwt daarna naar /dist
 
 Alle klinische inhoud staat in `/content`, los van de code:
 
-- `oefeningen/<id>.json`: één bestand per oefening (bestandsnaam = id)
-- `aandoeningen/<id>.json`: één fiche per aandoening, met de fasen
+- `oefeningen/<id>.json`: één bestand per oefening (bestandsnaam = id), met de regio('s) waar de oefening bij hoort
+- `aandoeningen/<id>.json`: één fiche per aandoening, met de regio en de fasen
 - `referenties.json`: alle referenties
-- `lijsten.json`: toegelaten waarden voor doel en materiaal
+- `lijsten.json`: de regio's (in de volgorde van de app) en de toegelaten waarden voor doel en materiaal
+
+Een oefening in een fiche moet bij de regio van die fiche horen; de validatie controleert dat. Een nieuwe regio voeg je toe in `lijsten.json`, met een eigen kleur in `src/index.css` (`.regio-<id>`).
 
 Een build met ongeldige inhoud stopt met een foutmelding.
 

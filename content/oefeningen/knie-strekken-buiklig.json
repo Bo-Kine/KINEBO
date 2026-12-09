@@ -2,6 +2,9 @@
   "id": "knie-strekken-buiklig",
   "naam": "Knie laten uithangen in buiklig",
   "status": "te controleren",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "mobiliteit"
   ],

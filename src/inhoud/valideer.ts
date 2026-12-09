@@ -71,6 +71,8 @@ export function valideerInhoud(ruw: RuweInhoud): Resultaat {
     }
   }
   dubbel('referenties', referenties.map((r) => r.id))
+  dubbel('regio\'s', lijsten.regios.map((r) => r.id))
+  const regioIds = new Set(lijsten.regios.map((r) => r.id))
   for (const a of aandoeningen) dubbel(`aandoening ${a.id}, fasen`, a.fasen.map((f) => f.id))
 
   const refIds = new Set(referenties.map((r) => r.id))
@@ -89,6 +91,7 @@ export function valideerInhoud(ruw: RuweInhoud): Resultaat {
   // Oefeningen
   for (const o of oefeningen) {
     const waar = `oefening ${o.id}`
+    for (const r of o.regio) if (!regioIds.has(r)) fouten.push(`${waar}: regio "${r}" staat niet in lijsten.json`)
     for (const d of o.doel) if (!lijsten.doelen.includes(d)) fouten.push(`${waar}: doel "${d}" staat niet in lijsten.json`)
     for (const m of o.materiaal) if (!lijsten.materiaal.includes(m)) fouten.push(`${waar}: materiaal "${m}" staat niet in lijsten.json`)
     checkRefs(waar, o.referentieIds)
@@ -99,6 +102,7 @@ export function valideerInhoud(ruw: RuweInhoud): Resultaat {
   // Aandoeningen
   for (const a of aandoeningen) {
     const waar = `aandoening ${a.id}`
+    if (!regioIds.has(a.regio)) fouten.push(`${waar}: regio "${a.regio}" staat niet in lijsten.json`)
     checkRefs(waar, a.referentieIds)
     for (const t of a.testen) checkRefs(`${waar}, test "${t.naam}"`, t.referentieIds)
     for (const v of a.rodeVlaggen) checkRefs(`${waar}, rode vlag "${v.signaal}"`, v.referentieIds)
@@ -109,6 +113,8 @@ export function valideerInhoud(ruw: RuweInhoud): Resultaat {
       for (const id of f.oefeningIds) {
         const o = oefById.get(id)
         if (!o) fouten.push(`${waar}, fase ${f.id}: oefening "${id}" bestaat niet`)
+        else if (!o.regio.includes(a.regio))
+          fouten.push(`${waar}, fase ${f.id}: oefening "${id}" hoort niet bij regio "${a.regio}"`)
         else if (a.status === 'goedgekeurd' && o.status !== 'goedgekeurd')
           waarschuwingen.push(`${waar} is goedgekeurd, maar oefening "${id}" nog niet`)
       }

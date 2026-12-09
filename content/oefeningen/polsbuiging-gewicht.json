@@ -1,0 +1,29 @@
+{
+  "id": "polsbuiging-gewicht",
+  "naam": "Pols buigen met een gewicht",
+  "status": "te controleren",
+  "regio": [
+    "elleboog"
+  ],
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "tafel",
+    "gewicht"
+  ],
+  "stappen": [
+    "Leg je onderarm op een tafel, met je handpalm naar boven en je hand over de rand. Neem een licht gewicht in je hand.",
+    "Buig je pols omhoog.",
+    "Laat je hand in 3 tellen rustig zakken."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "15",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Zonder gewicht, of een kleinere beweging.",
+  "progressie": "Een zwaarder gewicht.",
+  "media": [],
+  "referentieIds": []
+}

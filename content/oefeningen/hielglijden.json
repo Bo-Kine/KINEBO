@@ -2,6 +2,9 @@
   "id": "hielglijden",
   "naam": "Knie buigen met de hiel over de grond",
   "status": "te controleren",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "mobiliteit"
   ],

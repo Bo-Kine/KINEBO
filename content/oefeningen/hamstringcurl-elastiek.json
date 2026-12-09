@@ -2,6 +2,9 @@
   "id": "hamstringcurl-elastiek",
   "naam": "Knie buigen tegen elastiek",
   "status": "te controleren",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "kracht"
   ],

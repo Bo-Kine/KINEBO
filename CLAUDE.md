@@ -1,28 +1,29 @@
-# KINEBO / Kineprotocol: versie 1 (knie)
+# KINEBO / Kineprotocol: versie 1 (knie en elleboog)
 
 ## Doel
 Webapp in het Nederlands, volledig nieuw opgebouwd (geen oude code hergebruiken), met twee delen op één oefenbibliotheek:
-1. **Kinesist**: protocolfiches per knieaandoening.
+1. **Kinesist**: protocolfiches per aandoening, ingedeeld per regio.
 2. **Patiënt**: thuisoefenschema dat de kinesist samenstelt en meegeeft.
 
 Versie 1 is alleen voor eigen gebruik.
 
 ## Scope
-- Regio: knie
-- Aandoeningen: revalidatie na VKB-reconstructie, patellofemorale pijn, knieartrose
-- Ongeveer 30 oefeningen
+- Regio's: knie en elleboog, duidelijk van elkaar onderscheiden in de app
+- Knie: revalidatie na VKB-reconstructie, patellofemorale pijn, knieartrose
+- Elleboog: tenniselleboog (uitbreiding goedgekeurd door de kinesist op 2026-12-09)
+- Ongeveer 30 oefeningen voor de knie, aangevuld per nieuwe aandoening
 
 ## Schermen
-- Overzicht aandoeningen met zoekfunctie
+- Overzicht aandoeningen per regio, met zoekfunctie
 - Protocolfiche: onderzoek en testen, rode vlaggen, behandelstrategie per fase, criteria voor progressie, referenties, datum laatste controle
-- Oefenbibliotheek met filters (fase, doel, materiaal)
+- Oefenbibliotheek met filters (regio, fase, doel, materiaal)
 - Schemabouwer: oefeningen kiezen (ook vanuit een fiche), dosering aanpassen, volgorde wijzigen
 - Patiëntweergave: leesbaar op gsm, bereikbaar via link of QR-code
 - PDF-export: patiëntversie, met de onderbouwing als apart document
 
 ## Datamodel
-- Oefening: id, naam, doel, materiaal, stappen, sets, herhalingen, frequentie, regressie, progressie, foto/video, referentie-ids
-- Aandoening: id, naam, testen, rode vlaggen, fasen, referentie-ids, laatst gecontroleerd
+- Oefening: id, naam, regio('s), doel, materiaal, stappen, sets, herhalingen, frequentie, regressie, progressie, foto/video, referentie-ids
+- Aandoening: id, naam, regio, testen, rode vlaggen, fasen, referentie-ids, laatst gecontroleerd
 - Fase: naam, doelen, interventies, oefening-ids, progressiecriteria
 - Schema: oefening-ids met aangepaste dosering en opmerkingen
 - Referentie: id, auteurs, titel, tijdschrift, jaar, DOI, PMID, geverifieerd (ja/nee)

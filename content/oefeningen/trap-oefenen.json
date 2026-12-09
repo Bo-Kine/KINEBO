@@ -2,6 +2,9 @@
   "id": "trap-oefenen",
   "naam": "Trap op en af oefenen",
   "status": "te controleren",
+  "regio": [
+    "knie"
+  ],
   "doel": [
     "functionele training",
     "kracht"
