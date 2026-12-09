@@ -1,7 +1,8 @@
 {
   "id": "trap-oefenen",
   "naam": "Trap op en af oefenen",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-09",
   "regio": [
     "knie"
   ],

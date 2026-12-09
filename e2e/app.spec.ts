@@ -34,15 +34,15 @@ test('overzicht: zoeken en labels', async ({ page }) => {
   await page.getByRole('button', { name: "Alle regio's" }).click()
   await expect(page.locator('.kaart')).toHaveCount(4)
   // goedgekeurde inhoud: geen label, wel de datum van laatste controle
-  const pfp = page.locator('.kaart', { has: page.getByRole('link', { name: 'Patellofemorale pijn' }) })
-  await expect(pfp.getByText('te controleren', { exact: true })).toHaveCount(0)
-  await expect(pfp.getByText(/laatste controle: \d{4}-\d{2}-\d{2}/)).toBeVisible()
-  // niet goedgekeurde inhoud: zichtbaar label en nog geen controledatum
-  for (const naam of ['VKB-reconstructie', 'Knieartrose']) {
+  for (const naam of ['Patellofemorale pijn', 'VKB-reconstructie', 'Knieartrose']) {
     const kaart = page.locator('.kaart', { has: page.getByRole('link', { name: naam }) })
-    await expect(kaart.getByText('te controleren', { exact: true })).toBeVisible()
-    await expect(kaart.getByText('nog niet gecontroleerd')).toBeVisible()
+    await expect(kaart.getByText('te controleren', { exact: true })).toHaveCount(0)
+    await expect(kaart.getByText(/laatste controle: \d{4}-\d{2}-\d{2}/)).toBeVisible()
   }
+  // niet goedgekeurde inhoud: zichtbaar label en nog geen controledatum
+  const tennis = page.locator('.kaart', { has: page.getByRole('link', { name: /Tenniselleboog/ }) })
+  await expect(tennis.getByText('te controleren', { exact: true })).toBeVisible()
+  await expect(tennis.getByText('nog niet gecontroleerd')).toBeVisible()
   for (const [zoek, naam] of [
     ['PFP', 'Patellofemorale pijn'],
     ['voorste kniepijn', 'Patellofemorale pijn'],
@@ -60,15 +60,21 @@ test('overzicht: zoeken en labels', async ({ page }) => {
   await expect(page.getByText(/Geen aandoening gevonden/)).toBeVisible()
 })
 
-for (const [id, aantalFasen, pmid] of [
-  ['vkb-reconstructie', 5, 'PMID 22402434'],
-  ['knieartrose', 3, 'PMID 31278997'],
-  ['tenniselleboog', 3, 'PMID 17012266'],
+for (const [id, aantalFasen, pmid, goedgekeurd] of [
+  ['vkb-reconstructie', 5, 'PMID 22402434', true],
+  ['knieartrose', 3, 'PMID 31278997', true],
+  ['tenniselleboog', 3, 'PMID 17012266', false],
 ] as const) {
-  test(`fiche ${id}: te controleren en volledig`, async ({ page }, info) => {
+  test(`fiche ${id}: status en volledigheid`, async ({ page }, info) => {
     await page.goto(`./#/aandoening/${id}`)
-    await expect(page.locator('.banner')).toBeVisible()
-    await expect(page.getByText('te controleren', { exact: true }).first()).toBeVisible()
+    if (goedgekeurd) {
+      await expect(page.locator('.banner')).toHaveCount(0)
+      await expect(page.getByText(/goedgekeurd op \d{4}-\d{2}-\d{2}/)).toBeVisible()
+      await expect(page.getByText('te controleren', { exact: true })).toHaveCount(0)
+    } else {
+      await expect(page.locator('.banner')).toBeVisible()
+      await expect(page.getByText('te controleren', { exact: true }).first()).toBeVisible()
+    }
     await expect(page.getByRole('heading', { name: 'Rode vlaggen' })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Alle oefeningen van deze fase naar het schema' })).toHaveCount(aantalFasen)
     await expect(page.getByRole('link', { name: pmid })).toBeVisible()

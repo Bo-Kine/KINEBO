@@ -1,7 +1,8 @@
 {
   "id": "wandelen-joggen",
   "naam": "Afwisselend wandelen en joggen",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-09",
   "regio": [
     "knie"
   ],

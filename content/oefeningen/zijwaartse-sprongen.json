@@ -1,7 +1,8 @@
 {
   "id": "zijwaartse-sprongen",
   "naam": "Zijwaarts springen over een lijn",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-09",
   "regio": [
     "knie"
   ],

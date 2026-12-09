@@ -1,7 +1,8 @@
 {
   "id": "opstaan-uit-stoel",
   "naam": "Opstaan uit een stoel",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-09",
   "regio": [
     "knie"
   ],

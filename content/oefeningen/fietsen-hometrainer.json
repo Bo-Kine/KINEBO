@@ -1,7 +1,8 @@
 {
   "id": "fietsen-hometrainer",
   "naam": "Fietsen op een hometrainer",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-09",
   "regio": [
     "knie"
   ],

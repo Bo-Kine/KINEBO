@@ -1,7 +1,8 @@
 {
   "id": "kniestrekking-zit-gewicht",
   "naam": "Knie strekken in zit met enkelgewicht",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-09",
   "regio": [
     "knie"
   ],

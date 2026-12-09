@@ -1,7 +1,8 @@
 {
   "id": "hamstringcurl-elastiek",
   "naam": "Knie buigen tegen elastiek",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-09",
   "regio": [
     "knie"
   ],

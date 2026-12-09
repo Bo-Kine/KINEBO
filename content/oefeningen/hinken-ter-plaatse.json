@@ -1,7 +1,8 @@
 {
   "id": "hinken-ter-plaatse",
   "naam": "Hinken ter plaatse",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-09",
   "regio": [
     "knie"
   ],
