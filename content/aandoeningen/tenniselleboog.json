@@ -2,7 +2,8 @@
   "id": "tenniselleboog",
   "naam": "Tenniselleboog (laterale elleboogtendinopathie)",
   "regio": "elleboog",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-09",
   "zoektermen": [
     "tennis elbow",
     "epicondylitis lateralis",
@@ -165,5 +166,5 @@
     "coombes-2013",
     "tyler-2010"
   ],
-  "laatstGecontroleerd": null
+  "laatstGecontroleerd": "2026-12-09"
 }

@@ -34,15 +34,11 @@ test('overzicht: zoeken en labels', async ({ page }) => {
   await page.getByRole('button', { name: "Alle regio's" }).click()
   await expect(page.locator('.kaart')).toHaveCount(4)
   // goedgekeurde inhoud: geen label, wel de datum van laatste controle
-  for (const naam of ['Patellofemorale pijn', 'VKB-reconstructie', 'Knieartrose']) {
+  for (const naam of ['Patellofemorale pijn', 'VKB-reconstructie', 'Knieartrose', 'Tenniselleboog']) {
     const kaart = page.locator('.kaart', { has: page.getByRole('link', { name: naam }) })
     await expect(kaart.getByText('te controleren', { exact: true })).toHaveCount(0)
     await expect(kaart.getByText(/laatste controle: \d{4}-\d{2}-\d{2}/)).toBeVisible()
   }
-  // niet goedgekeurde inhoud: zichtbaar label en nog geen controledatum
-  const tennis = page.locator('.kaart', { has: page.getByRole('link', { name: /Tenniselleboog/ }) })
-  await expect(tennis.getByText('te controleren', { exact: true })).toBeVisible()
-  await expect(tennis.getByText('nog niet gecontroleerd')).toBeVisible()
   for (const [zoek, naam] of [
     ['PFP', 'Patellofemorale pijn'],
     ['voorste kniepijn', 'Patellofemorale pijn'],
@@ -63,7 +59,7 @@ test('overzicht: zoeken en labels', async ({ page }) => {
 for (const [id, aantalFasen, pmid, goedgekeurd] of [
   ['vkb-reconstructie', 5, 'PMID 22402434', true],
   ['knieartrose', 3, 'PMID 31278997', true],
-  ['tenniselleboog', 3, 'PMID 17012266', false],
+  ['tenniselleboog', 3, 'PMID 17012266', true],
 ] as const) {
   test(`fiche ${id}: status en volledigheid`, async ({ page }, info) => {
     await page.goto(`./#/aandoening/${id}`)

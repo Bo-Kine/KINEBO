@@ -1,7 +1,8 @@
 {
   "id": "polsbuiging-gewicht",
   "naam": "Pols buigen met een gewicht",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-09",
   "regio": [
     "elleboog"
   ],

@@ -1,7 +1,8 @@
 {
   "id": "knijpen-handdoek",
   "naam": "Knijpen in een opgerolde handdoek",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-09",
   "regio": [
     "elleboog"
   ],

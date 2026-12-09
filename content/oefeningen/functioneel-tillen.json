@@ -1,7 +1,8 @@
 {
   "id": "functioneel-tillen",
   "naam": "Dagelijkse voorwerpen optillen",
-  "status": "te controleren",
+  "status": "goedgekeurd",
+  "goedgekeurdOp": "2026-12-09",
   "regio": [
     "elleboog"
   ],
