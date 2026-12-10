@@ -45,8 +45,16 @@ De pagina **Nakijken** in de app toont alles wat nog open staat. Het tabblad ver
 - Het concept in de schemabouwer staat alleen in het geopende tabblad (sessionStorage).
 - Sjablonen staan alleen op het toestel van de kinesist (localStorage van de browser). De naam wordt gecontroleerd zoals de vrije tekst; een sjabloon bevat dezelfde code als de patiëntlink.
 - Opent de kinesist de patiëntweergave of de PDF vanuit de schemabouwer, dan verschijnt een balk "Terug naar schema". Die informatie zit in de browsergeschiedenis, niet in de link: een patiënt ziet de balk nooit.
+- Op het toestel van de patiënt onthoudt de app de code van het laatst geopende schema (localStorage), zodat de app op het startscherm meteen dat schema opent. Dat is dezelfde code als in de link: geen naam, datum of aandoening. Een voorbeeld dat de kinesist opent vanuit de schemabouwer wordt niet onthouden. Ook de keuze "grotere tekst" wordt op het toestel bewaard.
+- De app werkt offline via een service worker (`public/sw.js`). Die bewaart alleen de bestanden van de app zelf; het schema zit in de link en gaat nooit naar een server.
 - De PDF's worden in de browser gemaakt (Afdrukken / Opslaan als PDF). De app stuurt ze nergens naartoe en bewaart ze niet.
 - De onderbouwing noemt geen aandoening, maar de titels van de referenties kunnen die wel laten vermoeden. Bewuste keuze van de kinesist (2026-12-06): zo laten, de PDF blijft lokaal.
+
+## Voor de patiënt
+
+- Oefeningen met een duur (bv. "30 seconden") krijgen een aftelklok met pauze; aan het einde trilt de gsm en klinkt een toon (als het toestel dat toelaat).
+- Knop "A+ Grotere tekst".
+- Het schema kan als app op het startscherm (manifest `public/manifest.webmanifest`, start op `#/start`) en werkt dan ook zonder internet.
 
 ## Publiceren
 

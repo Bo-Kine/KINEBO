@@ -10,6 +10,7 @@ import { Overzicht } from './pages/Overzicht'
 import { Patient } from './pages/Patient'
 import { PrintOnderbouwing, PrintPatient } from './pages/Print'
 import { Schemabouwer } from './pages/Schemabouwer'
+import { Start } from './pages/Start'
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
             <Route path="nakijken" element={<Nakijken />} />
             <Route path="*" element={<NietGevonden />} />
           </Route>
+          <Route path="start" element={<Start />} />
           <Route path="s/:code" element={<Patient />} />
           <Route path="print/patient/:code" element={<PrintPatient />} />
           <Route path="print/onderbouwing/:code" element={<PrintOnderbouwing />} />

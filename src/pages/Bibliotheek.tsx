@@ -1,8 +1,10 @@
+import { useEffect } from 'react'
 import { useSearchParams } from 'react-router'
 import { StatusLabel } from '../components/Labels'
 import { RegioKeuze } from '../components/RegioKeuze'
 import { SchemaKnop } from '../components/SchemaKnop'
 import { OefeningDetails } from '../components/OefeningDetails'
+import { doseringTekst } from '../schema/dosering'
 import { alleFasen, fasenVanOefening, inhoud, normaliseer, regios } from '../inhoud'
 import type { Oefening } from '../model/schema'
 
@@ -41,9 +43,23 @@ export function Bibliotheek() {
     (!fase || fasenVanOefening(o.id).some((f) => f.sleutel === fase)) &&
     (!doel || o.doel.includes(doel)) &&
     (!materiaal || (materiaal === GEEN ? o.materiaal.length === 0 : o.materiaal.includes(materiaal))) &&
-      (!q || normaliseer(o.naam).includes(q))
+      (!q || [o.naam, ...o.doel, ...o.materiaal].some((t) => normaliseer(t).includes(q)))
   const lijst = inhoud.oefeningen.filter((o) => passend(o) && (!regio || o.regio.includes(regio)))
   const aandoeningen = inhoud.aandoeningen.filter((a) => !regio || a.regio === regio)
+  const actieveFilters = [zoek, fase, doel, materiaal].filter(Boolean).length
+  const wisFilters = () => {
+    const p = new URLSearchParams()
+    if (regio) p.set('regio', regio)
+    setParams(p, { replace: true })
+  }
+
+  // Een geopende oefening (bv. vanuit het zoekveld op het overzicht) in beeld brengen.
+  useEffect(() => {
+    if (!open) return
+    const t = window.setTimeout(() => document.getElementById(`oef-${open}`)?.scrollIntoView({ block: 'start' }), 50)
+    return () => window.clearTimeout(t)
+  }, [open])
+
   const groepen = regios
     .filter((r) => !regio || r.id === regio)
     .map((r) => ({ regio: r, lijst: lijst.filter((o) => o.regio.includes(r.id)) }))
@@ -55,7 +71,7 @@ export function Bibliotheek() {
       <div className="filters">
         <label>
           Zoek
-          <input type="search" value={zoek} onChange={(e) => zet('zoek', e.target.value)} placeholder="Naam…" />
+          <input type="search" value={zoek} onChange={(e) => zet('zoek', e.target.value)} placeholder="Naam, doel of materiaal…" />
         </label>
         <label>
           Fase
@@ -86,7 +102,12 @@ export function Bibliotheek() {
           </select>
         </label>
       </div>
-      <p className="meta" role="status">{lijst.length} van {inhoud.oefeningen.length} oefeningen</p>
+      <div className="resultaat-balk">
+        <p className="meta" role="status">{lijst.length} van {inhoud.oefeningen.length} oefeningen</p>
+        {actieveFilters > 0 && (
+          <button type="button" className="klein" onClick={wisFilters}>Filters wissen ({actieveFilters})</button>
+        )}
+      </div>
       {groepen.map((g) => (
         <section key={g.regio.id} className={`regio-sectie regio-${g.regio.id}`} aria-labelledby={`oef-regio-${g.regio.id}`}>
           <h2 id={`oef-regio-${g.regio.id}`}>{g.regio.naam} <span className="meta">({g.lijst.length})</span></h2>
@@ -95,11 +116,11 @@ export function Bibliotheek() {
           ) : (
             <ul className="kaarten">
               {g.lijst.map((o) => (
-                <li key={o.id} className="kaart">
+                <li key={o.id} id={`oef-${o.id}`} className="kaart bib-kaart">
                   <details open={open === o.id}>
                     <summary>
                       <span className="kaart-titel">{o.naam}</span> <StatusLabel status={o.status} />
-                      <span className="meta"> · {o.doel.join(', ')}</span>
+                      <span className="meta bib-meta">{o.doel.join(', ')} · {doseringTekst(o.dosering)}</span>
                     </summary>
                     <OefeningDetails o={o} />
                   </details>

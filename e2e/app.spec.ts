@@ -53,7 +53,7 @@ test('overzicht: zoeken en labels', async ({ page }) => {
     await expect(page.locator('.kaart')).toHaveCount(1)
   }
   await page.getByLabel('Zoek aandoening').fill('bestaatniet')
-  await expect(page.getByText(/Geen aandoening gevonden/)).toBeVisible()
+  await expect(page.getByText(/Geen aandoening of oefening gevonden/)).toBeVisible()
 })
 
 for (const [id, aantalFasen, pmid, goedgekeurd] of [
@@ -309,4 +309,138 @@ test('sjablonen: bewaren, laden en geen patiëntgegevens in de naam', async ({ p
   await expect(page.locator('.sjabloon-lijst')).toHaveCount(0)
   await page.locator('.toast').getByRole('button', { name: 'Ongedaan maken' }).click()
   await expect(page.locator('.sjabloon-lijst li')).toHaveCount(1)
+})
+
+test('overzicht: zoeken vindt ook oefeningen', async ({ page }) => {
+  await page.goto('./')
+  await page.getByLabel('Zoek aandoening of oefening').fill('muur')
+  const lijst = page.getByRole('region', { name: /^Oefeningen/ })
+  await expect(lijst.getByRole('link', { name: /Muurzit/i })).toBeVisible()
+  await lijst.locator('li', { hasText: /Muurzit/i }).getByRole('button', { name: '+ schema' }).click()
+  await expect(page.locator('.toast')).toContainText('toegevoegd aan het schema')
+  await lijst.getByRole('link', { name: /Muurzit/i }).click()
+  await expect(page.getByRole('heading', { name: 'Oefenbibliotheek' })).toBeVisible()
+  await expect(page.locator('#oef-muurzit')).toBeInViewport()
+  await expect(page.locator('#oef-muurzit details')).toHaveAttribute('open', '')
+})
+
+test('fiche: inhoudsbalk, fasen in- en uitklappen, oefening ter plaatse openen', async ({ page }) => {
+  await page.goto('./#/aandoening/vkb-reconstructie')
+  const fasen = page.locator('.fase-titel')
+  await expect(fasen).toHaveCount(5)
+  await expect(fasen.first()).toHaveAttribute('aria-expanded', 'true')
+  await expect(fasen.nth(1)).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('.fase-inhoud').nth(1)).toBeHidden()
+  await fasen.nth(1).click()
+  await expect(page.locator('.fase-inhoud').nth(1)).toBeVisible()
+  await page.getByRole('button', { name: 'Alles openklappen' }).click()
+  await expect(page.locator('.fase-inhoud:visible')).toHaveCount(5)
+  await page.getByRole('button', { name: 'Alles dichtklappen' }).click()
+  await expect(page.locator('.fase-inhoud:visible')).toHaveCount(0)
+
+  // oefening openklappen zonder de fiche te verlaten
+  await fasen.first().click()
+  const oef = page.locator('.fase-inhoud').first().locator('.link-knop').first()
+  await oef.click()
+  await expect(oef).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('.fase-oefeningen li.open')).toHaveCount(1)
+  await expect(page.locator('.fase-oefeningen li.open')).toContainText('Makkelijker')
+
+  // inhoudsbalk springt naar de referenties
+  const nav = page.getByRole('navigation', { name: 'Inhoud van de fiche' })
+  await nav.getByRole('button', { name: 'Referenties' }).click()
+  await expect(page.getByRole('heading', { name: 'Referenties' })).toBeInViewport()
+  await expect(nav).toBeInViewport()
+  await expect(nav.getByRole('button', { name: 'Referenties' })).toHaveAttribute('aria-current', 'true')
+  await page.getByRole('button', { name: 'Naar boven' }).click()
+  await expect(page.locator('h1')).toBeInViewport()
+})
+
+test('PDF van de fiche toont ook de dichtgeklapte fasen', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'alleen desktop')
+  await page.goto('./#/aandoening/vkb-reconstructie')
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.locator('.fase-inhoud:visible')).toHaveCount(5)
+  await expect(page.getByRole('navigation', { name: 'Inhoud van de fiche' })).toBeHidden()
+})
+
+test('bibliotheek: zoeken op materiaal en filters wissen', async ({ page }) => {
+  await page.goto('./#/oefeningen')
+  await page.getByLabel('Fase').selectOption('patellofemorale-pijn/fase-1')
+  await page.getByLabel('Materiaal').selectOption('muur')
+  await expect(page.getByRole('status')).toHaveText('1 van 39 oefeningen')
+  await page.getByRole('button', { name: 'Filters wissen (2)' }).click()
+  await expect(page.getByRole('status')).toHaveText('39 van 39 oefeningen')
+  await expect(page.getByRole('button', { name: /Filters wissen/ })).toHaveCount(0)
+  await page.getByLabel('Zoek').fill('elastiek')
+  await expect(page.getByRole('status')).not.toHaveText('39 van 39 oefeningen')
+  const aantal = await page.locator('.bib-kaart').count()
+  expect(aantal).toBeGreaterThan(1)
+  await expect(page.getByRole('status')).toHaveText(`${aantal} van 39 oefeningen`)
+})
+
+test('patiënt: timer, grotere tekst en startscherm-app', async ({ page }) => {
+  await page.clock.install()
+  await page.goto(`./#/s/${voorbeeldCode}`)
+  // alleen de oefening met een duur (muurzit, 20 seconden) heeft een timer
+  await expect(page.getByRole('button', { name: /Start de timer/ })).toHaveCount(1)
+  await page.getByRole('button', { name: 'Start de timer (0:20)' }).click()
+  const timer = page.getByRole('timer')
+  await expect(timer).toContainText('0:20')
+  await page.clock.runFor(5_000)
+  await expect(timer).toContainText('0:15')
+  await timer.getByRole('button', { name: 'Pauze' }).click()
+  await page.clock.runFor(5_000)
+  await expect(timer).toContainText('0:15')
+  await timer.getByRole('button', { name: 'Verder' }).click()
+  await page.clock.runFor(16_000)
+  await expect(timer).toContainText('Klaar!')
+  await timer.getByRole('button', { name: 'Stop' }).click()
+  await expect(page.getByRole('button', { name: 'Start de timer (0:20)' })).toBeVisible()
+
+  // grotere tekst blijft onthouden
+  const stap = page.locator('.stappen li').first()
+  const gewoon = await stap.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))
+  await page.getByRole('button', { name: 'A+ Grotere tekst' }).click()
+  await expect(page.getByRole('button', { name: 'Gewone tekst' })).toHaveAttribute('aria-pressed', 'true')
+  expect(await stap.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThan(gewoon)
+  await page.reload()
+  await expect(page.locator('main.patient')).toHaveClass(/groot/)
+  await geenHorizontaleScroll(page)
+
+  // uitleg om het schema op het startscherm te zetten
+  await page.getByText('Zet dit schema op je startscherm').click()
+  await expect(page.getByText(/iPhone/)).toBeVisible()
+
+  // de app op het startscherm opent het laatst geopende schema
+  await page.goto('./#/start')
+  await expect(page.getByRole('heading', { name: 'Mijn oefenschema' })).toBeVisible()
+  expect(page.url()).toContain(`#/s/${voorbeeldCode}`)
+})
+
+test('start zonder geopend schema gaat naar het overzicht', async ({ page }) => {
+  await page.goto('./#/start')
+  await expect(page.getByRole('heading', { name: 'Aandoeningen', exact: true })).toBeVisible()
+})
+
+test('installeerbaar en offline bruikbaar', async ({ page, context }, info) => {
+  test.skip(info.project.name !== 'desktop', 'service worker één keer testen')
+  await page.goto(`./#/s/${voorbeeldCode}`)
+  const manifest = await page.evaluate(async () => {
+    const href = document.querySelector('link[rel=manifest]')!.getAttribute('href')!
+    return (await fetch(href)).json()
+  })
+  expect(manifest.start_url).toBe('./#/start')
+  expect(manifest.display).toBe('standalone')
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  // wachten tot de bestanden van de app bewaard zijn
+  await expect.poll(() => page.evaluate(async () => {
+    const c = await caches.open('kinebo-v1')
+    return (await c.keys()).filter((r) => r.url.includes('/assets/')).length
+  })).toBeGreaterThan(0)
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Mijn oefenschema' })).toBeVisible()
+  await expect(page.locator('.patient-kaart')).toHaveCount(3)
+  await context.setOffline(false)
 })

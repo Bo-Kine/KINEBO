@@ -2,7 +2,11 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { StatusLabel } from '../components/Labels'
 import { RegioKeuze } from '../components/RegioKeuze'
+import { SchemaKnop } from '../components/SchemaKnop'
 import { inhoud, normaliseer, regios } from '../inhoud'
+import { doseringTekst } from '../schema/dosering'
+
+const MAX_OEFENINGEN_TONEN = 8
 
 export function Overzicht() {
   const [params, setParams] = useSearchParams()
@@ -16,6 +20,13 @@ export function Overzicht() {
     .filter((r) => !regio || r.id === regio)
     .map((r) => ({ regio: r, lijst: gevonden.filter((a) => a.regio === r.id) }))
     .filter((g) => g.lijst.length > 0 || !q)
+  // Ook oefeningen zoeken, op naam, doel en materiaal, binnen de gekozen regio.
+  const oefeningen = q
+    ? inhoud.oefeningen.filter(
+        (o) => (!regio || o.regio.includes(regio)) && [o.naam, ...o.doel, ...o.materiaal].some((t) => normaliseer(t).includes(q)),
+      )
+    : []
+  const niets = groepen.every((g) => g.lijst.length === 0) && oefeningen.length === 0
   const kies = (id: string) => setParams(id ? { regio: id } : {}, { replace: true })
 
   return (
@@ -25,13 +36,13 @@ export function Overzicht() {
       <input
         type="search"
         className="zoekveld"
-        placeholder="Zoek op naam of synoniem…"
-        aria-label="Zoek aandoening"
+        placeholder="Zoek een aandoening of oefening…"
+        aria-label="Zoek aandoening of oefening"
         value={zoek}
         onChange={(e) => setZoek(e.target.value)}
       />
-      {groepen.every((g) => g.lijst.length === 0) && (
-        <p className="stil">Geen aandoening gevonden{q && <> voor “{zoek}”</>}{regio && ' in deze regio'}.</p>
+      {niets && (
+        <p className="stil">Geen aandoening of oefening gevonden{q && <> voor “{zoek}”</>}{regio && ' in deze regio'}.</p>
       )}
       {groepen.map(({ regio: r, lijst }) => (
         <section key={r.id} className={`regio-sectie regio-${r.id}`} aria-labelledby={`regio-${r.id}`}>
@@ -53,6 +64,25 @@ export function Overzicht() {
           )}
         </section>
       ))}
+      {oefeningen.length > 0 && (
+        <section className="zoek-oefeningen" aria-labelledby="zoek-oef">
+          <h2 id="zoek-oef">Oefeningen <span className="meta">({oefeningen.length})</span></h2>
+          <ul className="compacte-lijst">
+            {oefeningen.slice(0, MAX_OEFENINGEN_TONEN).map((o) => (
+              <li key={o.id} className={`regio-${o.regio[0]}`}>
+                <div>
+                  <Link to={`/oefeningen?open=${o.id}`} className="kaart-titel">{o.naam}</Link> <StatusLabel status={o.status} />
+                  <div className="meta">{o.doel.join(', ')} · {doseringTekst(o.dosering)}</div>
+                </div>
+                <SchemaKnop id={o.id} naam={o.naam} />
+              </li>
+            ))}
+          </ul>
+          {oefeningen.length > MAX_OEFENINGEN_TONEN && (
+            <p><Link to={`/oefeningen?zoek=${encodeURIComponent(zoek.trim())}`}>Alle {oefeningen.length} oefeningen tonen in de bibliotheek →</Link></p>
+          )}
+        </section>
+      )}
     </>
   )
 }
