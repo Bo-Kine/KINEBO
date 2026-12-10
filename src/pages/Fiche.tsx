@@ -1,6 +1,7 @@
-import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { RegioLabel, StatusLabel } from '../components/Labels'
+import { useMelding } from '../components/Melding'
+import { SchemaKnop } from '../components/SchemaKnop'
 import { ReferentieLijst } from '../components/ReferentieLijst'
 import { aandoening, oefening, regioNaam } from '../inhoud'
 import { useSchema } from '../schema/SchemaContext'
@@ -10,16 +11,25 @@ export function Fiche() {
   const { id = '' } = useParams()
   const a = aandoening(id)
   const schema = useSchema()
-  const [melding, setMelding] = useState('')
+  const melding = useMelding()
   if (!a) return <NietGevonden />
 
   /** Verwijzing naar de nummers in de referentielijst onderaan de fiche. */
   const nummers = (ids: string[]) =>
     ids.length > 0 && <span className="meta"> [{ids.map((r) => a.referentieIds.indexOf(r) + 1).join(', ')}]</span>
 
-  const voegToe = (ids: string[]) => {
+  const voegFaseToe = (ids: string[]) => {
+    const vorige = schema.items
     const n = schema.voegToe(ids)
-    setMelding(n === 0 ? 'Deze oefeningen staan al in het schema.' : `${n} oefening(en) toegevoegd aan het schema.`)
+    if (n === 0) {
+      melding({ tekst: 'Deze oefeningen staan al in het schema.', link: { label: 'Bekijk schema', naar: '/schema' } })
+      return
+    }
+    melding({
+      tekst: `${n} oefening${n === 1 ? '' : 'en'} toegevoegd aan het schema.`,
+      link: { label: 'Bekijk schema', naar: '/schema' },
+      actie: { label: 'Ongedaan maken', doe: () => schema.vervang(vorige) },
+    })
   }
 
   return (
@@ -67,7 +77,6 @@ export function Fiche() {
 
       <section>
         <h2>Behandelstrategie per fase</h2>
-        {melding && <p className="melding geen-print" role="status">{melding} <Link to="/schema">Naar het schema →</Link></p>}
         {a.fasen.map((f) => (
           <div key={f.id} className="fase">
             <h3>{f.naam}</h3>
@@ -86,15 +95,13 @@ export function Fiche() {
                 return (
                   <li key={oid}>
                     <Link to={`/oefeningen?open=${oid}`}>{o.naam}</Link> <StatusLabel status={o.status} />
-                    <button className="klein geen-print" disabled={schema.bevat(oid)} onClick={() => voegToe([oid])}>
-                      {schema.bevat(oid) ? 'in schema' : '+ schema'}
-                    </button>
+                    <SchemaKnop id={oid} naam={o.naam} />
                   </li>
                 )
               })}
             </ul>
             {f.oefeningIds.length > 0 && (
-              <button className="geen-print" onClick={() => voegToe(f.oefeningIds)}>Alle oefeningen van deze fase naar het schema</button>
+              <button className="geen-print" onClick={() => voegFaseToe(f.oefeningIds)}>Alle oefeningen van deze fase naar het schema</button>
             )}
             <h4>Criteria voor progressie</h4>
             <ul>{f.progressiecriteria.map((d) => <li key={d}>{d}</li>)}</ul>

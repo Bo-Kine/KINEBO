@@ -1,16 +1,15 @@
 import { useSearchParams } from 'react-router'
 import { StatusLabel } from '../components/Labels'
 import { RegioKeuze } from '../components/RegioKeuze'
+import { SchemaKnop } from '../components/SchemaKnop'
 import { OefeningDetails } from '../components/OefeningDetails'
 import { alleFasen, fasenVanOefening, inhoud, normaliseer, regios } from '../inhoud'
 import type { Oefening } from '../model/schema'
-import { useSchema } from '../schema/SchemaContext'
 
 const GEEN = '__geen__'
 
 export function Bibliotheek() {
   const [params, setParams] = useSearchParams()
-  const schema = useSchema()
   const regio = params.get('regio') ?? ''
   const fase = params.get('fase') ?? ''
   const doel = params.get('doel') ?? ''
@@ -104,9 +103,7 @@ export function Bibliotheek() {
                     </summary>
                     <OefeningDetails o={o} />
                   </details>
-                  <button className="klein" disabled={schema.bevat(o.id)} onClick={() => schema.voegToe([o.id])}>
-                    {schema.bevat(o.id) ? 'in schema' : '+ schema'}
-                  </button>
+                  <SchemaKnop id={o.id} naam={o.naam} />
                 </li>
               ))}
             </ul>

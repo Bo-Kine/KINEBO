@@ -36,13 +36,15 @@ Een build met ongeldige inhoud stopt met een foutmelding.
 | `goedgekeurd` | goedgekeurd: zet ook `goedgekeurdOp` (JJJJ-MM-DD) |
 
 Alleen de kinesist zet iets op `goedgekeurd`. Een referentie krijgt `geverifieerd: true` pas na controle van DOI of PMID aan de bron, met `geverifieerdOp`.
-De pagina **Nakijken** in de app toont alles wat nog open staat.
+De pagina **Nakijken** in de app toont alles wat nog open staat. Het tabblad verschijnt alleen als er iets na te kijken is.
 
 ## Privacy
 
 - Het schema zit gecomprimeerd in het deel van de link na `#`. Dat deel wordt nooit naar een server gestuurd.
 - Een schema bevat geen naam, datum of aandoening. Vrije tekst wordt gecontroleerd op datums, pijnscores, leeftijden, aansprekingen, diagnoses, lange nummers en e-mailadressen. Bij een treffer kan het schema niet gedeeld worden.
 - Het concept in de schemabouwer staat alleen in het geopende tabblad (sessionStorage).
+- Sjablonen staan alleen op het toestel van de kinesist (localStorage van de browser). De naam wordt gecontroleerd zoals de vrije tekst; een sjabloon bevat dezelfde code als de patiëntlink.
+- Opent de kinesist de patiëntweergave of de PDF vanuit de schemabouwer, dan verschijnt een balk "Terug naar schema". Die informatie zit in de browsergeschiedenis, niet in de link: een patiënt ziet de balk nooit.
 - De PDF's worden in de browser gemaakt (Afdrukken / Opslaan als PDF). De app stuurt ze nergens naartoe en bewaart ze niet.
 - De onderbouwing noemt geen aandoening, maar de titels van de referenties kunnen die wel laten vermoeden. Bewuste keuze van de kinesist (2026-12-06): zo laten, de PDF blijft lokaal.
 

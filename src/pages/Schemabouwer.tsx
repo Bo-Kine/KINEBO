@@ -1,19 +1,26 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { RegioLabel, StatusLabel } from '../components/Labels'
+import { useMelding } from '../components/Melding'
 import { QrCode } from '../components/QrCode'
 import { oefening } from '../inhoud'
+import { codeUitInvoer, codeVan, patientLink, privacyProblemen } from '../schema/deel'
+import { doseringTekst, doseringVan } from '../schema/dosering'
 import { decodeerSchema } from '../schema/link'
 import { MAX_OEFENINGEN, MAX_OPMERKING, type SchemaItem } from '../schema/model'
-import { codeUitInvoer, codeVan, patientLink, privacyProblemen } from '../schema/deel'
 import { useSchema } from '../schema/SchemaContext'
+import { bewaarSjablonen, leesSjablonen, MAX_NAAM, MAX_SJABLONEN, metSjabloon, naamProblemen, type Sjabloon } from '../schema/sjablonen'
+import { VOORBEELD } from '../schema/voorbeeld'
 
 const leeg = (s: string) => (s.trim() === '' ? undefined : s)
+const kanDelen = typeof navigator !== 'undefined' && typeof navigator.share === 'function'
 
 export function Schemabouwer() {
   const schema = useSchema()
+  const melding = useMelding()
   const { items } = schema
   const [sleep, setSleep] = useState<number | null>(null)
+  const [open, setOpen] = useState<Set<string>>(new Set())
   const [laadInvoer, setLaadInvoer] = useState('')
   const [laadFout, setLaadFout] = useState('')
   const [gekopieerd, setGekopieerd] = useState(false)
@@ -25,31 +32,63 @@ export function Schemabouwer() {
   const code = deelbaar ? codeVan(items) : ''
   const link = deelbaar ? patientLink(code) : ''
 
+  /** Het hele schema vervangen, met de mogelijkheid om terug te gaan. */
+  const vervangMetOngedaan = (nieuw: SchemaItem[], tekst: string) => {
+    const vorige = items
+    schema.vervang(nieuw)
+    setOpen(new Set())
+    melding({ tekst, actie: vorige.length > 0 ? { label: 'Ongedaan maken', doe: () => schema.vervang(vorige) } : undefined })
+  }
+
   const laad = () => {
     const r = decodeerSchema(codeUitInvoer(laadInvoer))
     if (!r.ok) return setLaadFout(r.fout)
-    if (items.length > 0 && !confirm('Het huidige schema vervangen?')) return
-    schema.vervang(r.schema.items)
+    vervangMetOngedaan(r.schema.items, `Schema geladen: ${r.schema.items.length} oefeningen.`)
     setLaadInvoer('')
     setLaadFout('')
   }
 
   const kopieer = async () => {
-    await navigator.clipboard.writeText(link)
-    setGekopieerd(true)
-    setTimeout(() => setGekopieerd(false), 2000)
+    try {
+      await navigator.clipboard.writeText(link)
+      setGekopieerd(true)
+      setTimeout(() => setGekopieerd(false), 2000)
+    } catch {
+      melding({ tekst: 'Kopiëren lukte niet. Selecteer de link en kopieer hem zelf.' })
+    }
   }
+
+  const deel = async () => {
+    try {
+      await navigator.share({ title: 'Oefenschema', text: 'Je oefenschema van je kinesist:', url: link })
+    } catch {
+      // geannuleerd door de gebruiker: niets te doen
+    }
+  }
+
+  const wissel = (id: string) =>
+    setOpen((h) => {
+      const n = new Set(h)
+      if (n.has(id)) n.delete(id)
+      else n.add(id)
+      return n
+    })
 
   return (
     <>
       <h1>Schemabouwer</h1>
       <p className="meta">
-        Kies oefeningen in de <Link to="/oefeningen">bibliotheek</Link> of vanuit een <Link to="/">fiche</Link>. Maximaal {MAX_OEFENINGEN}.
-        Het schema bevat bewust geen naam, datum of aandoening.
+        {items.length} van maximaal {MAX_OEFENINGEN} oefeningen. Het schema bevat bewust geen naam, datum of aandoening.
       </p>
 
       {items.length === 0 ? (
-        <p className="leeg">Het schema is leeg.</p>
+        <div className="leeg">
+          <p>Het schema is leeg.</p>
+          <div className="knoppen centreer">
+            <Link className="knop" to="/">Kies vanuit een fiche</Link>
+            <Link className="knop knop-licht" to="/oefeningen">Naar de bibliotheek</Link>
+          </div>
+        </div>
       ) : (
         <ol className="schema-lijst">
           {items.map((it, n) => (
@@ -59,6 +98,8 @@ export function Schemabouwer() {
               index={n}
               aantal={items.length}
               problemen={problemen.get(it.id) ?? []}
+              open={open.has(it.id) || problemen.has(it.id)}
+              onWissel={() => wissel(it.id)}
               versleept={sleep === n}
               onSleepStart={() => setSleep(n)}
               onSleepEinde={() => setSleep(null)}
@@ -72,7 +113,7 @@ export function Schemabouwer() {
       )}
 
       {items.length > 0 && (
-        <section className="delen">
+        <section className="delen" id="meegeven">
           <h2>Meegeven aan de patiënt</h2>
           {nietGoedgekeurd.length > 0 && (
             <p className="banner">
@@ -95,17 +136,24 @@ export function Schemabouwer() {
                   <input readOnly value={link} onFocus={(e) => e.target.select()} aria-label="Link voor de patiënt" />
                 </label>
                 <div className="knoppen">
-                  <button onClick={kopieer}>{gekopieerd ? 'Gekopieerd ✓' : 'Kopieer link'}</button>
-                  <Link className="knop" to={`/s/${code}`}>Patiëntweergave</Link>
-                  <Link className="knop" to={`/print/patient/${code}`}>PDF patiënt</Link>
-                  <Link className="knop" to={`/print/onderbouwing/${code}`}>PDF onderbouwing</Link>
+                  {kanDelen && <button onClick={deel}>Delen…</button>}
+                  <button className={kanDelen ? 'knop-licht' : undefined} onClick={kopieer}>{gekopieerd ? 'Gekopieerd ✓' : 'Kopieer link'}</button>
+                </div>
+                <div className="knoppen">
+                  <Link className="knop knop-licht" to={`/s/${code}`} state={VOORBEELD}>Patiëntweergave</Link>
+                  <Link className="knop knop-licht" to={`/print/patient/${code}`} state={VOORBEELD}>PDF patiënt</Link>
+                  <Link className="knop knop-licht" to={`/print/onderbouwing/${code}`} state={VOORBEELD}>PDF onderbouwing</Link>
                 </div>
               </div>
             </div>
           )}
-          <p><button className="gevaar" onClick={() => confirm('Schema leegmaken?') && schema.leegmaken()}>Schema leegmaken</button></p>
+          <p>
+            <button className="gevaar" onClick={() => vervangMetOngedaan([], 'Schema leeggemaakt.')}>Schema leegmaken</button>
+          </p>
         </section>
       )}
+
+      <Sjablonen huidigeCode={deelbaar ? code : ''} onLaad={(s, sjabloon) => vervangMetOngedaan(s, `Sjabloon “${sjabloon}” geladen.`)} />
 
       <section>
         <h2>Bestaand schema aanpassen</h2>
@@ -120,24 +168,119 @@ export function Schemabouwer() {
   )
 }
 
+/** Eigen sjablonen, alleen op dit toestel bewaard. */
+function Sjablonen({ huidigeCode, onLaad }: { huidigeCode: string; onLaad: (items: SchemaItem[], naam: string) => void }) {
+  const melding = useMelding()
+  const [lijst, setLijst] = useState<Sjabloon[]>(() => leesSjablonen())
+  const [naam, setNaam] = useState('')
+  useEffect(() => bewaarSjablonen(lijst), [lijst])
+
+  const problemen = naamProblemen(naam)
+  const bestaat = lijst.some((s) => s.naam.toLowerCase() === naam.trim().toLowerCase())
+  const vol = !bestaat && lijst.length >= MAX_SJABLONEN
+
+  const bewaar = () => {
+    if (!huidigeCode || !naam.trim() || problemen.length > 0 || vol) return
+    setLijst((l) => metSjabloon(l, { naam, code: huidigeCode }))
+    melding({ tekst: bestaat ? `Sjabloon “${naam.trim()}” bijgewerkt.` : `Bewaard als sjabloon “${naam.trim()}”.` })
+    setNaam('')
+  }
+
+  const laad = (s: Sjabloon) => {
+    const r = decodeerSchema(s.code)
+    if (!r.ok) return melding({ tekst: `Sjabloon “${s.naam}” kan niet geladen worden: ${r.fout}` })
+    onLaad(r.schema.items, s.naam)
+  }
+
+  const verwijder = (s: Sjabloon) => {
+    const vorige = lijst
+    setLijst((l) => l.filter((x) => x !== s))
+    melding({ tekst: `Sjabloon “${s.naam}” verwijderd.`, actie: { label: 'Ongedaan maken', doe: () => setLijst(vorige) } })
+  }
+
+  const aantal = (s: Sjabloon) => {
+    const r = decodeerSchema(s.code)
+    return r.ok ? r.schema.items.length : 0
+  }
+
+  return (
+    <section className="sjablonen">
+      <h2>Sjablonen</h2>
+      <p className="meta">
+        Bewaar een schema dat je vaak meegeeft, bv. “PFP start”. Sjablonen blijven alleen op dit toestel, in deze browser.
+        Gebruik geen naam of andere gegevens van een patiënt.
+      </p>
+      {huidigeCode && (
+        <form className="rij" onSubmit={(e) => { e.preventDefault(); bewaar() }}>
+          <input
+            value={naam}
+            maxLength={MAX_NAAM}
+            onChange={(e) => setNaam(e.target.value)}
+            placeholder="Naam van het sjabloon"
+            aria-label="Naam van het sjabloon"
+            aria-invalid={problemen.length > 0}
+          />
+          <button type="submit" disabled={!naam.trim() || problemen.length > 0 || vol}>{bestaat ? 'Bijwerken' : 'Bewaren'}</button>
+        </form>
+      )}
+      {problemen.length > 0 && <p className="fout" role="alert">De naam lijkt {problemen.join(', ')} te bevatten. Kies een andere naam.</p>}
+      {vol && <p className="fout">Maximaal {MAX_SJABLONEN} sjablonen. Verwijder er eerst een.</p>}
+      {lijst.length === 0 ? (
+        <p className="stil">Nog geen sjablonen.</p>
+      ) : (
+        <ul className="sjabloon-lijst">
+          {lijst.map((s) => (
+            <li key={s.naam}>
+              <span className="sjabloon-naam">{s.naam}</span>
+              <span className="meta">{aantal(s)} oefeningen</span>
+              <span className="rij-knoppen">
+                <button className="klein" onClick={() => laad(s)} aria-label={`Sjabloon ${s.naam} laden`}>Laden</button>
+                <button className="klein gevaar" onClick={() => verwijder(s)} aria-label={`Sjabloon ${s.naam} verwijderen`}>✕</button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
 interface RijProps {
   item: SchemaItem
   index: number
   aantal: number
   problemen: string[]
+  open: boolean
+  onWissel: () => void
   versleept: boolean
   onSleepStart: () => void
   onSleepEinde: () => void
   onLaatVallen: () => void
 }
 
-function SchemaRij({ item, index, aantal, problemen, versleept, onSleepStart, onSleepEinde, onLaatVallen }: RijProps) {
+function SchemaRij({ item, index, aantal, problemen, open, onWissel, versleept, onSleepStart, onSleepEinde, onLaatVallen }: RijProps) {
   const schema = useSchema()
+  const melding = useMelding()
   const o = oefening(item.id)
   const w = (x: Partial<SchemaItem>) => schema.wijzig(item.id, x)
+  const aangepast = item.sets !== undefined || item.herhalingen !== undefined || item.frequentie !== undefined
+  const extra = [
+    aangepast && 'aangepast',
+    item.opmerking && 'met opmerking',
+    item.toonRegressie && 'makkelijker',
+    item.toonProgressie && 'moeilijker',
+  ].filter(Boolean)
+
+  const verwijder = () => {
+    const vorige = schema.items
+    schema.verwijder(item.id)
+    melding({ tekst: `“${o?.naam ?? item.id}” verwijderd.`, actie: { label: 'Ongedaan maken', doe: () => schema.vervang(vorige) } })
+  }
+
+  const veldenId = `velden-${item.id}`
   return (
     <li
-      className={`schema-rij${versleept ? ' sleept' : ''}`}
+      className={`schema-rij${versleept ? ' sleept' : ''}${open ? ' open' : ''}`}
       draggable
       onDragStart={onSleepStart}
       onDragEnd={onSleepEinde}
@@ -146,15 +289,25 @@ function SchemaRij({ item, index, aantal, problemen, versleept, onSleepStart, on
     >
       <div className="rij-kop">
         <span className="greep" aria-hidden="true" title="Sleep om te verplaatsen">⠿</span>
-        <strong>{o?.naam ?? `Onbekende oefening (${item.id})`}</strong> {o?.regio.map((r) => <RegioLabel key={r} id={r} />)} {o && <StatusLabel status={o.status} />}
+        <span className="rij-nummer" aria-hidden="true">{index + 1}</span>
+        <button type="button" className="rij-titel" onClick={onWissel} aria-expanded={open} aria-controls={veldenId}>
+          <strong>{o?.naam ?? `Onbekende oefening (${item.id})`}</strong>{' '}
+          {o?.regio.map((r) => <RegioLabel key={r} id={r} />)} {o && <StatusLabel status={o.status} />}
+          {o && (
+            <span className="rij-samenvatting">
+              {doseringTekst(doseringVan(item, o))}
+              {extra.length > 0 && <> · {extra.join(' · ')}</>}
+            </span>
+          )}
+        </button>
         <span className="rij-knoppen">
           <button className="klein" aria-label="Omhoog" disabled={index === 0} onClick={() => schema.verplaats(index, index - 1)}>↑</button>
           <button className="klein" aria-label="Omlaag" disabled={index === aantal - 1} onClick={() => schema.verplaats(index, index + 1)}>↓</button>
-          <button className="klein gevaar" aria-label="Verwijderen" onClick={() => schema.verwijder(item.id)}>✕</button>
+          <button className="klein gevaar" aria-label="Verwijderen" onClick={verwijder}>✕</button>
         </span>
       </div>
-      {o && (
-        <div className="dosering-velden">
+      {o && open && (
+        <div className="dosering-velden" id={veldenId}>
           <label>
             Sets
             <input type="number" min={1} max={20} inputMode="numeric" placeholder={String(o.dosering.sets)} value={item.sets ?? ''}
@@ -184,6 +337,13 @@ function SchemaRij({ item, index, aantal, problemen, versleept, onSleepStart, on
             <input type="checkbox" checked={item.toonProgressie} onChange={(e) => w({ toonProgressie: e.target.checked })} />
             Moeilijkere variant tonen
           </label>
+          {aangepast && (
+            <p className="breed">
+              <button type="button" className="klein" onClick={() => w({ sets: undefined, herhalingen: undefined, frequentie: undefined })}>
+                Standaarddosering herstellen
+              </button>
+            </p>
+          )}
         </div>
       )}
     </li>

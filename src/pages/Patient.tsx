@@ -1,11 +1,14 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
+import { VoorbeeldBalk } from '../components/VoorbeeldBalk'
+import { VOORBEELD, useVoorbeeld } from '../schema/voorbeeld'
 import { doseringVan } from '../schema/dosering'
 import { useGedeeldSchema, type GedeeldItem } from '../schema/useGedeeldSchema'
 
 /** Wat de patiënt op de gsm ziet. Geen navigatie naar het kinesistendeel. */
 export function Patient() {
   const s = useGedeeldSchema()
+  const voorbeeld = useVoorbeeld()
   useEffect(() => {
     document.title = 'Mijn oefenschema'
   }, [])
@@ -18,6 +21,12 @@ export function Patient() {
     )
   }
   return (
+    <>
+    {voorbeeld && (
+      <VoorbeeldBalk tekst="Voorbeeld: zo ziet de patiënt het schema">
+        <Link className="knop" to={`/print/patient/${s.code}`} state={VOORBEELD}>PDF patiënt</Link>
+      </VoorbeeldBalk>
+    )}
     <main className="patient">
       <h1>Mijn oefenschema</h1>
       <p className="intro">
@@ -30,9 +39,10 @@ export function Patient() {
         ))}
       </ol>
       <p className="geen-print">
-        <Link className="knop" to={`/print/patient/${s.code}`}>Afdrukken of bewaren als PDF</Link>
+        <Link className="knop" to={`/print/patient/${s.code}`} state={voorbeeld ? VOORBEELD : undefined}>Afdrukken of bewaren als PDF</Link>
       </p>
     </main>
+    </>
   )
 }
 

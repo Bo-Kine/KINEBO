@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { QrCode } from '../components/QrCode'
+import { useVoorbeeld } from '../schema/voorbeeld'
 import { StatusLabel } from '../components/Labels'
 import { ReferentieTekst } from '../components/ReferentieLijst'
 import { patientLink } from '../schema/deel'
@@ -8,10 +9,12 @@ import { doseringTekst, doseringVan } from '../schema/dosering'
 import { useGedeeldSchema } from '../schema/useGedeeldSchema'
 import { PatientOefening } from './Patient'
 
+/** Terug naar de schemabouwer als de kinesist hier vandaan komt, anders naar `terug`. */
 function PrintBalk({ terug }: { terug: string }) {
+  const voorbeeld = useVoorbeeld()
   return (
     <div className="print-balk geen-print">
-      <Link to={terug}>← Terug</Link>
+      {voorbeeld || terug === '/schema' ? <Link to="/schema">← Terug naar schema</Link> : <Link to={terug}>← Terug</Link>}
       <button onClick={() => window.print()}>Afdrukken / Opslaan als PDF</button>
     </div>
   )

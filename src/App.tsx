@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
+import { MeldingProvider } from './components/Melding'
 import { SchemaProvider } from './schema/SchemaContext'
 import { Bibliotheek } from './pages/Bibliotheek'
 import { Fiche } from './pages/Fiche'
@@ -14,6 +15,7 @@ export default function App() {
   return (
     <HashRouter>
       <SchemaProvider>
+        <MeldingProvider>
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Overzicht />} />
@@ -27,6 +29,7 @@ export default function App() {
           <Route path="print/patient/:code" element={<PrintPatient />} />
           <Route path="print/onderbouwing/:code" element={<PrintOnderbouwing />} />
         </Routes>
+        </MeldingProvider>
       </SchemaProvider>
     </HashRouter>
   )
