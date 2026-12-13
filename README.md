@@ -1,4 +1,4 @@
-# KINEBO: kineprotocol knie en elleboog (versie 1)
+# KINEBO: kineprotocol (versie 1)
 
 Protocolfiches voor de kinesist en thuisoefenschema's voor de patiënt, op één oefenbibliotheek.
 Zie [CLAUDE.md](CLAUDE.md) voor doel, scope en harde regels.
@@ -23,7 +23,7 @@ Alle klinische inhoud staat in `/content`, los van de code:
 - `referenties.json`: alle referenties
 - `lijsten.json`: de regio's (in de volgorde van de app) en de toegelaten waarden voor doel en materiaal
 
-Een oefening in een fiche moet bij de regio van die fiche horen; de validatie controleert dat. Een nieuwe regio voeg je toe in `lijsten.json`, met een eigen kleur in `src/index.css` (`.regio-<id>`).
+Een oefening in een fiche moet bij de regio van die fiche horen; de validatie controleert dat. Een nieuwe regio voeg je toe in `lijsten.json`, met een eigen kleur in `src/index.css` (`.regio-<id>`); een test controleert dat elke regio een kleur heeft. De regio's staan van hoofd naar voet. Een regio verschijnt pas in de app zodra er een aandoening of oefening voor is.
 
 Een build met ongeldige inhoud stopt met een foutmelding.
 

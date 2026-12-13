@@ -250,10 +250,16 @@ button.rij-titel[aria-expanded='true']::after { transform: rotate(90deg); }
 /* Slepen werkt niet op aanraakschermen: daar volstaan de pijltjes */
 @media (pointer: coarse) { .greep { display: none; } }
 
-/* Regio's: elke regio een eigen kleur, zodat knie en elleboog meteen te onderscheiden zijn.
-   Eén teken per kaart: een gekleurde lijn links. */
-.regio-knie { --regio: #1f5fa8; --regio-licht: #e7eff9; }
+/* Regio's: elke regio een eigen kleur, zodat ze meteen te onderscheiden zijn.
+   Eén teken per kaart: een gekleurde lijn links. Elke kleur haalt minstens 4,5:1
+   contrast op wit, op de lichte tint en als achtergrond voor witte tekst. */
+.regio-nek { --regio: #866300; --regio-licht: #f7f0dc; }
+.regio-schouder { --regio: #b0440e; --regio-licht: #fcebe1; }
 .regio-elleboog { --regio: #7a3e9d; --regio-licht: #f3eaf8; }
+.regio-rug { --regio: #4b5a6b; --regio-licht: #eceff3; }
+.regio-heup { --regio: #a3306e; --regio-licht: #f9e8f1; }
+.regio-knie { --regio: #1f5fa8; --regio-licht: #e7eff9; }
+.regio-enkel-voet { --regio: #3f6b21; --regio-licht: #eaf2e2; }
 .label-regio { background: var(--regio-licht, var(--verhoogd)); color: var(--regio, var(--tekst)); }
 .regio-sectie { margin: 32px 0; }
 .regio-sectie > h2 { color: var(--regio, inherit); margin-top: 0; display: flex; align-items: center; gap: 8px; }
@@ -268,6 +274,15 @@ button.rij-titel[aria-expanded='true']::after { transform: rotate(90deg); }
 .chip[aria-pressed='true'] { background: var(--regio, var(--accent)); border-color: var(--regio, var(--accent)); color: #fff; }
 .chip-aantal { font-weight: 400; opacity: 0.8; font-variant-numeric: tabular-nums; }
 .kruimel { display: flex; flex-wrap: wrap; gap: 4px; }
+/* Op gsm één rij die zijwaarts schuift, tot aan de rand van het scherm. */
+@media (max-width: 720px) {
+  .regio-keuze {
+    flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 2px 16px; scroll-padding-inline: 16px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .regio-keuze::-webkit-scrollbar { display: none; }
+  .regio-keuze .chip { flex: none; }
+}
 @media print { .regio-keuze { display: none; } }
 
 /* Meldingen onderaan (toast) */

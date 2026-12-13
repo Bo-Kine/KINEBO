@@ -1,4 +1,4 @@
-# KINEBO / Kineprotocol: versie 1 (knie en elleboog)
+# KINEBO / Kineprotocol: versie 1
 
 ## Doel
 Webapp in het Nederlands, volledig nieuw opgebouwd (geen oude code hergebruiken), met twee delen op één oefenbibliotheek:
@@ -8,10 +8,19 @@ Webapp in het Nederlands, volledig nieuw opgebouwd (geen oude code hergebruiken)
 Versie 1 is alleen voor eigen gebruik.
 
 ## Scope
-- Regio's: knie en elleboog, duidelijk van elkaar onderscheiden in de app
-- Knie: revalidatie na VKB-reconstructie, patellofemorale pijn, knieartrose
-- Elleboog: tenniselleboog (uitbreiding goedgekeurd door de kinesist op 2026-12-09)
-- Ongeveer 30 oefeningen voor de knie, aangevuld per nieuwe aandoening
+- De app dekt meerdere regio's, van hoofd naar voet, elk duidelijk te onderscheiden (eigen kleur). Uitbreiding goedgekeurd door de kinesist op 2026-12-13
+- Een regio verschijnt in de app zodra er een aandoening of oefening voor is
+- Klaar en goedgekeurd:
+  - Knie: revalidatie na VKB-reconstructie, patellofemorale pijn, knieartrose
+  - Elleboog: tenniselleboog (goedgekeurd op 2026-12-09)
+- Gepland, in deze volgorde, telkens één blok nakijken voor het volgende begint:
+  1. Heup en lies: heupartrose
+  2. Enkel en voet: achillespeestendinopathie (midportion en insertie in één fiche), plantaire hielpijn (hielspoor)
+  3. Schouder: supraspinatustendinopathie, frozen shoulder, schouderinstabiliteit (eerst alleen conservatief)
+  4. Heup en lies: heupimpingement (FAI-syndroom), liespijn bij sporters (pubalgie, volgens de Doha-indeling)
+  5. Lage rug: aspecifieke lage rugpijn (uitstralende pijn alleen als signaal om door te verwijzen of apart te bekijken); Nek: nek-schouderpijn (trapeziussyndroom)
+- De term die de kinesist gebruikt, blijft altijd een zoekterm van de fiche
+- Oefeningen worden aangevuld per nieuwe aandoening; een oefening kan bij meerdere regio's horen
 
 ## Schermen
 - Overzicht aandoeningen per regio, met zoekfunctie

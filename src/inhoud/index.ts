@@ -37,7 +37,13 @@ export function normaliseer(t: string): string {
   return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 }
 
-/** Lichaamsregio's in de volgorde van lijsten.json. */
-export const regios = inhoud.lijsten.regios
-const regioMap = new Map(regios.map((r) => [r.id, r]))
+/**
+ * Lichaamsregio's in de volgorde van lijsten.json (van hoofd naar voet).
+ * Alleen regio's met minstens één aandoening of oefening verschijnen in de app;
+ * een nieuwe regio wordt zichtbaar zodra er inhoud voor is.
+ */
+export const regios = inhoud.lijsten.regios.filter(
+  (r) => inhoud.aandoeningen.some((a) => a.regio === r.id) || inhoud.oefeningen.some((o) => o.regio.includes(r.id)),
+)
+const regioMap = new Map(inhoud.lijsten.regios.map((r) => [r.id, r]))
 export const regioNaam = (id: string): string => regioMap.get(id)?.naam ?? id

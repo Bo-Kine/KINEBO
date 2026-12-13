@@ -1,12 +1,32 @@
 {
   "regios": [
     {
-      "id": "knie",
-      "naam": "Knie"
+      "id": "nek",
+      "naam": "Nek"
+    },
+    {
+      "id": "schouder",
+      "naam": "Schouder"
     },
     {
       "id": "elleboog",
       "naam": "Elleboog"
+    },
+    {
+      "id": "rug",
+      "naam": "Lage rug"
+    },
+    {
+      "id": "heup",
+      "naam": "Heup en lies"
+    },
+    {
+      "id": "knie",
+      "naam": "Knie"
+    },
+    {
+      "id": "enkel-voet",
+      "naam": "Enkel en voet"
     }
   ],
   "doelen": [

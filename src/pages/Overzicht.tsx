@@ -46,8 +46,8 @@ export function Overzicht() {
           fetchPriority="high"
         />
         <div className="held-tekst">
-          <h1>Revalidatie van knie en elleboog</h1>
-          <p>Protocollen per fase en thuisoefeningen die je meegeeft aan je patiënt.</p>
+          <h1>Protocollen en thuisoefeningen voor de kinesist</h1>
+          <p>Fiches per aandoening met fasen en criteria, en een oefenschema dat je meegeeft aan je patiënt.</p>
           <input
             type="search"
             className="zoekveld"

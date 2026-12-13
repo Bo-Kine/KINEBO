@@ -29,7 +29,7 @@ export function Schemabouwer() {
   const problemen = privacyProblemen(items)
   const nietGoedgekeurd = items.filter((i) => oefening(i.id)?.status !== 'goedgekeurd')
   const onbekend = items.filter((i) => !oefening(i.id))
-  // De regio tonen we per rij alleen als het schema knie en elleboog mengt.
+  // De regio tonen we per rij alleen als het schema oefeningen uit meerdere regio's mengt.
   const gemengd = new Set(items.flatMap((i) => oefening(i.id)?.regio ?? [])).size > 1
   const deelbaar = items.length > 0 && problemen.size === 0 && onbekend.length === 0
   const code = deelbaar ? codeVan(items) : ''

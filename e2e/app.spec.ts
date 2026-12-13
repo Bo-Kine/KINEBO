@@ -20,7 +20,7 @@ async function geenHorizontaleScroll(page: Page) {
 
 test('overzicht: zoeken en labels', async ({ page }) => {
   await page.goto('./')
-  await expect(page.getByRole('heading', { level: 1, name: 'Revalidatie van knie en elleboog' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Protocollen en thuisoefeningen voor de kinesist' })).toBeVisible()
   // de foto op de voorpagina laadt en zorgt niet voor horizontaal scrollen
   const foto = page.locator('.held-foto')
   await expect(foto).toBeVisible()
@@ -30,6 +30,8 @@ test('overzicht: zoeken en labels', async ({ page }) => {
   const knie = page.getByRole('region', { name: 'Knie' })
   const elleboog = page.getByRole('region', { name: 'Elleboog' })
   await expect(knie.locator('.kaart')).toHaveCount(3)
+  // regio's zonder inhoud verschijnen nog niet
+  await expect(page.getByRole('button', { name: /^Nek/ })).toHaveCount(0)
   await expect(elleboog.locator('.kaart')).toHaveCount(1)
   await expect(elleboog.getByRole('link', { name: /Tenniselleboog/ })).toBeVisible()
   await page.getByRole('button', { name: /^Elleboog/ }).click()
@@ -425,7 +427,7 @@ test('patiënt: timer, grotere tekst en startscherm-app', async ({ page }) => {
 
 test('start zonder geopend schema gaat naar het overzicht', async ({ page }) => {
   await page.goto('./#/start')
-  await expect(page.getByRole('heading', { level: 1, name: 'Revalidatie van knie en elleboog' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Protocollen en thuisoefeningen voor de kinesist' })).toBeVisible()
 })
 
 test('installeerbaar en offline bruikbaar', async ({ page, context }, info) => {
