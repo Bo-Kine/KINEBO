@@ -1,10 +1,10 @@
 {
   "id": "wandelprogramma",
   "naam": "Wandelen",
-  "status": "goedgekeurd",
-  "goedgekeurdOp": "2026-12-09",
+  "status": "te controleren",
   "regio": [
-    "knie"
+    "knie",
+    "heup"
   ],
   "doel": [
     "uithouding"
@@ -13,7 +13,7 @@
   "stappen": [
     "Wandel in een tempo waarin je nog kunt praten, maar wel iets sneller ademt.",
     "Begin met de duur die je kinesist opgeeft en bouw geleidelijk op.",
-    "Draag stevige schoenen en kies een vlakke ondergrond als de knie gevoelig is."
+    "Draag stevige schoenen en kies een vlakke ondergrond als je knie of heup gevoelig is."
   ],
   "dosering": {
     "sets": 1,

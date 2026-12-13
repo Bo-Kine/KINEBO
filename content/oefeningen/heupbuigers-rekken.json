@@ -1,0 +1,29 @@
+{
+  "id": "heupbuigers-rekken",
+  "naam": "Voorkant van de heup rekken in stand",
+  "status": "te controleren",
+  "regio": [
+    "heup"
+  ],
+  "doel": [
+    "mobiliteit"
+  ],
+  "materiaal": [
+    "stoel"
+  ],
+  "stappen": [
+    "Sta naast een stoel of een aanrecht en neem steun met één hand.",
+    "Zet je oefenbeen een grote stap naar achter. De hiel van het achterste been mag van de grond.",
+    "Buig het voorste been licht en schuif je heupen rustig naar voor, tot je een rek voelt aan de voorkant van de heup van het achterste been.",
+    "Houd je romp rechtop en span je buik en bilspieren licht aan. Houd de rek vast en wissel daarna van kant."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "30 seconden per been",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Een kleinere stap, zodat de rek minder sterk is.",
+  "progressie": "Een grotere stap, of de arm aan de kant van het achterste been omhoog brengen.",
+  "media": [],
+  "referentieIds": []
+}

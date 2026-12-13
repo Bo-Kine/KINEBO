@@ -1,0 +1,30 @@
+{
+  "id": "heupscharnier-gewicht",
+  "naam": "Voorover buigen vanuit de heupen met gewicht",
+  "status": "te controleren",
+  "regio": [
+    "heup"
+  ],
+  "doel": [
+    "kracht",
+    "functionele training"
+  ],
+  "materiaal": [
+    "gewicht"
+  ],
+  "stappen": [
+    "Sta rechtop met je voeten op heupbreedte en houd een gewicht met beide handen voor je dijen.",
+    "Buig je knieën licht en duw je billen naar achter. Je romp kantelt voorover met een rechte rug.",
+    "Laat het gewicht langs je benen zakken tot ongeveer kniehoogte, of zo ver als lukt met een rechte rug.",
+    "Duw je heupen weer naar voor tot je rechtop staat en span je bilspieren aan."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Zonder gewicht, met je handen op je heupen, of minder diep.",
+  "progressie": "Een zwaarder gewicht, of op één been met één hand steun aan een muur of aanrecht.",
+  "media": [],
+  "referentieIds": []
+}

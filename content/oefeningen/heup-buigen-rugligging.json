@@ -1,0 +1,29 @@
+{
+  "id": "heup-buigen-rugligging",
+  "naam": "Knie naar de borst in rugligging",
+  "status": "te controleren",
+  "regio": [
+    "heup"
+  ],
+  "doel": [
+    "mobiliteit"
+  ],
+  "materiaal": [
+    "matje"
+  ],
+  "stappen": [
+    "Lig op je rug op een matje, met beide knieën gebogen en je voeten plat op de grond.",
+    "Neem één knie met je handen achter je dij vast en trek ze rustig naar je borst.",
+    "Ga zo ver als comfortabel is en houd 5 tellen vast.",
+    "Laat het been rustig terugzakken en wissel van kant."
+  ],
+  "dosering": {
+    "sets": 2,
+    "herhalingen": "10 per been",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Minder ver trekken, of de hiel over het matje naar je zitvlak laten glijden.",
+  "progressie": "Langer vasthouden, tot 20 à 30 seconden.",
+  "media": [],
+  "referentieIds": []
+}

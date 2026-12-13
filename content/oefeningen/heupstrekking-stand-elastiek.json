@@ -1,0 +1,30 @@
+{
+  "id": "heupstrekking-stand-elastiek",
+  "naam": "Been naar achter brengen met elastiek",
+  "status": "te controleren",
+  "regio": [
+    "heup"
+  ],
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "elastiek",
+    "tafel"
+  ],
+  "stappen": [
+    "Maak een elastiek vast aan een stevige tafelpoot, op enkelhoogte, en doe de lus rond de enkel van je oefenbeen.",
+    "Sta rechtop met je gezicht naar de tafel en neem steun met je handen.",
+    "Breng het gestrekte been rustig naar achter, zonder je rug hol te maken of voorover te buigen.",
+    "Laat het been in 2 à 3 tellen gecontroleerd terugkomen."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "12 per been",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Zonder elastiek, of een kleinere beweging.",
+  "progressie": "Een zwaarder elastiek, of aan het einde van de beweging 3 tellen vasthouden.",
+  "media": [],
+  "referentieIds": []
+}

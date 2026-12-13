@@ -1,0 +1,29 @@
+{
+  "id": "heup-draaien-zit",
+  "naam": "Heup draaien in zit",
+  "status": "te controleren",
+  "regio": [
+    "heup"
+  ],
+  "doel": [
+    "mobiliteit"
+  ],
+  "materiaal": [
+    "stoel"
+  ],
+  "stappen": [
+    "Zit rechtop op een stevige stoel, met je knieën in een hoek van 90 graden.",
+    "Til je voet een klein beetje van de grond. Je knie blijft op dezelfde plaats.",
+    "Beweeg je onderbeen rustig naar buiten: zo draait je heup naar binnen.",
+    "Breng het onderbeen terug en beweeg het dan naar binnen: zo draait je heup naar buiten. Blijf binnen een comfortabele beweging."
+  ],
+  "dosering": {
+    "sets": 2,
+    "herhalingen": "10 per richting",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Een kleinere beweging.",
+  "progressie": "Aan het einde van de beweging 5 tellen vasthouden.",
+  "media": [],
+  "referentieIds": []
+}

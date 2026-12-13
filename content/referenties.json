@@ -851,5 +851,85 @@
     "geverifieerd": true,
     "geverifieerdOp": "2026-12-09",
     "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "altman-1991",
+    "auteurs": [
+      "Altman R",
+      "Alarcón G",
+      "Appelrouth D",
+      "Bloch D",
+      "Borenstein D",
+      "Brandt K",
+      "Brown C",
+      "Cooke TD",
+      "Daniel W",
+      "Feldman D"
+    ],
+    "titel": "The American College of Rheumatology criteria for the classification and reporting of osteoarthritis of the hip",
+    "tijdschrift": "Arthritis Rheum 34(5):505-514",
+    "jaar": 1991,
+    "doi": "10.1002/art.1780340502",
+    "pmid": "2025304",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-13",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; auteurslijst ingekort tot de eerste tien"
+  },
+  {
+    "id": "nilsdotter-2003",
+    "auteurs": [
+      "Nilsdotter AK",
+      "Lohmander LS",
+      "Klässbo M",
+      "Roos EM"
+    ],
+    "titel": "Hip disability and osteoarthritis outcome score (HOOS)--validity and responsiveness in total hip replacement",
+    "tijdschrift": "BMC Musculoskelet Disord 4:10",
+    "jaar": 2003,
+    "doi": "10.1186/1471-2474-4-10",
+    "pmid": "12777182",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-13",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "hall-2026",
+    "auteurs": [
+      "Hall M",
+      "Lawford BJ",
+      "Hinman RS",
+      "Dobson F",
+      "Spiers L",
+      "Kimp A",
+      "French HP",
+      "Reichenbach S",
+      "Hernandez-Molina G",
+      "Bennell KL"
+    ],
+    "titel": "Exercise for osteoarthritis of the hip",
+    "tijdschrift": "Cochrane Database Syst Rev 7:CD007912",
+    "jaar": 2026,
+    "doi": "10.1002/14651858.CD007912.pub3",
+    "pmid": "42486497",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-13",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; update van de Cochrane-review uit 2014"
+  },
+  {
+    "id": "moseng-2017",
+    "auteurs": [
+      "Moseng T",
+      "Dagfinrud H",
+      "Smedslund G",
+      "Østerås N"
+    ],
+    "titel": "The importance of dose in land-based supervised exercise for people with hip osteoarthritis. A systematic review and meta-analysis",
+    "tijdschrift": "Osteoarthritis Cartilage 25(10):1563-1576",
+    "jaar": 2017,
+    "doi": "10.1016/j.joca.2017.06.004",
+    "pmid": "28648741",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-13",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; er bestaat een correctie (Osteoarthritis Cartilage 2018;26(5):707-709)"
   }
 ]

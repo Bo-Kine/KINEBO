@@ -63,6 +63,8 @@ export function Bibliotheek() {
   const groepen = regios
     .filter((r) => !regio || r.id === regio)
     .map((r) => ({ regio: r, lijst: lijst.filter((o) => o.regio.includes(r.id)) }))
+  const eersteGroep = new Map<string, string>()
+  for (const g of groepen) for (const o of g.lijst) if (!eersteGroep.has(o.id)) eersteGroep.set(o.id, g.regio.id)
 
   return (
     <>
@@ -108,6 +110,7 @@ export function Bibliotheek() {
           <button type="button" className="klein" onClick={wisFilters}>Filters wissen ({actieveFilters})</button>
         )}
       </div>
+      {/* Een oefening kan in meerdere regio's staan: alleen de eerste kaart krijgt het id, zodat dat uniek blijft. */}
       {groepen.map((g) => (
         <section key={g.regio.id} className={`regio-sectie regio-${g.regio.id}`} aria-labelledby={`oef-regio-${g.regio.id}`}>
           <h2 id={`oef-regio-${g.regio.id}`}>{g.regio.naam} <span className="meta">({g.lijst.length})</span></h2>
@@ -116,7 +119,7 @@ export function Bibliotheek() {
           ) : (
             <ul className="kaarten">
               {g.lijst.map((o) => (
-                <li key={o.id} id={`oef-${o.id}`} className="kaart bib-kaart">
+                <li key={o.id} id={eersteGroep.get(o.id) === g.regio.id ? `oef-${o.id}` : undefined} className="kaart bib-kaart">
                   <details open={open === o.id}>
                     <summary>
                       <span className="kaart-titel">{o.naam}</span> <StatusLabel status={o.status} />

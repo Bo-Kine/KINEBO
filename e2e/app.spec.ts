@@ -1,9 +1,24 @@
 import { expect, test, type Page } from '@playwright/test'
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync } from 'node:fs'
 import { codeerSchema } from '../src/schema/link'
 
 const SCHERMEN = 'test-results/schermen'
 mkdirSync(SCHERMEN, { recursive: true })
+
+// De aantallen in de tests volgen uit de inhoud zelf, zodat ze kloppen als er inhoud bijkomt.
+const lees = (map: string) =>
+  readdirSync(`content/${map}`).map((f) => JSON.parse(readFileSync(`content/${map}/${f}`, 'utf8')))
+type O = { id: string; regio: string[]; doel: string[]; materiaal: string[]; status: string }
+type A = { id: string; regio: string; status: string; fasen: { id: string; oefeningIds: string[] }[] }
+const oefeningen: O[] = lees('oefeningen')
+const aandoeningen: A[] = lees('aandoeningen')
+const TOTAAL = oefeningen.length
+const telOef = (f: (o: O) => boolean) => oefeningen.filter(f).length
+const telAand = (regio: string) => aandoeningen.filter((a) => a.regio === regio).length
+const faseOef = (aandoening: string, fase: string) =>
+  aandoeningen.find((a) => a.id === aandoening)!.fasen.find((f) => f.id === fase)!.oefeningIds
+const iets_na_te_kijken =
+  oefeningen.some((o) => o.status !== 'goedgekeurd') || aandoeningen.some((a) => a.status !== 'goedgekeurd')
 
 const voorbeeldCode = codeerSchema({
   items: [
@@ -12,6 +27,14 @@ const voorbeeldCode = codeerSchema({
     { id: 'opstappen', toonRegressie: false, toonProgressie: true },
   ],
 })
+
+async function geenDubbeleIds(page: Page) {
+  const dubbel = await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('[id]')].map((e) => e.id)
+    return ids.filter((id, i) => ids.indexOf(id) !== i)
+  })
+  expect(dubbel).toEqual([])
+}
 
 async function geenHorizontaleScroll(page: Page) {
   const breed = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
@@ -29,17 +52,22 @@ test('overzicht: zoeken en labels', async ({ page }) => {
   // aandoeningen gegroepeerd per regio
   const knie = page.getByRole('region', { name: 'Knie' })
   const elleboog = page.getByRole('region', { name: 'Elleboog' })
-  await expect(knie.locator('.kaart')).toHaveCount(3)
+  await expect(knie.locator('.kaart')).toHaveCount(telAand('knie'))
   // regio's zonder inhoud verschijnen nog niet
   await expect(page.getByRole('button', { name: /^Nek/ })).toHaveCount(0)
-  await expect(elleboog.locator('.kaart')).toHaveCount(1)
+  await expect(elleboog.locator('.kaart')).toHaveCount(telAand('elleboog'))
   await expect(elleboog.getByRole('link', { name: /Tenniselleboog/ })).toBeVisible()
   await page.getByRole('button', { name: /^Elleboog/ }).click()
   await expect(page.getByRole('button', { name: /^Elleboog/ })).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('.kaart')).toHaveCount(1)
+  await expect(page.locator('.kaart')).toHaveCount(telAand('elleboog'))
   await expect(knie).toHaveCount(0)
   await page.getByRole('button', { name: "Alle regio's" }).click()
-  await expect(page.locator('.kaart')).toHaveCount(4)
+  await expect(page.locator('.kaart')).toHaveCount(aandoeningen.length)
+  // niet goedgekeurde inhoud krijgt zichtbaar het label
+  for (const a of aandoeningen.filter((x) => x.status !== 'goedgekeurd')) {
+    const kaart = page.locator('.kaart', { has: page.locator(`a[href$="/aandoening/${a.id}"]`) })
+    await expect(kaart.getByText('te controleren', { exact: true })).toBeVisible()
+  }
   // goedgekeurde inhoud: geen label, wel de datum van laatste controle
   for (const naam of ['Patellofemorale pijn', 'VKB-reconstructie', 'Knieartrose', 'Tenniselleboog']) {
     const kaart = page.locator('.kaart', { has: page.getByRole('link', { name: naam }) })
@@ -67,13 +95,14 @@ for (const [id, aantalFasen, pmid, goedgekeurd] of [
   ['vkb-reconstructie', 5, 'PMID 22402434', true],
   ['knieartrose', 3, 'PMID 31278997', true],
   ['tenniselleboog', 3, 'PMID 17012266', true],
+  ['heupartrose', 3, 'PMID 2025304', false],
 ] as const) {
   test(`fiche ${id}: status en volledigheid`, async ({ page }, info) => {
     await page.goto(`./#/aandoening/${id}`)
     if (goedgekeurd) {
       await expect(page.locator('.banner')).toHaveCount(0)
       await expect(page.getByText(/goedgekeurd op \d{4}-\d{2}-\d{2}/)).toBeVisible()
-      await expect(page.getByText('te controleren', { exact: true })).toHaveCount(0)
+      await expect(page.locator('h1').getByText('te controleren', { exact: true })).toHaveCount(0)
     } else {
       await expect(page.locator('.banner')).toBeVisible()
       await expect(page.getByText('te controleren', { exact: true }).first()).toBeVisible()
@@ -81,6 +110,7 @@ for (const [id, aantalFasen, pmid, goedgekeurd] of [
     await expect(page.getByRole('heading', { name: 'Rode vlaggen' })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Alle oefeningen van deze fase naar het schema' })).toHaveCount(aantalFasen)
     await expect(page.getByRole('link', { name: pmid })).toBeVisible()
+    await geenDubbeleIds(page)
     await geenHorizontaleScroll(page)
     await page.screenshot({ path: `${SCHERMEN}/fiche-${id}-${info.project.name}.png`, fullPage: info.project.name === 'desktop' })
   })
@@ -138,36 +168,41 @@ test('privacycontrole blokkeert delen', async ({ page }) => {
 
 test('bibliotheek: filters op fase, doel en materiaal', async ({ page }) => {
   await page.goto('./#/oefeningen')
-  await expect(page.getByRole('status')).toHaveText('39 van 39 oefeningen')
+  const pfp1 = faseOef('patellofemorale-pijn', 'fase-1')
+  await expect(page.getByRole('status')).toHaveText(`${TOTAAL} van ${TOTAAL} oefeningen`)
   await page.getByLabel('Fase').selectOption('patellofemorale-pijn/fase-1')
-  await expect(page.getByRole('status')).toHaveText('6 van 39 oefeningen')
+  await expect(page.getByRole('status')).toHaveText(`${pfp1.length} van ${TOTAAL} oefeningen`)
   await page.getByLabel('Materiaal').selectOption('muur')
-  await expect(page.getByRole('status')).toHaveText('1 van 39 oefeningen')
+  await expect(page.getByRole('status')).toHaveText(`${telOef((o) => pfp1.includes(o.id) && o.materiaal.includes('muur'))} van ${TOTAAL} oefeningen`)
   await page.getByLabel('Fase').selectOption('')
   await page.getByLabel('Materiaal').selectOption('')
   await page.getByLabel('Doel').selectOption('functionele training')
-  await expect(page.getByRole('status')).toHaveText('12 van 39 oefeningen')
+  await expect(page.getByRole('status')).toHaveText(`${telOef((o) => o.doel.includes('functionele training'))} van ${TOTAAL} oefeningen`)
   await page.getByLabel('Doel').selectOption('')
   await page.getByLabel('Materiaal').selectOption('__geen__')
-  await expect(page.getByRole('status')).toHaveText('9 van 39 oefeningen')
+  await expect(page.getByRole('status')).toHaveText(`${telOef((o) => o.materiaal.length === 0)} van ${TOTAAL} oefeningen`)
 })
 
 test('bibliotheek: regio\'s zijn duidelijk gescheiden', async ({ page }) => {
   await page.goto('./#/oefeningen')
-  await expect(page.getByRole('region', { name: /^Knie/ }).locator('.kaart')).toHaveCount(30)
-  await expect(page.getByRole('region', { name: /^Elleboog/ }).locator('.kaart')).toHaveCount(9)
+  const elleboog = telOef((o) => o.regio.includes('elleboog'))
+  await geenDubbeleIds(page)
+  for (const [naam, id] of [['Knie', 'knie'], ['Elleboog', 'elleboog'], ['Heup en lies', 'heup']]) {
+    await expect(page.getByRole('region', { name: new RegExp(`^${naam}`) }).locator('.kaart')).toHaveCount(telOef((o) => o.regio.includes(id)))
+  }
   // een kniefase kiezen en dan naar de elleboog gaan wist die fase
   await page.getByLabel('Fase').selectOption('patellofemorale-pijn/fase-1')
   await page.getByRole('button', { name: /^Elleboog/ }).click()
   await expect(page.getByLabel('Fase')).toHaveValue('')
-  await expect(page.getByRole('status')).toHaveText('9 van 39 oefeningen')
+  await expect(page.getByRole('status')).toHaveText(`${elleboog} van ${TOTAAL} oefeningen`)
   await expect(page.getByRole('region', { name: /^Knie/ })).toHaveCount(0)
   // alleen de fasen van de elleboog zijn te kiezen
   await expect(page.getByLabel('Fase').locator('optgroup')).toHaveCount(1)
+  const te1 = faseOef('tenniselleboog', 'start')
   await page.getByLabel('Fase').selectOption('tenniselleboog/start')
-  await expect(page.getByRole('status')).toHaveText('3 van 39 oefeningen')
+  await expect(page.getByRole('status')).toHaveText(`${te1.length} van ${TOTAAL} oefeningen`)
   await page.getByLabel('Materiaal').selectOption('tafel')
-  await expect(page.getByRole('status')).toHaveText('1 van 39 oefeningen')
+  await expect(page.getByRole('status')).toHaveText(`${telOef((o) => te1.includes(o.id) && o.materiaal.includes('tafel'))} van ${TOTAAL} oefeningen`)
 })
 
 test('patiëntweergave leesbaar op gsm', async ({ page }, info) => {
@@ -226,7 +261,7 @@ test('navigatie: menu altijd bereikbaar, Nakijken alleen als er iets na te kijke
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
   const oefeningen = page.getByRole('link', { name: /^Oefeningen/ })
   await expect(oefeningen).toBeInViewport()
-  await expect(page.getByRole('link', { name: /^Nakijken/ })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: /^Nakijken/ })).toHaveCount(iets_na_te_kijken ? 1 : 0)
   const gsm = info.project.name !== 'desktop'
   await expect(page.locator('.nav-onder')).toBeVisible({ visible: gsm })
   await expect(page.locator('.nav-boven')).toBeVisible({ visible: !gsm })
@@ -375,15 +410,16 @@ test('bibliotheek: zoeken op materiaal en filters wissen', async ({ page }) => {
   await page.goto('./#/oefeningen')
   await page.getByLabel('Fase').selectOption('patellofemorale-pijn/fase-1')
   await page.getByLabel('Materiaal').selectOption('muur')
-  await expect(page.getByRole('status')).toHaveText('1 van 39 oefeningen')
+  await expect(page.getByRole('status')).toHaveText(`${telOef((o) => faseOef('patellofemorale-pijn', 'fase-1').includes(o.id) && o.materiaal.includes('muur'))} van ${TOTAAL} oefeningen`)
   await page.getByRole('button', { name: 'Filters wissen (2)' }).click()
-  await expect(page.getByRole('status')).toHaveText('39 van 39 oefeningen')
+  await expect(page.getByRole('status')).toHaveText(`${TOTAAL} van ${TOTAAL} oefeningen`)
   await expect(page.getByRole('button', { name: /Filters wissen/ })).toHaveCount(0)
   await page.getByLabel('Zoek').fill('elastiek')
-  await expect(page.getByRole('status')).not.toHaveText('39 van 39 oefeningen')
-  const aantal = await page.locator('.bib-kaart').count()
+  await expect(page.getByRole('status')).not.toHaveText(`${TOTAAL} van ${TOTAAL} oefeningen`)
+  // een oefening die bij meerdere regio's hoort, staat in elke regio: tel unieke oefeningen
+  const aantal = new Set(await page.locator('.bib-kaart .kaart-titel').allTextContents()).size
   expect(aantal).toBeGreaterThan(1)
-  await expect(page.getByRole('status')).toHaveText(`${aantal} van 39 oefeningen`)
+  await expect(page.getByRole('status')).toHaveText(`${aantal} van ${TOTAAL} oefeningen`)
 })
 
 test('patiënt: timer, grotere tekst en startscherm-app', async ({ page }) => {

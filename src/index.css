@@ -239,7 +239,10 @@ button.rij-titel[aria-expanded='true']::after { transform: rotate(90deg); }
   :root { font-size: 11pt; background: #fff; }
   .geen-print { display: none !important; }
   .inhoud, .print, .patient { max-width: none; padding: 0; }
-  .patient-kaart, .fase, tr { break-inside: avoid; }
+  /* Kleine blokken blijven heel; een lange fase mag wel over twee pagina's lopen,
+     anders blijven er halflege pagina's over. Titels blijven bij hun tekst. */
+  .patient-kaart, tr, li, .fase-kop { break-inside: avoid; }
+  h1, h2, h3, h4, .fase-kop { break-after: avoid; }
   .patient-kaart { border-color: #999; padding: 8px 12px; }
   .print-patient .patient-lijst { gap: 8px; }
   a { color: inherit; text-decoration: none; }
