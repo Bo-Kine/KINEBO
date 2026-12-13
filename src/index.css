@@ -29,7 +29,7 @@
   -webkit-text-size-adjust: 100%;
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
+body { margin: 0; overflow-x: clip; }
 h1 { font-size: 1.65rem; line-height: 1.2; font-weight: 600; margin: 8px 0 16px; }
 h2 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; margin: 32px 0 12px; }
 h3 { font-size: 1.06rem; line-height: 1.35; font-weight: 600; margin: 16px 0 8px; }
@@ -403,6 +403,36 @@ button.link-knop:active { transform: none; }
   .filters { grid-template-columns: 1fr 1fr; }
   .filters > label:first-child, .filters > label:nth-child(2) { grid-column: 1 / -1; }
 }
+
+/* Voorpagina: foto over de volle breedte, titel en zoekveld erbij */
+.held { margin: -16px -16px 24px; }
+.held-foto { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 70% 60%; }
+.held-tekst { padding: 24px 16px 0; }
+.held h1 { font-size: 2rem; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 12px; }
+.held-tekst p { font-size: 1.06rem; color: var(--stil); margin: 0 0 20px; max-width: 34ch; }
+.held .zoekveld { margin: 0; min-height: 52px; border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.06); }
+@media (min-width: 721px) {
+  .held { margin: -24px calc(50% - 50vw) 24px; }
+  .held-foto { aspect-ratio: 2 / 1; }
+  .held-tekst { max-width: 860px; margin: 0 auto; padding: 32px 24px 0; }
+  .held h1 { font-size: 2.6rem; }
+}
+/* Breed scherm: de foto rechts, zacht uitlopend naar links, de tekst ernaast. */
+@media (min-width: 1024px) {
+  .held { position: relative; min-height: min(40vw, 500px); display: flex; align-items: center; margin-bottom: 32px; }
+  .held-foto {
+    position: absolute; top: 0; right: 0; width: auto; height: 100%; aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%); mask-image: linear-gradient(90deg, transparent, #000 32%);
+  }
+  .held::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(90deg, rgb(246 247 248 / 0.92) 0%, rgb(246 247 248 / 0.75) 34%, rgb(246 247 248 / 0) 58%);
+  }
+  .held-tekst { position: relative; z-index: 2; width: 100%; padding: 48px 24px; }
+  .held-tekst > * { max-width: 440px; }
+  .held h1 { font-size: 3rem; line-height: 1.05; }
+}
+@media print { .held { margin: 0; } .held::before { display: none; } }
 
 /* Zoekresultaten: oefeningen op het overzicht */
 .zoek-oefeningen { margin-top: 24px; }

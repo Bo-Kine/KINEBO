@@ -5,6 +5,8 @@ import { RegioKeuze } from '../components/RegioKeuze'
 import { SchemaKnop } from '../components/SchemaKnop'
 import { inhoud, normaliseer, regios } from '../inhoud'
 import { doseringTekst } from '../schema/dosering'
+import fotoKlein from '../assets/voorpagina-900.webp'
+import fotoGroot from '../assets/voorpagina-1800.webp'
 
 const MAX_OEFENINGEN_TONEN = 8
 
@@ -31,16 +33,32 @@ export function Overzicht() {
 
   return (
     <>
-      <h1>Aandoeningen</h1>
+      <section className="held">
+        {/* AI-beeld van een kinesist die een squat begeleidt; puur sfeer, daarom geen alt-tekst. */}
+        <img
+          className="held-foto geen-print"
+          src={fotoKlein}
+          srcSet={`${fotoKlein} 900w, ${fotoGroot} 1800w`}
+          sizes="(min-width: 1024px) 860px, 100vw"
+          width={1800}
+          height={1018}
+          alt=""
+          fetchPriority="high"
+        />
+        <div className="held-tekst">
+          <h1>Revalidatie van knie en elleboog</h1>
+          <p>Protocollen per fase en thuisoefeningen die je meegeeft aan je patiënt.</p>
+          <input
+            type="search"
+            className="zoekveld"
+            placeholder="Zoek aandoening of oefening"
+            aria-label="Zoek aandoening of oefening"
+            value={zoek}
+            onChange={(e) => setZoek(e.target.value)}
+          />
+        </div>
+      </section>
       <RegioKeuze waarde={regio} onKies={kies} aantal={(id) => gevonden.filter((a) => a.regio === id).length} />
-      <input
-        type="search"
-        className="zoekveld"
-        placeholder="Zoek aandoening of oefening"
-        aria-label="Zoek aandoening of oefening"
-        value={zoek}
-        onChange={(e) => setZoek(e.target.value)}
-      />
       {niets && (
         <p className="stil">Geen aandoening of oefening gevonden{q && <> voor “{zoek}”</>}{regio && ' in deze regio'}.</p>
       )}

@@ -38,6 +38,10 @@ Een build met ongeldige inhoud stopt met een foutmelding.
 Alleen de kinesist zet iets op `goedgekeurd`. Een referentie krijgt `geverifieerd: true` pas na controle van DOI of PMID aan de bron, met `geverifieerdOp`.
 De pagina **Nakijken** in de app toont alles wat nog open staat. Het tabblad verschijnt alleen als er iets na te kijken is.
 
+### Beeld
+
+De foto op de voorpagina (`src/assets/voorpagina-*.webp`) is met AI gemaakt (Higgsfield, 2026-12-13) en toont geen echte personen. Hij dient alleen als sfeerbeeld, niet als uitleg bij een oefening. De kinesist koos dit beeld op 2026-12-13.
+
 ## Privacy
 
 - Het schema zit gecomprimeerd in het deel van de link na `#`. Dat deel wordt nooit naar een server gestuurd.
