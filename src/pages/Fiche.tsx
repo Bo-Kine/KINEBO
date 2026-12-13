@@ -128,13 +128,14 @@ function FicheInhoud({ a }: { a: Aandoening }) {
             {alleOpen ? 'Alles dichtklappen' : 'Alles openklappen'}
           </button>
         </div>
-        {a.fasen.map((f) => {
+        {a.fasen.map((f, i) => {
           const open = openFasen.has(f.id)
           const inhoudId = `fase-${f.id}`
           return (
             <div key={f.id} className={`fase${open ? ' open' : ''}`}>
               <div className="fase-kop">
                 <button type="button" className="fase-titel" aria-expanded={open} aria-controls={inhoudId} onClick={() => wisselFase(f.id)}>
+                  <span className="nummer" aria-hidden="true">{i + 1}</span>
                   <h3>{f.naam}</h3>
                   <span className="meta">{f.oefeningIds.length} oefeningen · {f.progressiecriteria.length} criteria</span>
                 </button>

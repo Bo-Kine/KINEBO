@@ -59,7 +59,11 @@ self.addEventListener('message', (e) => {
       const huidig = new Set(urls.map((u) => new URL(u, self.location.href).href))
       const sleutels = await c.keys()
       await Promise.all(sleutels
-        .filter((r) => new URL(r.url).pathname.includes('/assets/') && !huidig.has(r.url))
+        .filter((r) => {
+          const pad = new URL(r.url).pathname
+          // lettertypes blijven: die worden pas geladen als er tekst in staat
+          return pad.includes('/assets/') && !pad.endsWith('.woff2') && !huidig.has(r.url)
+        })
         .map((r) => c.delete(r)))
     }),
   )

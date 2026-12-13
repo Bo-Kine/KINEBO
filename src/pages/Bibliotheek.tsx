@@ -71,7 +71,7 @@ export function Bibliotheek() {
       <div className="filters">
         <label>
           Zoek
-          <input type="search" value={zoek} onChange={(e) => zet('zoek', e.target.value)} placeholder="Naam, doel of materiaal…" />
+          <input type="search" value={zoek} onChange={(e) => zet('zoek', e.target.value)} placeholder="Naam, doel of materiaal" />
         </label>
         <label>
           Fase

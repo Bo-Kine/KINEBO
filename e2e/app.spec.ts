@@ -394,7 +394,7 @@ test('patiënt: timer, grotere tekst en startscherm-app', async ({ page }) => {
   await expect(timer).toContainText('0:15')
   await timer.getByRole('button', { name: 'Verder' }).click()
   await page.clock.runFor(16_000)
-  await expect(timer).toContainText('Klaar!')
+  await expect(timer).toContainText('Klaar')
   await timer.getByRole('button', { name: 'Stop' }).click()
   await expect(page.getByRole('button', { name: 'Start de timer (0:20)' })).toBeVisible()
 

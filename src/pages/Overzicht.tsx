@@ -36,7 +36,7 @@ export function Overzicht() {
       <input
         type="search"
         className="zoekveld"
-        placeholder="Zoek een aandoening of oefening…"
+        placeholder="Zoek aandoening of oefening"
         aria-label="Zoek aandoening of oefening"
         value={zoek}
         onChange={(e) => setZoek(e.target.value)}

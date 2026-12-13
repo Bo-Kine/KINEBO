@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { IcoonGreep, IcoonOmhoog, IcoonOmlaag, IcoonWeg } from '../components/Iconen'
 import { RegioLabel, StatusLabel } from '../components/Labels'
 import { useMelding } from '../components/Melding'
 import { QrCode } from '../components/QrCode'
@@ -28,6 +29,8 @@ export function Schemabouwer() {
   const problemen = privacyProblemen(items)
   const nietGoedgekeurd = items.filter((i) => oefening(i.id)?.status !== 'goedgekeurd')
   const onbekend = items.filter((i) => !oefening(i.id))
+  // De regio tonen we per rij alleen als het schema knie en elleboog mengt.
+  const gemengd = new Set(items.flatMap((i) => oefening(i.id)?.regio ?? [])).size > 1
   const deelbaar = items.length > 0 && problemen.size === 0 && onbekend.length === 0
   const code = deelbaar ? codeVan(items) : ''
   const link = deelbaar ? patientLink(code) : ''
@@ -97,6 +100,7 @@ export function Schemabouwer() {
               item={it}
               index={n}
               aantal={items.length}
+              toonRegio={gemengd}
               problemen={problemen.get(it.id) ?? []}
               open={open.has(it.id) || problemen.has(it.id)}
               onWissel={() => wissel(it.id)}
@@ -235,7 +239,7 @@ function Sjablonen({ huidigeCode, onLaad }: { huidigeCode: string; onLaad: (item
               <span className="meta">{aantal(s)} oefeningen</span>
               <span className="rij-knoppen">
                 <button className="klein" onClick={() => laad(s)} aria-label={`Sjabloon ${s.naam} laden`}>Laden</button>
-                <button className="klein gevaar" onClick={() => verwijder(s)} aria-label={`Sjabloon ${s.naam} verwijderen`}>✕</button>
+                <button className="klein gevaar" onClick={() => verwijder(s)} aria-label={`Sjabloon ${s.naam} verwijderen`}><IcoonWeg /></button>
               </span>
             </li>
           ))}
@@ -249,6 +253,7 @@ interface RijProps {
   item: SchemaItem
   index: number
   aantal: number
+  toonRegio: boolean
   problemen: string[]
   open: boolean
   onWissel: () => void
@@ -258,7 +263,7 @@ interface RijProps {
   onLaatVallen: () => void
 }
 
-function SchemaRij({ item, index, aantal, problemen, open, onWissel, versleept, onSleepStart, onSleepEinde, onLaatVallen }: RijProps) {
+function SchemaRij({ item, index, aantal, toonRegio, problemen, open, onWissel, versleept, onSleepStart, onSleepEinde, onLaatVallen }: RijProps) {
   const schema = useSchema()
   const melding = useMelding()
   const o = oefening(item.id)
@@ -288,11 +293,11 @@ function SchemaRij({ item, index, aantal, problemen, open, onWissel, versleept, 
       onDrop={onLaatVallen}
     >
       <div className="rij-kop">
-        <span className="greep" aria-hidden="true" title="Sleep om te verplaatsen">⠿</span>
+        <span className="greep" aria-hidden="true" title="Sleep om te verplaatsen"><IcoonGreep /></span>
         <span className="rij-nummer" aria-hidden="true">{index + 1}</span>
         <button type="button" className="rij-titel" onClick={onWissel} aria-expanded={open} aria-controls={veldenId}>
           <strong>{o?.naam ?? `Onbekende oefening (${item.id})`}</strong>{' '}
-          {o?.regio.map((r) => <RegioLabel key={r} id={r} />)} {o && <StatusLabel status={o.status} />}
+          {toonRegio && o?.regio.map((r) => <RegioLabel key={r} id={r} />)} {o && <StatusLabel status={o.status} />}
           {o && (
             <span className="rij-samenvatting">
               {doseringTekst(doseringVan(item, o))}
@@ -301,9 +306,9 @@ function SchemaRij({ item, index, aantal, problemen, open, onWissel, versleept, 
           )}
         </button>
         <span className="rij-knoppen">
-          <button className="klein" aria-label="Omhoog" disabled={index === 0} onClick={() => schema.verplaats(index, index - 1)}>↑</button>
-          <button className="klein" aria-label="Omlaag" disabled={index === aantal - 1} onClick={() => schema.verplaats(index, index + 1)}>↓</button>
-          <button className="klein gevaar" aria-label="Verwijderen" onClick={verwijder}>✕</button>
+          <button className="klein" aria-label="Omhoog" disabled={index === 0} onClick={() => schema.verplaats(index, index - 1)}><IcoonOmhoog /></button>
+          <button className="klein" aria-label="Omlaag" disabled={index === aantal - 1} onClick={() => schema.verplaats(index, index + 1)}><IcoonOmlaag /></button>
+          <button className="klein gevaar" aria-label="Verwijderen" onClick={verwijder}><IcoonWeg /></button>
         </span>
       </div>
       {o && open && (

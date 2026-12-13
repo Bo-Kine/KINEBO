@@ -40,7 +40,7 @@ export function Timer({ seconden }: { seconden: number }) {
 
   return (
     <div className={`timer timer-${stand}`} role="timer" aria-live={stand === 'klaar' ? 'assertive' : 'off'}>
-      <span className="timer-tijd">{stand === 'klaar' ? 'Klaar!' : alsKlok(over)}</span>
+      <span className="timer-tijd">{stand === 'klaar' ? 'Klaar' : alsKlok(over)}</span>
       <span className="timer-knoppen">
         {stand === 'loopt' && <button type="button" onClick={() => setStand('pauze')}>Pauze</button>}
         {stand === 'pauze' && <button type="button" onClick={() => start(over)}>Verder</button>}
