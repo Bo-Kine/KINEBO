@@ -1,0 +1,177 @@
+{
+  "id": "supraspinatustendinopathie",
+  "naam": "Supraspinatustendinopathie",
+  "regio": "schouder",
+  "status": "te controleren",
+  "zoektermen": [
+    "supraspinatus",
+    "rotator cuff",
+    "rotatorcuff",
+    "RCRSP",
+    "rotator cuff related shoulder pain",
+    "subacromiaal pijnsyndroom",
+    "impingement",
+    "schouderimpingement",
+    "peesontsteking schouder",
+    "tendinitis",
+    "schouderpijn"
+  ],
+  "samenvatting": "Pijn aan de buitenkant van de schouder of de bovenarm bij belasten, vooral bij heffen en werken boven het hoofd. In de literatuur valt dit onder de overkoepelende term rotator cuff related shoulder pain, samen met het subacromiaal pijnsyndroom (impingement) en partiële of atraumatische scheuren van de rotator cuff (Lewis 2016). De diagnose is klinisch; geen enkele specifieke test bereikte consensus (Requejo-Salinas 2022). Oefentherapie is de eerste keuze (Pieters 2020). Subacromiale decompressie is sterk afgeraden bij atraumatische schouderpijn die langer dan drie maanden duurt (Vandvik 2019). De indeling in drie fasen is een klinisch hulpmiddel van deze app, geen indeling uit de literatuur. De overgang gebeurt op basis van criteria, en de behandeling verschuift geleidelijk naar zelfmanagement.",
+  "testen": [
+    {
+      "naam": "Klinisch beeld",
+      "beschrijving": "Volgens een internationale Delphi-consensus van kinesitherapeuten zijn de klachten het best te herkennen aan pijn die opgewekt wordt door belasting en door activiteiten boven het hoofd, en aan het onderzoek van actieve bewegingen en bewegingen tegen weerstand. Geen enkele specifieke schoudertest bereikte consensus: stel de diagnose niet op basis van één test.",
+      "referentieIds": [
+        "requejo-salinas-2022"
+      ]
+    },
+    {
+      "naam": "Anamnese en uitsluiten van andere oorzaken",
+      "beschrijving": "Richtlijnen raden aan het eerste onderzoek te laten bestaan uit de anamnese, gericht vragen naar rode vlaggen en een klinisch onderzoek. Onderzoek ook de nek. Een duidelijk beperkte passieve exorotatie wijst eerder op een frozen shoulder of glenohumerale artrose.",
+      "referentieIds": [
+        "lowry-2024"
+      ]
+    },
+    {
+      "naam": "SPADI (Shoulder Pain and Disability Index)",
+      "beschrijving": "Vragenlijst met 13 items: 5 over pijn en 8 over beperkingen, met een score van 0 tot 100 (hoger is meer last). Een verschil van ongeveer 8 punten geldt als klinisch relevant; bij herhaald meten is pas een verandering van ongeveer 18 punten zeker groter dan de meetfout. Te gebruiken bij de start en tijdens de opvolging.",
+      "referentieIds": [
+        "roach-1991",
+        "breckenridge-2011"
+      ]
+    },
+    {
+      "naam": "Beeldvorming",
+      "beschrijving": "Een MRI wordt meestal niet aangeraden bij schouderpijn in de beginfase. Over een RX zijn de richtlijnen het niet eens. Beeldvorming is vooral zinvol bij rode vlaggen of als de klachten niet verbeteren ondanks een goed uitgevoerde behandeling.",
+      "referentieIds": [
+        "lowry-2024"
+      ]
+    }
+  ],
+  "rodeVlaggen": [
+    {
+      "signaal": "Trauma, gevolgd door een plots verlies van kracht om de arm te heffen",
+      "actie": "Vermoeden van een acute scheur van de rotator cuff: snel doorverwijzen voor verder onderzoek.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Trauma met misvorming, hevige pijn of het gevoel dat de schouder uit de kom is",
+      "actie": "Vermoeden van een fractuur of luxatie: dringend doorverwijzen.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Rode, warme, gezwollen schouder, of koorts en algemeen ziek zijn",
+      "actie": "Vermoeden van een infectie: dringend doorverwijzen.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Constante pijn die niet verandert met bewegen of rust, nachtpijn die niet wijkt, onverklaard gewichtsverlies of kanker in de voorgeschiedenis",
+      "actie": "Vermoeden van een ernstige onderliggende oorzaak, zoals een tumor: doorverwijzen naar de arts.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Uitstralende pijn in de arm met tintelingen, gevoelsverlies of krachtverlies volgens een zenuwwortel",
+      "actie": "Denk aan een cervicale oorsprong: de nek onderzoeken en bij neurologische uitval doorverwijzen.",
+      "referentieIds": []
+    },
+    {
+      "signaal": "Schouderpijn die niet uit te lokken is door de schouder te bewegen of te belasten, zeker samen met kortademigheid, pijn op de borst of buikklachten",
+      "actie": "Denk aan pijn die uitstraalt vanuit het hart, de longen of de buik: doorverwijzen naar de arts.",
+      "referentieIds": []
+    }
+  ],
+  "fasen": [
+    {
+      "id": "start",
+      "naam": "Fase 1: pijn onder controle en starten met belasten",
+      "doelen": [
+        "De patiënt begrijpt de klachten en weet dat belasten veilig en zinvol is.",
+        "Activiteiten die te veel pijn geven, zijn tijdelijk aangepast, zonder volledige rust.",
+        "Een oefenprogramma is gestart dat de patiënt aankan."
+      ],
+      "interventies": [
+        "Oefentherapie is de eerste keuze om pijn, beweeglijkheid en functie te verbeteren (sterke aanbeveling, Pieters 2020). Alle richtlijnen raden een actieve behandeling, zoals een oefenprogramma, aan (Doiron-Cadrin 2020).",
+        "Educatie over de aandoening en het verwachte verloop. Spreek af hoe activiteiten boven het hoofd tijdelijk gedoseerd worden, in plaats van volledige rust.",
+        "Pijn tijdens het oefenen hoeft geen beletsel te zijn. Bij chronische musculoskeletale pijn gaven oefeningen waarbij pijn toegelaten was op korte termijn iets meer pijnvermindering dan pijnvrije oefeningen; op middellange en lange termijn was er geen verschil (matige kwaliteit, Smith 2017; geen studie specifiek over de schouder). Spreek met de patiënt een aanvaardbare pijngrens af.",
+        "Manuele therapie kan in de beginfase aanvullend op oefentherapie gebruikt worden (Pieters 2020).",
+        "Voor laser, shockwave, pulserende elektromagnetische therapie en ultrageluid is er matige evidentie dat ze geen effect hebben (Pieters 2020).",
+        "Pijnstilling (paracetamol, NSAID's) en een corticosteroïdinfiltratie kunnen volgens richtlijnen overwogen worden om de pijn te verminderen (Doiron-Cadrin 2020). Dat bespreekt de patiënt met de arts."
+      ],
+      "oefeningIds": [
+        "schouder-buitenrotatie-isometrisch",
+        "arm-glijden-tafel",
+        "schouder-buitenrotatie-elastiek",
+        "roeien-elastiek"
+      ],
+      "progressiecriteria": [
+        "Het oefenprogramma lukt aan de voorgeschreven dosering, en de pijn is de volgende dag niet toegenomen (klinische afspraak, geen vaste grens uit de literatuur).",
+        "De patiënt kan de arm tot schouderhoogte heffen met een aanvaardbare pijn."
+      ]
+    },
+    {
+      "id": "opbouw",
+      "naam": "Fase 2: kracht opbouwen",
+      "doelen": [
+        "De kracht van de rotator cuff en de schouderbladspieren neemt toe.",
+        "De patiënt kan dagelijkse activiteiten, ook boven het hoofd, met minder pijn uitvoeren."
+      ],
+      "interventies": [
+        "Bouw de belasting van de rotator cuff en de schouderbladspieren geleidelijk op. Welk type oefening, welke dosis en welke duur het best werken, is nog niet duidelijk (Pieters 2020).",
+        "Of een hogere dosis (meer belasting of meer volume) beter werkt dan een lagere, is onzeker: er zijn weinig studies en ze spreken elkaar tegen (lage tot zeer lage zekerheid, Malliaras 2020). Stem de dosis af op wat de patiënt aankan.",
+        "Hoe vaak de patiënt begeleid oefent en hoeveel zelfstandig thuis, beslissen kinesist en patiënt samen.",
+        "Subacromiale decompressie is sterk afgeraden bij atraumatische schouderpijn van meer dan drie maanden: de operatie geeft geen belangrijke verbetering ten opzichte van een placebo-operatie (Vandvik 2019)."
+      ],
+      "oefeningIds": [
+        "schouder-buitenrotatie-elastiek",
+        "schouder-binnenrotatie-elastiek",
+        "schouder-buitenrotatie-zijlig",
+        "arm-heffen-scapulavlak",
+        "roeien-elastiek",
+        "muur-glijden-handdoek",
+        "arm-over-borst-rekken"
+      ],
+      "progressiecriteria": [
+        "De krachtoefeningen lukken aan de voorgeschreven dosering, en de pijn is de volgende dag niet toegenomen (klinische afspraak, geen vaste grens uit de literatuur).",
+        "De arm boven het hoofd heffen lukt met weinig pijn.",
+        "De SPADI is verbeterd ten opzichte van de start."
+      ]
+    },
+    {
+      "id": "zelfmanagement",
+      "naam": "Fase 3: terug naar werk of sport, en zelfmanagement",
+      "doelen": [
+        "De patiënt hervat werk, sport en activiteiten boven het hoofd.",
+        "De patiënt blijft zelfstandig oefenen en weet hoe een opflakkering op te vangen."
+      ],
+      "interventies": [
+        "Bouw belasting boven het hoofd geleidelijk op, afgestemd op het werk of de sport van de patiënt.",
+        "Een onderhoudsprogramma afspreken. Het herstel is niet altijd volledig en klachten kunnen terugkomen (Lewis 2016): bespreek met de patiënt hoe een opflakkering op te vangen.",
+        "Blijven de pijn en het functieverlies groot ondanks een goed uitgevoerd programma, bespreek dan met de patiënt en de arts of verder onderzoek of een doorverwijzing zinvol is."
+      ],
+      "oefeningIds": [
+        "arm-heffen-scapulavlak",
+        "drukken-boven-hoofd",
+        "schouder-buitenrotatie-zijlig",
+        "roeien-elastiek",
+        "arm-over-borst-rekken"
+      ],
+      "progressiecriteria": [
+        "De patiënt voert werk, sport en activiteiten boven het hoofd uit zonder toenemende klachten.",
+        "De patiënt oefent zelfstandig verder met een onderhoudsprogramma."
+      ]
+    }
+  ],
+  "referentieIds": [
+    "lewis-2016",
+    "requejo-salinas-2022",
+    "lowry-2024",
+    "roach-1991",
+    "breckenridge-2011",
+    "pieters-2020",
+    "doiron-cadrin-2020",
+    "smith-2017",
+    "malliaras-2020",
+    "vandvik-2019"
+  ],
+  "laatstGecontroleerd": null
+}

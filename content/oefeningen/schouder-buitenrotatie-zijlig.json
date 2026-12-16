@@ -1,0 +1,32 @@
+{
+  "id": "schouder-buitenrotatie-zijlig",
+  "naam": "Arm naar buiten draaien in zijlig met gewicht",
+  "status": "te controleren",
+  "regio": [
+    "schouder"
+  ],
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "gewicht",
+    "matje",
+    "handdoek"
+  ],
+  "stappen": [
+    "Lig op je goede zij. Leg een opgerolde handdoek tussen je bovenste elleboog en je zij.",
+    "Buig je bovenste elleboog 90°, met je onderarm voor je buik en een licht gewicht in je hand.",
+    "Draai je onderarm omhoog, naar het plafond, zonder dat je elleboog van je zij komt.",
+    "Laat in 2 à 3 tellen rustig zakken.",
+    "Een lichte pijn is aanvaardbaar zoals afgesproken met je kinesist; ze mag de volgende dag niet toegenomen zijn."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10 à 15",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Zonder gewicht, of een kleinere beweging.",
+  "progressie": "Een zwaarder gewicht, of trager laten zakken.",
+  "media": [],
+  "referentieIds": []
+}

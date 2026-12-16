@@ -1,0 +1,27 @@
+{
+  "id": "arm-over-borst-rekken",
+  "naam": "Achterkant van de schouder rekken",
+  "status": "te controleren",
+  "regio": [
+    "schouder"
+  ],
+  "doel": [
+    "mobiliteit"
+  ],
+  "materiaal": [],
+  "stappen": [
+    "Sta of zit rechtop.",
+    "Breng je pijnlijke arm horizontaal voor je borst naar de andere kant.",
+    "Trek met je andere hand je elleboog rustig verder tot je een rek voelt achteraan in je schouder.",
+    "Houd de rek vast, zonder pijn, en laat rustig los."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "30 seconden",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Minder ver trekken.",
+  "progressie": "Langer vasthouden.",
+  "media": [],
+  "referentieIds": []
+}

@@ -16,7 +16,7 @@ Versie 1 is alleen voor eigen gebruik.
 - Gepland, in deze volgorde, telkens één blok nakijken voor het volgende begint:
   1. Heup en lies: heupartrose
   2. Enkel en voet: achillespeestendinopathie (midportion en insertie in één fiche), plantaire hielpijn (hielspoor)
-  3. Schouder: supraspinatustendinopathie, frozen shoulder, schouderinstabiliteit (eerst alleen conservatief)
+  3. Schouder: supraspinatustendinopathie, frozen shoulder, schouderinstabiliteit (eerst alleen conservatief). Supraspinatustendinopathie is op vraag van de kinesist naar voren gehaald (2026-12-16), voor het nakijken van heupartrose
   4. Heup en lies: heupimpingement (FAI-syndroom), liespijn bij sporters (pubalgie, volgens de Doha-indeling)
   5. Lage rug: aspecifieke lage rugpijn (uitstralende pijn alleen als signaal om door te verwijzen of apart te bekijken); Nek: nek-schouderpijn (trapeziussyndroom)
 - De term die de kinesist gebruikt, blijft altijd een zoekterm van de fiche

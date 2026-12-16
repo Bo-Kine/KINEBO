@@ -1,0 +1,31 @@
+{
+  "id": "schouder-buitenrotatie-isometrisch",
+  "naam": "Arm naar buiten duwen tegen de muur, zonder beweging",
+  "status": "te controleren",
+  "regio": [
+    "schouder"
+  ],
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "muur",
+    "handdoek"
+  ],
+  "stappen": [
+    "Sta zijwaarts naast een muur, met de pijnlijke arm aan de kant van de muur.",
+    "Buig je elleboog 90° en houd hem tegen je zij. Leg eventueel een opgerolde handdoek tussen je elleboog en je zij.",
+    "Duw de rug van je hand of je onderarm zachtjes tegen de muur, zonder dat je arm beweegt.",
+    "Houd de spanning vast en laat daarna rustig los.",
+    "Een lichte pijn is aanvaardbaar zoals afgesproken met je kinesist; ze mag de volgende dag niet toegenomen zijn."
+  ],
+  "dosering": {
+    "sets": 5,
+    "herhalingen": "30 seconden",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Minder hard duwen, of korter vasthouden.",
+  "progressie": "Harder duwen, langer vasthouden, of overgaan naar de oefening met elastiek.",
+  "media": [],
+  "referentieIds": []
+}

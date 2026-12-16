@@ -931,5 +931,199 @@
     "geverifieerd": true,
     "geverifieerdOp": "2026-12-13",
     "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; er bestaat een correctie (Osteoarthritis Cartilage 2018;26(5):707-709)"
+  },
+  {
+    "id": "requejo-salinas-2022",
+    "auteurs": [
+      "Requejo-Salinas N",
+      "Lewis J",
+      "Michener LA",
+      "La Touche R",
+      "Fernández-Matías R",
+      "Tercero-Lucas J",
+      "Camargo PR",
+      "Bateman M",
+      "Struyf F",
+      "Roy JS"
+    ],
+    "titel": "International physical therapists consensus on clinical descriptors for diagnosing rotator cuff related shoulder pain: A Delphi study",
+    "tijdschrift": "Braz J Phys Ther 26(2):100395",
+    "jaar": 2022,
+    "doi": "10.1016/j.bjpt.2022.100395",
+    "pmid": "35366589",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-16",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; auteurslijst ingekort tot de eerste tien"
+  },
+  {
+    "id": "roach-1991",
+    "auteurs": [
+      "Roach KE",
+      "Budiman-Mak E",
+      "Songsiridej N",
+      "Lertratanakul Y"
+    ],
+    "titel": "Development of a shoulder pain and disability index",
+    "tijdschrift": "Arthritis Care Res 4(4):143-149",
+    "jaar": 1991,
+    "pmid": "11188601",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-16",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; PubMed vermeldt geen DOI"
+  },
+  {
+    "id": "breckenridge-2011",
+    "auteurs": [
+      "Breckenridge JD",
+      "McAuley JH"
+    ],
+    "titel": "Shoulder Pain and Disability Index (SPADI)",
+    "tijdschrift": "J Physiother 57(3):197",
+    "jaar": 2011,
+    "doi": "10.1016/S1836-9553(11)70045-5",
+    "pmid": "21843839",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-16",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "lowry-2024",
+    "auteurs": [
+      "Lowry V",
+      "Lavigne P",
+      "Zidarov D",
+      "Matifat E",
+      "Cormier AA",
+      "Desmeules F"
+    ],
+    "titel": "A Systematic Review of Clinical Practice Guidelines on the Diagnosis and Management of Various Shoulder Disorders",
+    "tijdschrift": "Arch Phys Med Rehabil 105(2):411-426",
+    "jaar": 2024,
+    "doi": "10.1016/j.apmr.2023.09.022",
+    "pmid": "37832814",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-16",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "pieters-2020",
+    "auteurs": [
+      "Pieters L",
+      "Lewis J",
+      "Kuppens K",
+      "Jochems J",
+      "Bruijstens T",
+      "Joossens L",
+      "Struyf F"
+    ],
+    "titel": "An Update of Systematic Reviews Examining the Effectiveness of Conservative Physical Therapy Interventions for Subacromial Shoulder Pain",
+    "tijdschrift": "J Orthop Sports Phys Ther 50(3):131-141",
+    "jaar": 2020,
+    "doi": "10.2519/jospt.2020.8498",
+    "pmid": "31726927",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-16",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "doiron-cadrin-2020",
+    "auteurs": [
+      "Doiron-Cadrin P",
+      "Lafrance S",
+      "Saulnier M",
+      "Cournoyer É",
+      "Roy JS",
+      "Dyer JO",
+      "Frémont P",
+      "Dionne C",
+      "MacDermid JC",
+      "Tousignant M"
+    ],
+    "titel": "Shoulder Rotator Cuff Disorders: A Systematic Review of Clinical Practice Guidelines and Semantic Analyses of Recommendations",
+    "tijdschrift": "Arch Phys Med Rehabil 101(7):1233-1242",
+    "jaar": 2020,
+    "doi": "10.1016/j.apmr.2019.12.017",
+    "pmid": "32007452",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-16",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; auteurslijst ingekort tot de eerste tien"
+  },
+  {
+    "id": "smith-2017",
+    "auteurs": [
+      "Smith BE",
+      "Hendrick P",
+      "Smith TO",
+      "Bateman M",
+      "Moffatt F",
+      "Rathleff MS",
+      "Selfe J",
+      "Logan P"
+    ],
+    "titel": "Should exercises be painful in the management of chronic musculoskeletal pain? A systematic review and meta-analysis",
+    "tijdschrift": "Br J Sports Med 51(23):1679-1687",
+    "jaar": 2017,
+    "doi": "10.1136/bjsports-2016-097383",
+    "pmid": "28596288",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-16",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "malliaras-2020",
+    "auteurs": [
+      "Malliaras P",
+      "Johnston R",
+      "Street G",
+      "Littlewood C",
+      "Bennell K",
+      "Haines T",
+      "Buchbinder R"
+    ],
+    "titel": "The Efficacy of Higher Versus Lower Dose Exercise in Rotator Cuff Tendinopathy: A Systematic Review of Randomized Controlled Trials",
+    "tijdschrift": "Arch Phys Med Rehabil 101(10):1822-1834",
+    "jaar": 2020,
+    "doi": "10.1016/j.apmr.2020.06.013",
+    "pmid": "32682937",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-16",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
+  },
+  {
+    "id": "vandvik-2019",
+    "auteurs": [
+      "Vandvik PO",
+      "Lähdeoja T",
+      "Ardern C",
+      "Buchbinder R",
+      "Moro J",
+      "Brox JI",
+      "Burgers J",
+      "Hao Q",
+      "Karjalainen T",
+      "van den Bekerom M"
+    ],
+    "titel": "Subacromial decompression surgery for adults with shoulder pain: a clinical practice guideline",
+    "tijdschrift": "BMJ 364:l294",
+    "jaar": 2019,
+    "doi": "10.1136/bmj.l294",
+    "pmid": "30728120",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-16",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd; auteurslijst ingekort tot de eerste tien"
+  },
+  {
+    "id": "lewis-2016",
+    "auteurs": [
+      "Lewis J"
+    ],
+    "titel": "Rotator cuff related shoulder pain: Assessment, management and uncertainties",
+    "tijdschrift": "Man Ther 23:57-68",
+    "jaar": 2016,
+    "doi": "10.1016/j.math.2016.03.009",
+    "pmid": "27083390",
+    "geverifieerd": true,
+    "geverifieerdOp": "2026-12-16",
+    "toelichting": "PubMed-gegevens en samenvatting gecontroleerd"
   }
 ]

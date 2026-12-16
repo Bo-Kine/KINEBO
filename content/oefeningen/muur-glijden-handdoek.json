@@ -1,0 +1,30 @@
+{
+  "id": "muur-glijden-handdoek",
+  "naam": "Armen omhoog laten glijden langs de muur",
+  "status": "te controleren",
+  "regio": [
+    "schouder"
+  ],
+  "doel": [
+    "mobiliteit"
+  ],
+  "materiaal": [
+    "muur",
+    "handdoek"
+  ],
+  "stappen": [
+    "Sta met je gezicht naar een muur. Leg de pinkzijde van je onderarmen op een handdoek tegen de muur.",
+    "Laat je armen omhoog glijden langs de muur, zo ver als comfortabel gaat.",
+    "Houd je schouders laag, zonder ze op te trekken naar je oren.",
+    "Laat rustig terug zakken."
+  ],
+  "dosering": {
+    "sets": 2,
+    "herhalingen": "10",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Minder hoog glijden, of één arm tegelijk.",
+  "progressie": "Hoger glijden, of op het hoogste punt je armen even los van de muur houden.",
+  "media": [],
+  "referentieIds": []
+}

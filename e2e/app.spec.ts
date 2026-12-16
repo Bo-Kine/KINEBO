@@ -57,6 +57,7 @@ test('overzicht: zoeken en labels', async ({ page }) => {
   await expect(page.getByRole('button', { name: /^Nek/ })).toHaveCount(0)
   await expect(elleboog.locator('.kaart')).toHaveCount(telAand('elleboog'))
   await expect(elleboog.getByRole('link', { name: /Tenniselleboog/ })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Schouder' }).locator('.kaart')).toHaveCount(telAand('schouder'))
   await page.getByRole('button', { name: /^Elleboog/ }).click()
   await expect(page.getByRole('button', { name: /^Elleboog/ })).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('.kaart')).toHaveCount(telAand('elleboog'))
@@ -96,6 +97,7 @@ for (const [id, aantalFasen, pmid, goedgekeurd] of [
   ['knieartrose', 3, 'PMID 31278997', true],
   ['tenniselleboog', 3, 'PMID 17012266', true],
   ['heupartrose', 3, 'PMID 2025304', false],
+  ['supraspinatustendinopathie', 3, 'PMID 35366589', false],
 ] as const) {
   test(`fiche ${id}: status en volledigheid`, async ({ page }, info) => {
     await page.goto(`./#/aandoening/${id}`)
@@ -187,7 +189,7 @@ test('bibliotheek: regio\'s zijn duidelijk gescheiden', async ({ page }) => {
   await page.goto('./#/oefeningen')
   const elleboog = telOef((o) => o.regio.includes('elleboog'))
   await geenDubbeleIds(page)
-  for (const [naam, id] of [['Knie', 'knie'], ['Elleboog', 'elleboog'], ['Heup en lies', 'heup']]) {
+  for (const [naam, id] of [['Schouder', 'schouder'], ['Knie', 'knie'], ['Elleboog', 'elleboog'], ['Heup en lies', 'heup']]) {
     await expect(page.getByRole('region', { name: new RegExp(`^${naam}`) }).locator('.kaart')).toHaveCount(telOef((o) => o.regio.includes(id)))
   }
   // een kniefase kiezen en dan naar de elleboog gaan wist die fase

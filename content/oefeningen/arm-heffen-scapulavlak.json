@@ -1,0 +1,30 @@
+{
+  "id": "arm-heffen-scapulavlak",
+  "naam": "Arm schuin voorwaarts heffen met gewicht",
+  "status": "te controleren",
+  "regio": [
+    "schouder"
+  ],
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "gewicht"
+  ],
+  "stappen": [
+    "Sta rechtop met een licht gewicht in je hand, je duim naar boven gericht.",
+    "Hef je gestrekte arm op, schuin tussen voorwaarts en zijwaarts, tot schouderhoogte.",
+    "Houd je schouder laag, zonder je schouder op te trekken naar je oor.",
+    "Laat in 2 à 3 tellen rustig zakken.",
+    "Een lichte pijn is aanvaardbaar zoals afgesproken met je kinesist; ze mag de volgende dag niet toegenomen zijn."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "10 à 12",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Zonder gewicht, of minder hoog heffen.",
+  "progressie": "Een zwaarder gewicht, of hoger dan schouderhoogte als dat lukt zonder toenemende pijn.",
+  "media": [],
+  "referentieIds": []
+}

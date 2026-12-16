@@ -1,0 +1,31 @@
+{
+  "id": "schouder-buitenrotatie-elastiek",
+  "naam": "Arm naar buiten draaien met elastiek",
+  "status": "te controleren",
+  "regio": [
+    "schouder"
+  ],
+  "doel": [
+    "kracht"
+  ],
+  "materiaal": [
+    "elastiek",
+    "handdoek"
+  ],
+  "stappen": [
+    "Maak een elastiek vast ter hoogte van je elleboog, bv. aan een deurklink. Sta met de pijnlijke arm het verst van het vastmaakpunt.",
+    "Buig je elleboog 90° en houd hem tegen je zij, met een opgerolde handdoek tussen je elleboog en je zij.",
+    "Draai je onderarm naar buiten, weg van je buik, zonder dat je elleboog van je zij komt.",
+    "Laat in 2 à 3 tellen rustig terugkomen.",
+    "Een lichte pijn is aanvaardbaar zoals afgesproken met je kinesist; ze mag de volgende dag niet toegenomen zijn."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "12 à 15",
+    "frequentie": "3× per week"
+  },
+  "regressie": "Een lichter elastiek, of een kleinere beweging.",
+  "progressie": "Een zwaarder elastiek, of trager terug laten komen.",
+  "media": [],
+  "referentieIds": []
+}

@@ -1,0 +1,31 @@
+{
+  "id": "drukken-boven-hoofd",
+  "naam": "Gewicht boven het hoofd duwen",
+  "status": "te controleren",
+  "regio": [
+    "schouder"
+  ],
+  "doel": [
+    "kracht",
+    "functionele training"
+  ],
+  "materiaal": [
+    "gewicht"
+  ],
+  "stappen": [
+    "Sta rechtop met een licht gewicht in elke hand, ter hoogte van je schouders.",
+    "Duw de gewichten omhoog tot je armen gestrekt boven je hoofd zijn.",
+    "Houd je rug recht, zonder achterover te hellen.",
+    "Laat in 2 à 3 tellen rustig zakken.",
+    "Een lichte pijn is aanvaardbaar zoals afgesproken met je kinesist; ze mag de volgende dag niet toegenomen zijn."
+  ],
+  "dosering": {
+    "sets": 3,
+    "herhalingen": "8 à 12",
+    "frequentie": "2 à 3× per week"
+  },
+  "regressie": "Lichtere gewichten, of minder hoog duwen.",
+  "progressie": "Zwaardere gewichten, of één arm tegelijk.",
+  "media": [],
+  "referentieIds": []
+}

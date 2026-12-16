@@ -1,0 +1,31 @@
+{
+  "id": "arm-glijden-tafel",
+  "naam": "Arm voorwaarts laten glijden over de tafel",
+  "status": "te controleren",
+  "regio": [
+    "schouder"
+  ],
+  "doel": [
+    "mobiliteit"
+  ],
+  "materiaal": [
+    "tafel",
+    "handdoek",
+    "stoel"
+  ],
+  "stappen": [
+    "Zit op een stoel naast een tafel. Leg je onderarm op een handdoek op de tafel.",
+    "Laat je arm met de handdoek rustig voorwaarts over de tafel glijden, terwijl je romp mee voorover buigt.",
+    "Ga zo ver als comfortabel gaat en houd even vast.",
+    "Kom rustig terug."
+  ],
+  "dosering": {
+    "sets": 2,
+    "herhalingen": "10",
+    "frequentie": "dagelijks"
+  },
+  "regressie": "Een kleinere beweging.",
+  "progressie": "Verder glijden, of overgaan naar armen omhoog laten glijden langs de muur.",
+  "media": [],
+  "referentieIds": []
+}
